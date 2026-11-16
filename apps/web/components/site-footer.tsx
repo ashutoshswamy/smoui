@@ -65,6 +65,10 @@ export function SiteFooter() {
 
       <div className="mx-auto flex max-w-[1400px] flex-col gap-2 px-4 pb-10 text-sm text-mute sm:flex-row sm:items-center sm:justify-between md:px-8">
         <p>&copy; {new Date().getFullYear()} Ashutosh Swamy. MIT licensed.</p>
+        <a href="https://www.producthunt.com/products/smoui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-smoui" target="_blank" rel="noopener noreferrer">
+          {/* eslint-disable-next-line @next/next/no-img-element -- remote SVG badge from Product Hunt */}
+          <img alt="smoui - Art-directed React components built on motion | Product Hunt" width={250} height={54} src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1319025&theme=light&t=1794843785016" />
+        </a>
       </div>
     </footer>
   );
