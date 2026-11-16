@@ -1,10 +1,5 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./apps/web/public/logo-dark.svg">
-  <img src="./apps/web/public/logo-light.svg" alt="smoui" width="72" height="72">
-</picture>
-
 # smoui
 
 **Animated React components with real craft.**<br />
@@ -35,15 +30,15 @@ Install, import, use. No provider, no config file.
 
 ## Why smoui
 
-|                          |                                                                                                              |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| **Fewer, crafted**       | Each component has one job and one moment of motion worth watching, not a catalogue of generic effects.      |
-| **Flat by design**       | Fills built from `currentColor`. No borders, no shadows, no focus rings, so it sits on any background.        |
-| **Spring motion**        | Shared spring presets (`settle`, `soft`, `pop`, `calm`) keep movement consistent across the whole library.    |
-| **Themeable**            | A handful of optional `--smoui-*` CSS variables, all with fallbacks. Light and dark follow `currentColor`.   |
-| **Built for agents**     | Tool calls, approval gates, plans, traces, subagents, terminal output, diffs, memory, citations and cost.     |
-| **Typed**                | Every component and prop type is exported.                                                                    |
-| **Respects the user**    | Every animation honours `prefers-reduced-motion`.                                                             |
+|                       |                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Fewer, crafted**    | Each component has one job and one moment of motion worth watching, not a catalogue of generic effects.    |
+| **Flat by design**    | Fills built from `currentColor`. No borders, no shadows, no focus rings, so it sits on any background.     |
+| **Spring motion**     | Shared spring presets (`settle`, `soft`, `pop`, `calm`) keep movement consistent across the whole library. |
+| **Themeable**         | A handful of optional `--smoui-*` CSS variables, all with fallbacks. Light and dark follow `currentColor`. |
+| **Built for agents**  | Tool calls, approval gates, plans, traces, subagents, terminal output, diffs, memory, citations and cost.  |
+| **Typed**             | Every component and prop type is exported.                                                                 |
+| **Respects the user** | Every animation honours `prefers-reduced-motion`.                                                          |
 
 ## Install
 
@@ -79,14 +74,14 @@ Components are styled inline. Where a component's docs say it uses Tailwind clas
 
 | Area               | Examples                                                                             |
 | ------------------ | ------------------------------------------------------------------------------------ |
-| **Inputs**         | PhoneInput (with flags), AddressAutocomplete, AmountInput, OtpInput, pickers          |
-| **Agents and AI**  | ToolCallCard, ApprovalGate, PlanList, AgentTrace, SubagentPanel, Citation, CostMeter  |
-| **Cards**          | Profile, product, pricing, booking, ticket and team cards                             |
-| **Charts**         | Area, bar, line, donut, radar, heatmap, candlestick, funnel, treemap                  |
-| **Data**           | DataTable, KpiGrid, Leaderboard, Kanban, Timeline                                     |
-| **Auth**           | Sign-in and sign-up, passkeys, magic link, two-factor, recovery codes                 |
-| **Finance**        | Credit card, card form, exchange rates, savings goal, transactions                    |
-| **Media and text** | Players, waveform scrubber, text reveal, scramble, marquee, typewriter                |
+| **Inputs**         | PhoneInput (with flags), AddressAutocomplete, AmountInput, OtpInput, pickers         |
+| **Agents and AI**  | ToolCallCard, ApprovalGate, PlanList, AgentTrace, SubagentPanel, Citation, CostMeter |
+| **Cards**          | Profile, product, pricing, booking, ticket and team cards                            |
+| **Charts**         | Area, bar, line, donut, radar, heatmap, candlestick, funnel, treemap                 |
+| **Data**           | DataTable, KpiGrid, Leaderboard, Kanban, Timeline                                    |
+| **Auth**           | Sign-in and sign-up, passkeys, magic link, two-factor, recovery codes                |
+| **Finance**        | Credit card, card form, exchange rates, savings goal, transactions                   |
+| **Media and text** | Players, waveform scrubber, text reveal, scramble, marquee, typewriter               |
 
 Browse every component with live previews, code and props in the docs site (`apps/web`).
 
@@ -94,23 +89,23 @@ Browse every component with live previews, code and props in the docs site (`app
 
 Fifteen components for products that put an AI agent in front of a person.
 
-| Component          | What it does                                                                                  |
-| ------------------ | --------------------------------------------------------------------------------------------- |
-| `ApprovalGate`     | Asks before a tool runs. Edit the input, approve once or always, or deny.                      |
-| `PlanList`         | The plan as a live checklist. Drag steps that have not started, or skip them.                  |
-| `AgentTrace`       | A run as a waterfall of nested spans on one shared timeline.                                   |
-| `SubagentPanel`    | Child agents side by side, each with a live log tail and a cancel button.                      |
-| `TerminalOutput`   | Streaming shell output with ANSI colours, folding, copy and the exit code.                     |
-| `FileDiffCard`     | A proposed file edit. Accept or reject each hunk.                                              |
-| `MemoryPanel`      | What the agent remembers. Pin, edit in place or forget.                                        |
-| `AgentStatusPill`  | Ready, thinking, using a tool, waiting on you, or failed, in one morphing pill.                |
-| `RunControls`      | Pause, resume, stop and retry, with elapsed time and step count.                               |
-| `ErrorRetryCard`   | A failed call with retry, edit and retry, or skip.                                             |
-| `AgentPicker`      | Choose an agent by purpose, tools and cost.                                                    |
-| `BranchSwitcher`   | Step through regenerated versions of a reply.                                                  |
-| `Citation`         | An inline numbered marker with a source hover card.                                            |
-| `CostMeter`        | Spend against a budget, amber near the cap and red past it.                                    |
-| `QuestionPrompt`   | A clarifying question with options, free text and skip.                                        |
+| Component         | What it does                                                                    |
+| ----------------- | ------------------------------------------------------------------------------- |
+| `ApprovalGate`    | Asks before a tool runs. Edit the input, approve once or always, or deny.       |
+| `PlanList`        | The plan as a live checklist. Drag steps that have not started, or skip them.   |
+| `AgentTrace`      | A run as a waterfall of nested spans on one shared timeline.                    |
+| `SubagentPanel`   | Child agents side by side, each with a live log tail and a cancel button.       |
+| `TerminalOutput`  | Streaming shell output with ANSI colours, folding, copy and the exit code.      |
+| `FileDiffCard`    | A proposed file edit. Accept or reject each hunk.                               |
+| `MemoryPanel`     | What the agent remembers. Pin, edit in place or forget.                         |
+| `AgentStatusPill` | Ready, thinking, using a tool, waiting on you, or failed, in one morphing pill. |
+| `RunControls`     | Pause, resume, stop and retry, with elapsed time and step count.                |
+| `ErrorRetryCard`  | A failed call with retry, edit and retry, or skip.                              |
+| `AgentPicker`     | Choose an agent by purpose, tools and cost.                                     |
+| `BranchSwitcher`  | Step through regenerated versions of a reply.                                   |
+| `Citation`        | An inline numbered marker with a source hover card.                             |
+| `CostMeter`       | Spend against a budget, amber near the cap and red past it.                     |
+| `QuestionPrompt`  | A clarifying question with options, free text and skip.                         |
 
 `ToolCallCard`, `ToolSteps`, `ThinkingPanel`, `Sources`, `TokenMeter` and `ChatMessage` complete the set.
 
@@ -118,16 +113,16 @@ Fifteen components for products that put an AI agent in front of a person.
 
 Components use flat `currentColor` fills. Set any of these on `:root` to match your site. All are optional and all have fallbacks.
 
-| Variable                                  | Used for                                       |
-| ----------------------------------------- | ---------------------------------------------- |
-| `--smoui-accent` / `--smoui-on-accent`    | Highlights, active states, bars                |
-| `--smoui-surface`                         | Opaque menus, popovers and hover cards         |
-| `--smoui-inverse` / `--smoui-on-inverse`  | Tooltips, primary buttons                      |
-| `--smoui-positive` / `--smoui-negative`   | Success and error colours                      |
-| `--smoui-warning`                         | Budgets near their cap, risk labels            |
-| `--smoui-ink`                             | Text inside portals                            |
-| `--smoui-ring`                            | The gap colour behind stacked avatars          |
-| `--smoui-knob`                            | Slider and dial knobs                          |
+| Variable                                 | Used for                               |
+| ---------------------------------------- | -------------------------------------- |
+| `--smoui-accent` / `--smoui-on-accent`   | Highlights, active states, bars        |
+| `--smoui-surface`                        | Opaque menus, popovers and hover cards |
+| `--smoui-inverse` / `--smoui-on-inverse` | Tooltips, primary buttons              |
+| `--smoui-positive` / `--smoui-negative`  | Success and error colours              |
+| `--smoui-warning`                        | Budgets near their cap, risk labels    |
+| `--smoui-ink`                            | Text inside portals                    |
+| `--smoui-ring`                           | The gap colour behind stacked avatars  |
+| `--smoui-knob`                           | Slider and dial knobs                  |
 
 ```css
 :root {
@@ -148,16 +143,20 @@ Components use flat `currentColor` fills. Set any of these on `:root` to match y
 Types ship with the package. Component props are exported alongside each component.
 
 ```ts
-import type { ApprovalGateProps, PlanStep, TraceSpan } from "@ashutoshswamy/smoui";
+import type {
+  ApprovalGateProps,
+  PlanStep,
+  TraceSpan,
+} from "@ashutoshswamy/smoui";
 ```
 
 ## Repo layout
 
 This is an npm workspaces monorepo.
 
-| Path                         | Purpose                                      |
-| ---------------------------- | -------------------------------------------- |
-| [`packages/ui`](packages/ui) | The `smoui` package                          |
+| Path                         | Purpose                                       |
+| ---------------------------- | --------------------------------------------- |
+| [`packages/ui`](packages/ui) | The `smoui` package                           |
 | [`apps/web`](apps/web)       | Docs and showcase site (Next.js, Tailwind v4) |
 
 ## Development
