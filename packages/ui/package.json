@@ -1,0 +1,90 @@
+{
+  "name": "@ashutoshswamy/smoui",
+  "version": "0.1.0",
+  "description": "Animated React components built on motion: inputs, cards, charts, auth, finance, media and AI agent UI. Flat fills, spring motion, typed.",
+  "keywords": [
+    "react",
+    "react-components",
+    "component-library",
+    "ui",
+    "ui-library",
+    "design-system",
+    "animation",
+    "animated",
+    "motion",
+    "framer-motion",
+    "spring",
+    "micro-interactions",
+    "typescript",
+    "tailwind",
+    "tailwindcss",
+    "nextjs",
+    "ai",
+    "ai-agents",
+    "agent-ui",
+    "llm",
+    "chat-ui",
+    "tool-calling",
+    "phone-input",
+    "address-autocomplete",
+    "charts",
+    "dashboard",
+    "forms",
+    "auth",
+    "accessible",
+    "prefers-reduced-motion"
+  ],
+  "author": {
+    "name": "Ashutosh Swamy",
+    "url": "https://ashutoshswamy.in"
+  },
+  "homepage": "https://smoui.ashutoshswamy.in",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashutoshswamy/smoui.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/ashutoshswamy/smoui/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "motion": "^12.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

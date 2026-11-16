@@ -1,0 +1,13 @@
+{
+  "name": "smoui-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:ui": "npm run build -w packages/ui",
+    "dev": "npm run build:ui && npm run dev -w web",
+    "build": "npm run build:ui && npm run build -w web"
+  }
+}
