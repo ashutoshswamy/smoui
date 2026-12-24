@@ -13,7 +13,6 @@ import { JsonLd } from "../../../components/json-ld";
 import { registry, sortedRegistry } from "../../../lib/registry";
 import { GITHUB_URL, NPM_URL, SITE_NAME, SITE_URL, clip } from "../../../lib/site";
 
-export const dynamicParams = false;
 export const generateStaticParams = () => registry.map((c) => ({ slug: c.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

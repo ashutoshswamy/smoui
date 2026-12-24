@@ -7,6 +7,8 @@ const security = [
 
 export default {
   transpilePackages: ["@ashutoshswamy/smoui"],
+  // The image route reads its fonts from disk at request time on Amplify.
+  outputFileTracingIncludes: { "/components/*/opengraph-image": ["./assets/fonts/*.ttf"] },
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   compress: true,

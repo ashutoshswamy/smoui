@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { Playground } from "../../../../components/playground";
 import { registry } from "../../../../lib/registry";
 
-export const dynamicParams = false;
 export const generateStaticParams = () => registry.map((c) => ({ slug: c.slug }));
 
 /** An editor shell with no copy of its own: keep it out of the index and point search at the component page. */
