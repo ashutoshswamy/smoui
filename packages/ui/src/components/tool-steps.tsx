@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL1, FILL3, POSITIVE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL1, FILL3, MONO, POSITIVE, SPRING } from "./tokens";
 import { ICONS } from "./icons";
 
 export interface ToolStep {
@@ -37,7 +37,7 @@ export function ToolSteps({ steps, active, stepEvery = 1.2, loop = false, classN
   }, [active, steps.length, stepEvery, loop, run, reduce]);
 
   return (
-    <ol className={className} aria-label="Progress" style={{ margin: 0, padding: 16, listStyle: "none", width: "100%", maxWidth: 340, borderRadius: 20, background: FILL1, display: "grid" }}>
+    <ol className={className} aria-label="Progress" style={{ margin: 0, padding: 16, listStyle: "none", width: "100%", maxWidth: 340, borderRadius: corner(20), background: FILL1, boxShadow: EDGE, display: "grid" }}>
       {steps.map((s, i) => {
         const state = i < cur ? "done" : i === cur ? "run" : "wait";
         return (
@@ -48,7 +48,7 @@ export function ToolSteps({ steps, active, stepEvery = 1.2, loop = false, classN
               </span>
             )}
             <span style={{ position: "relative", width: 24, height: 24, flexShrink: 0, display: "grid", placeItems: "center" }}>
-              <motion.span aria-hidden initial={false} animate={{ scale: state === "done" ? 1 : 0.6, background: state === "done" ? POSITIVE : "rgba(0,0,0,0)" }} transition={SPRING.pop} style={{ position: "absolute", inset: 0, borderRadius: 999, background: state === "done" ? POSITIVE : FILL3, ...(state === "done" ? {} : {}) }} />
+              <motion.span aria-hidden initial={false} animate={{ scale: state === "done" ? 1 : 0.6, background: state === "done" ? POSITIVE : "rgba(0,0,0,0)" }} transition={SPRING.pop} style={{ position: "absolute", inset: 0, borderRadius: corner(999), background: state === "done" ? POSITIVE : FILL3, ...(state === "done" ? {} : {}) }} />
               {state === "wait" && <span aria-hidden style={{ width: 8, height: 8, borderRadius: 999, background: FILL3, position: "relative" }} />}
               {state === "run" && (
                 <motion.svg aria-hidden viewBox="0 0 24 24" width="24" height="24" fill="none" strokeWidth="2.5" strokeLinecap="round" style={{ color: ACCENT, position: "relative" }} animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}>
@@ -65,7 +65,7 @@ export function ToolSteps({ steps, active, stepEvery = 1.2, loop = false, classN
               <span style={{ fontWeight: 500 }}>{s.label}</span>
               <AnimatePresence initial={false}>
                 {s.detail && state !== "wait" && (
-                  <motion.span key="d" initial={reduce ? false : { opacity: 0, y: -4, filter: "blur(3px)" }} animate={{ opacity: 0.6, y: 0, filter: "blur(0px)" }} transition={FADE_BLUR} style={{ fontSize: 12, fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace" }}>{s.detail}</motion.span>
+                  <motion.span key="d" initial={reduce ? false : { opacity: 0, y: -4, filter: "blur(3px)" }} animate={{ opacity: 0.6, y: 0, filter: "blur(0px)" }} transition={FADE_BLUR} style={{ fontSize: 12, fontFamily: MONO }}>{s.detail}</motion.span>
                 )}
               </AnimatePresence>
             </span>

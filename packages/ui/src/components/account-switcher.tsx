@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { FILL2, FILL3 } from "./tokens";
+import { corner, EDGE, FILL2, FILL3 } from "./tokens";
 import { Avatar } from "./avatar";
 import { Paths } from "./icon";
 import { useStretchTrack } from "./stretch";
@@ -40,11 +40,11 @@ export function AccountSwitcher({ accounts, value, defaultValue, onSwitch, onAdd
   };
 
   return (
-    <div className={className} style={{ width: "100%", maxWidth: 360, borderRadius: 28, background: FILL2, padding: 8 }}>
+    <div className={className} style={{ width: "100%", maxWidth: 360, borderRadius: corner(28), background: FILL2, boxShadow: EDGE, padding: 8 }}>
       <div ref={track.container as never} role="radiogroup" aria-label="Account" onKeyDown={key} style={{ position: "relative", display: "grid" }}>
-        <motion.span aria-hidden style={{ ...track.style, borderRadius: 20, background: FILL3, pointerEvents: "none" }} />
+        <motion.span aria-hidden style={{ ...track.style, borderRadius: corner(20), background: FILL3, pointerEvents: "none" }} />
         {accounts.map((a, i) => (
-          <button key={a.id} ref={track.item(i) as never} data-id={a.id} type="button" role="radio" aria-checked={a.id === cur} tabIndex={a.id === cur ? 0 : -1} onClick={() => pick(a.id)} style={{ position: "relative", display: "flex", alignItems: "center", gap: 12, width: "100%", border: 0, background: "none", color: "inherit", font: "inherit", textAlign: "left", padding: 12, borderRadius: 20, cursor: "pointer" }}>
+          <button key={a.id} ref={track.item(i) as never} data-id={a.id} type="button" role="radio" aria-checked={a.id === cur} tabIndex={a.id === cur ? 0 : -1} onClick={() => pick(a.id)} style={{ position: "relative", display: "flex", alignItems: "center", gap: 12, width: "100%", border: 0, background: "none", color: "inherit", font: "inherit", textAlign: "left", padding: 12, borderRadius: corner(20), cursor: "pointer" }}>
             <Avatar name={a.name} src={a.avatar} size={40} />
             <span style={{ minWidth: 0, flex: 1 }}>
               <span style={{ display: "block", fontSize: 15, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.name}</span>
@@ -57,7 +57,7 @@ export function AccountSwitcher({ accounts, value, defaultValue, onSwitch, onAdd
         ))}
       </div>
       {onAdd && (
-        <button type="button" onClick={onAdd} style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", border: 0, background: "none", color: "inherit", font: "inherit", fontSize: 14, textAlign: "left", padding: "12px 12px", borderRadius: 20, cursor: "pointer", opacity: 0.75 }}>
+        <button type="button" onClick={onAdd} style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", border: 0, background: "none", color: "inherit", font: "inherit", fontSize: 14, textAlign: "left", padding: "12px 12px", borderRadius: corner(20), cursor: "pointer", opacity: 0.75 }}>
           <span style={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: 999, background: FILL3 }}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><Paths name="plus" /></svg>
           </span>

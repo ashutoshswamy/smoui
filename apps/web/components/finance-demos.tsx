@@ -77,3 +77,24 @@ export const CandlesDemo = () => <div className="w-full max-w-2xl"><CandlestickC
 export const CreditCardDemo = () => <CreditCard number="4242 4242 4242 8431" name="Ada Lovelace" expiry="09/29" cvc="418" />;
 export const SavingsDemo = () => <SavingsGoal name="Lisbon trip" target={1500} defaultSaved={920} />;
 export const TipDemo = () => <TipSplitter />;
+
+const cell = "min-w-0 rounded-lg bg-bg p-4 sm:p-5 md:p-7";
+
+const EARLIER: Transaction[] = [
+  { id: "7", merchant: "Tidewater Books", category: "Shopping", amount: -18.4, group: "Monday", time: "4:35 PM" },
+  { id: "8", merchant: "Ferry Lane Bakery", category: "Food", amount: -9.6, group: "Monday", time: "8:15 AM" },
+];
+
+/** The landing page's hero: a small money app, assembled from the library and fully working. */
+export const MoneyScreen = () => (
+  <div className="grid gap-3 grid-cols-[minmax(0,1fr)] rounded-xl bg-surface p-2 text-left sm:p-3 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+    <div className="grid min-w-0 gap-3">
+      <div className={cell}><BalanceChart periods={PERIODS} title="Total balance" height={220} /></div>
+      <div className="grid gap-3 md:grid-cols-2">
+        <div className={`${cell} grid grid-cols-[minmax(0,1fr)] place-items-center`}><CreditCardDemo /></div>
+        <div className={`${cell} grid grid-cols-[minmax(0,1fr)] place-items-center`}><SavingsDemo /></div>
+      </div>
+    </div>
+    <div className={cell}><TransactionList items={[...TX, ...EARLIER]} /></div>
+  </div>
+);

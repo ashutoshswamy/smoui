@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Dropdown } from "./dropdown";
 import { Icon } from "./icon";
-import { FADE_BLUR, FILL2 } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2 } from "./tokens";
 
 export interface Model {
   id: string;
@@ -29,7 +29,7 @@ export function ModelPicker({ models, value, defaultValue, onChange, className }
     <Dropdown
       align="start"
       triggerClassName={className}
-      triggerStyle={{ border: 0, background: FILL2, color: "inherit", font: "inherit", fontWeight: 500, fontSize: 14, cursor: "pointer", height: 38, padding: "0 12px 0 14px", borderRadius: 999, display: "inline-flex", alignItems: "center", gap: 8 }}
+      triggerStyle={{ border: 0, background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", fontWeight: 500, fontSize: 14, cursor: "pointer", height: 38, padding: "0 12px 0 14px", borderRadius: corner(999), display: "inline-flex", alignItems: "center", gap: 8 }}
       items={models.map((m) => ({ id: m.id, label: m.name, icon: "cpuChip" as const, shortcut: m.tag }))}
       onSelect={(next) => { setOwn(next); onChange?.(next); }}
       trigger={

@@ -2,7 +2,7 @@ import { isValidElement, useId, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
 import { Spinner } from "./spinner";
-import { FILL1, FILL2, FILL3, NEGATIVE, POSITIVE, RING, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, FILL2, FILL3, MONO, NEGATIVE, POSITIVE, RING, SPRING } from "./tokens";
 
 export interface ToolCallCardProps {
   /** The function the model called, e.g. "search_orders". */
@@ -20,7 +20,7 @@ export interface ToolCallCardProps {
   className?: string;
 }
 
-const mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const mono = MONO;
 const show = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v, null, 2));
 const took = (ms: number) => (ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`);
 
@@ -28,7 +28,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div style={{ display: "grid", gap: 6 }}>
       <span style={{ fontSize: 12, fontWeight: 600, opacity: 0.6 }}>{title}</span>
-      <pre style={{ margin: 0, maxHeight: 200, overflow: "auto", padding: "10px 12px", borderRadius: 12, background: FILL2, font: "inherit", fontFamily: mono, fontSize: 12.5, lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{children}</pre>
+      <pre style={{ margin: 0, maxHeight: 200, overflow: "auto", padding: "10px 12px", borderRadius: corner(12), background: FILL2, boxShadow: EDGE, font: "inherit", fontFamily: mono, fontSize: 12.5, lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{children}</pre>
     </div>
   );
 }
@@ -42,7 +42,7 @@ export function ToolCallCard({ name, status, input, output, error, durationMs, d
   const failed = status === "error";
 
   return (
-    <div className={className} style={{ minWidth: 280, borderRadius: 18, background: FILL1, overflow: "hidden" }}>
+    <div className={className} style={{ minWidth: 280, borderRadius: corner(18), background: FILL1, boxShadow: EDGE, overflow: "hidden" }}>
       <button
         type="button"
         aria-expanded={open}
@@ -50,7 +50,7 @@ export function ToolCallCard({ name, status, input, output, error, durationMs, d
         onClick={() => setOpen((o) => !o)}
         onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setKey(true); }}
         onBlur={() => setKey(false)}
-        style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 52, padding: "8px 14px 8px 12px", border: 0, background: "none", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer", borderRadius: 18, boxShadow: RING(key) }}
+        style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 52, padding: "8px 14px 8px 12px", border: 0, background: "none", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer", borderRadius: corner(18), boxShadow: RING(key) }}
       >
         <span style={{ display: "grid", placeItems: "center", width: 28, height: 28, flexShrink: 0 }}>
           <AnimatePresence initial={false} mode="wait">
@@ -86,7 +86,7 @@ export function ToolCallCard({ name, status, input, output, error, durationMs, d
               ) : failed ? (
                 <div style={{ display: "grid", gap: 6 }}>
                   <span style={{ fontSize: 12, fontWeight: 600, color: NEGATIVE }}>Error</span>
-                  <div style={{ padding: "10px 12px", borderRadius: 12, background: FILL3, color: NEGATIVE, fontFamily: mono, fontSize: 12.5, lineHeight: 1.55 }}>{error ?? "The call failed."}</div>
+                  <div style={{ padding: "10px 12px", borderRadius: corner(12), background: FILL3, color: NEGATIVE, fontFamily: mono, fontSize: 12.5, lineHeight: 1.55 }}>{error ?? "The call failed."}</div>
                 </div>
               ) : output !== undefined ? (
                 <Block title="Output">{isValidElement(output) ? output : show(output)}</Block>

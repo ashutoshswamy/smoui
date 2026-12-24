@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING, WARNING } from "./tokens";
+import { corner, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING, WARNING } from "./tokens";
 
 export interface UptimeDay {
   /** Shown in the card, e.g. "Mar 4". */
@@ -51,7 +51,7 @@ export function UptimeBar({ data, name = "Service", height = 40, className }: Up
             <div style={{ position: "absolute", left: `${((hover + 0.5) / data.length) * 100}%`, bottom: "100%", width: 0, height: 0, zIndex: 3, pointerEvents: "none" }}>
               <div style={{ position: "absolute", left: -80, bottom: 10, width: 160, display: "flex", justifyContent: "center" }}>
                 <motion.div key={hover} initial={{ opacity: 0, y: 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={{ default: SPRING.pop, opacity: { duration: 0.15 } }}
-                  style={{ padding: "6px 10px", borderRadius: 10, background: INVERSE, color: ON_INVERSE, fontSize: 12, textAlign: "center", whiteSpace: "nowrap", display: "grid", gap: 1 }}>
+                  style={{ padding: "6px 10px", borderRadius: corner(10), background: INVERSE, color: ON_INVERSE, fontSize: 12, textAlign: "center", whiteSpace: "nowrap", display: "grid", gap: 1 }}>
                   <b>{h.label}</b>
                   <span style={{ opacity: 0.85, fontVariantNumeric: "tabular-nums" }}>{wordOf(h.value)} · {h.value}%</span>
                 </motion.div>

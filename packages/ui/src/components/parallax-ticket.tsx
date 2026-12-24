@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { SPRING } from "./tokens";
+import { corner, SPRING } from "./tokens";
 import { MeshArt } from "./avatar";
 import { hash } from "./mesh";
 
@@ -34,7 +34,7 @@ export function ParallaxTicket({ title, subtitle, fields = [], palette, backText
   const bars = Array.from({ length: 34 }, (_, i) => 2 + (hash(title + i) % 4));
 
   const toggle = () => { const n = !flipped; setFlipped(n); flip.set(n ? 180 : 0); };
-  const face = { position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" } as const;
+  const face = { position: "absolute", inset: 0, borderRadius: corner(24), overflow: "hidden", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" } as const;
 
   return (
     <div className={className} style={{ perspective: 900, width: W, height: H, maxWidth: "100%" }}>

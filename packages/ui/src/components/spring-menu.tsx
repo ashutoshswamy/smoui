@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useTransform } from "motion/react";
-import { FILL3, NEGATIVE, SPRING, SURFACE } from "./tokens";
+import { corner, FILL3, NEGATIVE, SPRING, SURFACE } from "./tokens";
 import { useStretch } from "./stretch";
 
 export interface SpringMenuItem {
@@ -141,13 +141,13 @@ export function SpringMenu({ trigger, items, align = "start", className, trigger
             onAnimationComplete={() => { hl.reset(); place(false); }}
             style={{
               position: "absolute", top: "calc(100% + 10px)", [align === "end" ? "right" : "left"]: 0, margin: 0, padding: 8, listStyle: "none",
-              minWidth: 232, zIndex: 10, transformOrigin: origin, borderRadius: 24,
+              minWidth: 232, zIndex: 10, transformOrigin: origin, borderRadius: corner(24),
               ...(menuClassName ? {} : { background: SURFACE }),
             }}
           >
             <motion.span
               aria-hidden
-              style={{ position: "absolute", left: 8, right: 8, top: 0, borderRadius: 14, pointerEvents: "none", background: FILL3, y: hl.a, height: hlH }}
+              style={{ position: "absolute", left: 8, right: 8, top: 0, borderRadius: corner(14), pointerEvents: "none", background: FILL3, y: hl.a, height: hlH }}
             />
             {items.map((item, i) => (
               <Fragment key={item.label}>
@@ -168,7 +168,7 @@ export function SpringMenu({ trigger, items, align = "start", className, trigger
                     onPointerEnter={() => !item.disabled && setHot(i)}
                     animate={{ scale: picked === i ? 0.96 : 1 }}
                     transition={SPRING.pop}
-                    style={{ position: "relative", display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "left", padding: "10px 12px", border: 0, borderRadius: 14, background: "transparent", color: item.danger ? NEGATIVE : "inherit", font: "inherit", fontSize: 15, cursor: item.disabled ? "default" : "pointer", opacity: item.disabled ? 0.4 : 1 }}
+                    style={{ position: "relative", display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "left", padding: "10px 12px", border: 0, borderRadius: corner(14), background: "transparent", color: item.danger ? NEGATIVE : "inherit", font: "inherit", fontSize: 15, cursor: item.disabled ? "default" : "pointer", opacity: item.disabled ? 0.4 : 1 }}
                   >
                     {item.icon && <span aria-hidden style={{ display: "grid", placeItems: "center", width: 20, height: 20, flexShrink: 0, opacity: item.danger ? 1 : 0.7 }}>{item.icon}</span>}
                     <span style={{ flex: 1, minWidth: 0 }}>{item.label}</span>

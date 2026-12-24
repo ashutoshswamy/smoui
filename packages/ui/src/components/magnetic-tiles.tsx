@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, type MotionValue } from "motion/react";
-import { FILL2, INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { corner, FILL2, INVERSE, LIFT, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface MagneticTile {
   id: string;
@@ -28,6 +29,7 @@ const OPEN = { type: "spring", stiffness: 300, damping: 24 } as const;
 interface Mv { x: MotionValue<number>; y: MotionValue<number>; rx: MotionValue<number>; ry: MotionValue<number> }
 
 function Tile({ t, open, onOpen, reg, i, spring }: { t: MagneticTile; open: boolean; onOpen: () => void; reg: (i: number, el: HTMLElement | null, mv: Mv) => void; i: number; spring: object }) {
+  const cornerOf = useCorner();
   const x = useSpring(useMotionValue(0), POS), y = useSpring(useMotionValue(0), POS);
   const rx = useSpring(useMotionValue(0), POS), ry = useSpring(useMotionValue(0), POS);
   return (
@@ -41,7 +43,7 @@ function Tile({ t, open, onOpen, reg, i, spring }: { t: MagneticTile; open: bool
       style={{ x, y, rotateX: rx, rotateY: ry, position: "relative", aspectRatio: "1", border: 0, background: "transparent", color: "inherit", cursor: "pointer", padding: 0, opacity: open ? 0 : 1 }}
       aria-label={t.label}
     >
-      {!open && <motion.span layoutId={`tile-bg-${t.id}`} transition={spring} style={{ position: "absolute", inset: 0, borderRadius: 22, background: FILL2 }} />}
+      {!open && <motion.span layoutId={`tile-bg-${t.id}`} transition={spring} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(22), background: FILL2 }} />}
       <span style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8 }}>
         {!open && <motion.span layoutId={`tile-icon-${t.id}`} transition={spring} style={{ display: "grid", placeItems: "center" }}>{t.icon}</motion.span>}
         <span style={{ fontSize: 13, fontWeight: 500 }}>{t.label}</span>
@@ -52,6 +54,7 @@ function Tile({ t, open, onOpen, reg, i, spring }: { t: MagneticTile; open: bool
 
 /** A grid of tiles that lean toward the cursor in 3D. Click one and it opens into a card on a shared-layout spring. */
 export function MagneticTiles({ tiles, columns = 3, pull = 12, tilt = 12, onOpenChange, className }: MagneticTilesProps) {
+  const cornerOf = useCorner();
   const reduce = useReducedMotion();
   const spring = reduce ? ({ duration: 0 } as const) : OPEN;
   const grid = useRef<HTMLDivElement>(null);
@@ -109,15 +112,15 @@ export function MagneticTiles({ tiles, columns = 3, pull = 12, tilt = 12, onOpen
             initial={false}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
             onKeyDown={(e) => e.key === "Escape" && show(null)}
-            style={{ position: "absolute", inset: 0, zIndex: 5, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 22, borderRadius: 26, background: SURFACE }}
+            style={{ position: "absolute", inset: 0, zIndex: 5, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 22, borderRadius: corner(26), background: SURFACE }}
           >
-            <motion.span layoutId={`tile-bg-${cur.id}`} transition={spring} style={{ position: "absolute", inset: 0, borderRadius: 26, background: FILL2 }} />
+            <motion.span layoutId={`tile-bg-${cur.id}`} transition={spring} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(26), background: FILL2 }} />
             <div style={{ position: "relative" }}>
               <motion.span layoutId={`tile-icon-${cur.id}`} transition={spring} style={{ display: "inline-grid" }}>{cur.icon}</motion.span>
               <motion.h3 initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={reduce ? { duration: 0 } : { delay: 0.12, ...SPRING.soft }} style={{ margin: "12px 0 0", fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em" }}>{cur.label}</motion.h3>
               {cur.detail && <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 0.7, y: 0 }} transition={reduce ? { duration: 0 } : { delay: 0.18, ...SPRING.soft }} style={{ margin: "6px 0 0", fontSize: 14, lineHeight: 1.5 }}>{cur.detail}</motion.p>}
             </div>
-            <motion.button type="button" autoFocus whileTap={{ scale: 0.94 }} transition={SPRING.pop} onClick={() => show(null)} style={{ position: "relative", alignSelf: "flex-start", border: 0, borderRadius: 999, padding: "9px 16px", fontSize: 13, fontWeight: 600, background: INVERSE, color: ON_INVERSE, cursor: "pointer" }}>Close</motion.button>
+            <motion.button type="button" autoFocus whileTap={{ scale: 0.94 }} transition={SPRING.pop} onClick={() => show(null)} style={{ position: "relative", alignSelf: "flex-start", border: 0, borderRadius: corner(999), padding: "9px 16px", fontSize: 13, fontWeight: 600, background: INVERSE, boxShadow: LIFT, color: ON_INVERSE, cursor: "pointer" }}>Close</motion.button>
           </motion.div>
         )}
       </AnimatePresence>

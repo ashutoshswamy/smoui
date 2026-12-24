@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL3, INVERSE, ON_INVERSE, RING, SPRING } from "./tokens";
+import { ACCENT, corner, FILL3, INVERSE, ON_INVERSE, RING, SPRING } from "./tokens";
 
 export interface WaveformScrubberProps {
   /** Seconds. */
@@ -63,7 +63,7 @@ export function WaveformScrubber({ duration, value, defaultValue = 0, onChange, 
           if (e.key === "Home") { e.preventDefault(); seek(0); }
           if (e.key === "End") { e.preventDefault(); seek(duration); }
         }}
-        style={{ position: "relative", height, borderRadius: 12, cursor: "pointer", touchAction: "none", outline: "none", boxShadow: RING(key) }}
+        style={{ position: "relative", height, borderRadius: corner(12), cursor: "pointer", touchAction: "none", outline: "none", boxShadow: RING(key) }}
       >
         {[FILL3, ACCENT].map((color, layer) => (
           <div
@@ -86,7 +86,7 @@ export function WaveformScrubber({ duration, value, defaultValue = 0, onChange, 
         {bubbleAt !== null && (
           <>
             <span aria-hidden style={{ position: "absolute", top: 0, bottom: 0, left: `${bubbleAt * 100}%`, width: 2, marginLeft: -1, borderRadius: 1, background: INVERSE, opacity: 0.5, pointerEvents: "none" }} />
-            <span aria-hidden style={{ position: "absolute", bottom: "calc(100% + 6px)", left: `${bubbleAt * 100}%`, transform: "translateX(-50%)", padding: "3px 8px", borderRadius: 8, background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums", pointerEvents: "none", whiteSpace: "nowrap" }}>{clock(bubbleAt * duration)}</span>
+            <span aria-hidden style={{ position: "absolute", bottom: "calc(100% + 6px)", left: `${bubbleAt * 100}%`, transform: "translateX(-50%)", padding: "3px 8px", borderRadius: corner(8), background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, fontVariantNumeric: "tabular-nums", pointerEvents: "none", whiteSpace: "nowrap" }}>{clock(bubbleAt * duration)}</span>
           </>
         )}
       </div>

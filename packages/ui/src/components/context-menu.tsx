@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FILL3, NEGATIVE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FILL3, NEGATIVE, SPRING, SURFACE } from "./tokens";
 import { Portal, useDismiss } from "./overlay";
 
 export interface ContextMenuItem {
@@ -88,7 +88,7 @@ export function ContextMenu({ items, children, className }: ContextMenuProps) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: reduce ? 1 : 0.96, transition: { duration: 0.12 } }}
               transition={SPRING.pop}
-              style={{ position: "absolute", left: fit.x, top: fit.y, transformOrigin: `${fit.ox}px ${fit.oy}px`, minWidth: 200, maxWidth: "calc(100vw - 16px)", padding: 6, borderRadius: 16, background: SURFACE, pointerEvents: "auto", outline: "none", fontSize: 14 }}
+              style={{ position: "absolute", left: fit.x, top: fit.y, transformOrigin: `${fit.ox}px ${fit.oy}px`, minWidth: 200, maxWidth: "calc(100vw - 16px)", padding: 6, borderRadius: corner(16), background: SURFACE, boxShadow: EDGE, pointerEvents: "auto", outline: "none", fontSize: 14 }}
             >
               {items.map((it, i) => (
                 <div key={it.label}>
@@ -100,7 +100,7 @@ export function ContextMenu({ items, children, className }: ContextMenuProps) {
                     aria-disabled={it.disabled || undefined}
                     onPointerEnter={() => !it.disabled && setActive(i)}
                     onClick={() => pick(i)}
-                    style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", gap: 24, border: 0, borderRadius: 10, padding: "9px 12px", font: "inherit", textAlign: "left", cursor: it.disabled ? "default" : "pointer", color: it.danger ? NEGATIVE : "inherit", opacity: it.disabled ? 0.4 : 1, background: active === i ? FILL3 : "transparent", transition: "background-color .1s" }}
+                    style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", gap: 24, border: 0, borderRadius: corner(10), padding: "9px 12px", font: "inherit", textAlign: "left", cursor: it.disabled ? "default" : "pointer", color: it.danger ? NEGATIVE : "inherit", opacity: it.disabled ? 0.4 : 1, background: active === i ? FILL3 : "transparent", transition: "background-color .1s" }}
                   >
                     <span>{it.label}</span>
                     {it.hint && <span style={{ opacity: 0.55, fontSize: 12 }}>{it.hint}</span>}

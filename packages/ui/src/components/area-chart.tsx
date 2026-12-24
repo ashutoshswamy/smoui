@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { useRef } from "react";
-import { ACCENT, FADE_BLUR, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, FADE_BLUR, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 import { fmtWith, smooth, useWidth } from "./size";
 
 export interface ChartPoint {
@@ -96,7 +96,7 @@ export function AreaChart({ data, height = 200, format: fmt, prefix, suffix, lab
           initial={false}
           animate={{ opacity: active ? 1 : 0, y: active ? 0 : 6, scale: active ? 1 : 0.85 }}
           transition={{ default: SPRING.pop, opacity: { duration: 0.15 } }}
-          style={{ transform: "translateX(-50%)", transformOrigin: "50% 100%", whiteSpace: "nowrap", padding: "6px 10px", borderRadius: 10, background: INVERSE, color: ON_INVERSE, fontSize: 13, fontWeight: 600 }}
+          style={{ transform: "translateX(-50%)", transformOrigin: "50% 100%", whiteSpace: "nowrap", padding: "6px 10px", borderRadius: corner(10), background: INVERSE, color: ON_INVERSE, fontSize: 13, fontWeight: 600 }}
         >
           <span style={{ opacity: 0.6, fontWeight: 500, marginRight: 8 }}>{data[idx].label}</span>
           <AnimatePresence mode="popLayout" initial={false}>

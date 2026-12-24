@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { FILL1, FILL3 } from "./tokens";
+import { corner, EDGE, FILL1, FILL3 } from "./tokens";
 import { useStretchTrack } from "./stretch";
 
 export interface PillNavItem {
@@ -25,9 +25,9 @@ export function PillNav({ items, defaultValue, onChange, className }: PillNavPro
     <nav
       ref={track.container}
       className={className}
-      style={{ position: "relative", display: "inline-flex", gap: 2, padding: 4, borderRadius: 999, background: FILL1 }}
+      style={{ position: "relative", display: "inline-flex", gap: 2, padding: 4, borderRadius: corner(999), background: FILL1, boxShadow: EDGE }}
     >
-      <motion.span aria-hidden style={{ ...track.style, top: 4, bottom: 4, borderRadius: 999, background: FILL3 }} />
+      <motion.span aria-hidden style={{ ...track.style, top: 4, bottom: 4, borderRadius: corner(999), background: FILL3 }} />
       {items.map((item, i) => {
         const on = item.id === active;
         return (
@@ -43,7 +43,7 @@ export function PillNav({ items, defaultValue, onChange, className }: PillNavPro
             style={{
               position: "relative",
               padding: "8px 16px",
-              borderRadius: 999,
+              borderRadius: corner(999),
               border: 0,
               background: "transparent",
               color: "inherit",

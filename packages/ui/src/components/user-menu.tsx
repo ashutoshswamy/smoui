@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FILL2, FILL3, NEGATIVE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FILL2, FILL3, NEGATIVE, SPRING, SURFACE } from "./tokens";
 import { Avatar } from "./avatar";
 
 export interface UserMenuItem {
@@ -60,11 +60,11 @@ export function UserMenu({ name, email, avatar, items = [], onSignOut, align = "
     else if (to >= 0) { e.preventDefault(); all[to]?.focus(); }
     else if (e.key === "Tab") setOpen(false);
   };
-  const row = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, width: "100%", boxSizing: "border-box", border: 0, background: "transparent", color: "inherit", font: "inherit", fontSize: 14, textAlign: "left", padding: "10px 12px", borderRadius: 12, cursor: "pointer", textDecoration: "none" } as const;
+  const row = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, width: "100%", boxSizing: "border-box", border: 0, background: "transparent", color: "inherit", font: "inherit", fontSize: 14, textAlign: "left", padding: "10px 12px", borderRadius: corner(12), cursor: "pointer", textDecoration: "none" } as const;
 
   return (
     <div ref={root} className={className} style={{ position: "relative", display: "inline-block", height: "fit-content" /* a stretching flex parent must not move the card away from the avatar */ }} onKeyDown={nav}>
-      <motion.button ref={trigger} type="button" aria-haspopup="menu" aria-expanded={open} aria-label={`Account menu for ${name}`} onClick={() => setOpen((o) => !o)} whileTap={{ scale: 0.92 }} transition={SPRING.pop} style={{ display: "block", padding: 0, border: 0, background: "none", borderRadius: 999, cursor: "pointer" }}>
+      <motion.button ref={trigger} type="button" aria-haspopup="menu" aria-expanded={open} aria-label={`Account menu for ${name}`} onClick={() => setOpen((o) => !o)} whileTap={{ scale: 0.92 }} transition={SPRING.pop} style={{ display: "block", padding: 0, border: 0, background: "none", borderRadius: corner(999), cursor: "pointer" }}>
         <Avatar name={name} src={avatar} size={40} />
       </motion.button>
       <AnimatePresence>
@@ -77,7 +77,7 @@ export function UserMenu({ name, email, avatar, items = [], onSignOut, align = "
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
             exit={reduce ? undefined : { opacity: 0, scale: 0.95, transition: { duration: 0.12 } }}
             transition={{ scale: SPRING.soft, opacity: { duration: 0.15 }, filter: { duration: 0.15 } }}
-            style={{ position: "absolute", [place.up ? "bottom" : "top"]: "calc(100% + 8px)", [align === "end" ? "right" : "left"]: align === "end" ? -place.dx : place.dx, width: 264, maxWidth: "calc(100vw - 16px)", padding: 8, borderRadius: 22, background: SURFACE, zIndex: 20, transformOrigin: `${place.up ? "bottom" : "top"} ${align === "end" ? "right" : "left"}` }}
+            style={{ position: "absolute", [place.up ? "bottom" : "top"]: "calc(100% + 8px)", [align === "end" ? "right" : "left"]: align === "end" ? -place.dx : place.dx, width: 264, maxWidth: "calc(100vw - 16px)", padding: 8, borderRadius: corner(22), background: SURFACE, boxShadow: EDGE, zIndex: 20, transformOrigin: `${place.up ? "bottom" : "top"} ${align === "end" ? "right" : "left"}` }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 12px 12px" }}>
               <Avatar name={name} src={avatar} size={36} />

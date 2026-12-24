@@ -1,13 +1,13 @@
 import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { FILL2, fill } from "./tokens";
+import { corner, FILL2, fill } from "./tokens";
 
 export interface SkeletonProps {
   /** `text` draws `lines` lines (the last one shorter), `circle` is round, `rect` is a block. */
   variant?: "text" | "circle" | "rect";
   width?: number | string;
   height?: number | string;
-  /** Corner radius in px for `rect`. */
+  /** Corner radius in px for `rect`. Follows the current style when left out. */
   radius?: number;
   /** Number of lines for `text`. */
   lines?: number;
@@ -31,7 +31,7 @@ function Bar({ style }: { style: CSSProperties }) {
 }
 
 /** Placeholder shaped like the content it stands in for. A soft highlight sweeps across; with reduced motion it is a still block. Hidden from screen readers: put aria-busy on the region that is loading. */
-export function Skeleton({ variant = "rect", width, height, radius = 12, lines = 3, className }: SkeletonProps) {
+export function Skeleton({ variant = "rect", width, height, radius, lines = 3, className }: SkeletonProps) {
   if (variant === "text") {
     return (
       <span className={className} style={{ display: "grid", gap: 8, width: width ?? "100%" }}>
@@ -40,5 +40,5 @@ export function Skeleton({ variant = "rect", width, height, radius = 12, lines =
     );
   }
   const size = variant === "circle" ? (height ?? width ?? 44) : undefined;
-  return <span className={className} style={{ display: "block", width: variant === "circle" ? size : width ?? "100%", height: variant === "circle" ? size : height ?? 80 }}><Bar style={{ width: "100%", height: "100%", borderRadius: variant === "circle" ? 999 : radius }} /></span>;
+  return <span className={className} style={{ display: "block", width: variant === "circle" ? size : width ?? "100%", height: variant === "circle" ? size : height ?? 80 }}><Bar style={{ width: "100%", height: "100%", borderRadius: variant === "circle" ? 999 : radius ?? corner(12) }} /></span>;
 }

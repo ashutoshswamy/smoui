@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { FILL1, FILL2 } from "./tokens";
+import { corner, EDGE, FILL1, FILL2 } from "./tokens";
 import { ICONS } from "./icons";
 import { useStretch } from "./stretch";
 import { useTransform } from "motion/react";
@@ -53,8 +53,8 @@ export function PlanCompare({ plans, rows, featured = 1, className }: PlanCompar
     ) : <span aria-label="Not included" role="img" style={{ width: 10, height: 2, borderRadius: 1, background: "currentColor", opacity: 0.25 }} />;
 
   return (
-    <div ref={ref} className={className} onPointerLeave={() => setCol(featured)} style={{ position: "relative", width: "100%", maxWidth: 460, borderRadius: 24, background: FILL1, padding: "10px 0" }} role="table" aria-label="Plan comparison">
-      <motion.span aria-hidden style={{ position: "absolute", left: 0, top: 6, bottom: 6, borderRadius: 18, background: FILL2, pointerEvents: "none", x: hx.a, width: w, opacity: ready ? 1 : 0 }} />
+    <div ref={ref} className={className} onPointerLeave={() => setCol(featured)} style={{ position: "relative", width: "100%", maxWidth: 460, borderRadius: corner(24), background: FILL1, boxShadow: EDGE, padding: "10px 0" }} role="table" aria-label="Plan comparison">
+      <motion.span aria-hidden style={{ position: "absolute", left: 0, top: 6, bottom: 6, borderRadius: corner(18), background: FILL2, pointerEvents: "none", x: hx.a, width: w, opacity: ready ? 1 : 0 }} />
       <div role="row" style={{ position: "relative", display: "grid", gridTemplateColumns: COLS(plans.length), alignItems: "center", padding: "6px 12px", fontSize: 13, fontWeight: 600 }}>
         <span role="columnheader" aria-label="Feature" />
         {plans.map((p, i) => (

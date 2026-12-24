@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ACCENT, FILL2, INK, NEGATIVE, ON_ACCENT, ON_POSITIVE, POSITIVE, WARNING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, INK, NEGATIVE, ON_ACCENT, ON_POSITIVE, POSITIVE, WARNING } from "./tokens";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
 import { RollingNumber } from "./rolling-number";
@@ -27,8 +27,8 @@ export function Badge({ children, tone = "neutral", variant = "soft", icon, size
   const c = tone === "neutral" ? null : COLOR[tone];
   const solid = variant === "solid" && c;
   const style = {
-    display: "inline-flex", alignItems: "center", gap: 5, height: h, padding: size === "sm" ? "0 8px" : "0 10px", borderRadius: 999, fontSize: size === "sm" ? 11 : 12, fontWeight: 600, lineHeight: 1, whiteSpace: "nowrap",
-    background: !c ? FILL2 : solid ? c : `color-mix(in srgb, ${c} 16%, transparent)`,
+    display: "inline-flex", alignItems: "center", gap: 5, height: h, padding: size === "sm" ? "0 8px" : "0 10px", borderRadius: corner(999), fontSize: size === "sm" ? 11 : 12, fontWeight: 600, lineHeight: 1, whiteSpace: "nowrap",
+    background: !c ? FILL2 : solid ? c : `color-mix(in srgb, ${c} 16%, transparent)`, boxShadow: EDGE,
     color: !c ? "inherit" : solid ? ON[tone as Exclude<BadgeTone, "neutral">] : `color-mix(in srgb, ${c} 62%, ${INK})`,
   } as const;
   return (

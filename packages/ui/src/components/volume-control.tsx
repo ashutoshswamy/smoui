@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
-import { ACCENT, FILL2, FILL3, RING, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, FILL3, RING, SPRING } from "./tokens";
 
 export interface VolumeControlProps {
   /** 0 to 1. */
@@ -41,7 +41,7 @@ export function VolumeControl({ value, defaultValue = 0.7, onChange, onMuteChang
   });
 
   return (
-    <div className={className} style={{ display: "inline-flex", alignItems: "center", gap: 6, minWidth: 200, height: 48, padding: "0 16px 0 6px", borderRadius: 999, background: FILL2 }}>
+    <div className={className} style={{ display: "inline-flex", alignItems: "center", gap: 6, minWidth: 200, height: 48, padding: "0 16px 0 6px", borderRadius: corner(999), background: FILL2, boxShadow: EDGE }}>
       <motion.button
         type="button"
         aria-label={shown === 0 ? "Unmute" : "Mute"}
@@ -50,7 +50,7 @@ export function VolumeControl({ value, defaultValue = 0.7, onChange, onMuteChang
         whileTap={{ scale: 0.88 }}
         transition={SPRING.pop}
         {...kb("m")}
-        style={{ display: "grid", placeItems: "center", width: 36, height: 36, border: 0, borderRadius: 999, background: "none", color: "inherit", cursor: "pointer", padding: 0, boxShadow: RING(key === "m") }}
+        style={{ display: "grid", placeItems: "center", width: 36, height: 36, border: 0, borderRadius: 999, background: "none", color: "inherit", cursor: "pointer", padding: 0 }}
       >
         <Icon name={shown === 0 ? "speakerXMark" : "speakerWave"} size={20} />
       </motion.button>
@@ -75,7 +75,7 @@ export function VolumeControl({ value, defaultValue = 0.7, onChange, onMuteChang
           if (e.key === "End") { e.preventDefault(); set(1); }
         }}
         {...kb("s")}
-        style={{ position: "relative", flex: 1, height: 36, display: "flex", alignItems: "center", cursor: "pointer", touchAction: "none", outline: "none", borderRadius: 12, boxShadow: RING(key === "s") }}
+        style={{ position: "relative", flex: 1, height: 36, display: "flex", alignItems: "center", cursor: "pointer", touchAction: "none", outline: "none", borderRadius: corner(12), boxShadow: RING(key === "s") }}
       >
         <span aria-hidden style={{ position: "relative", display: "block", width: "100%", height: 6, borderRadius: 3, background: FILL3, overflow: "hidden" }}>
           <motion.span initial={false} animate={{ scaleX: shown }} transition={drag || reduce ? { duration: 0 } : SPRING.calm} style={{ display: "block", height: "100%", background: ACCENT, transformOrigin: "left" }} />

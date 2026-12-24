@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, INK, ON_ACCENT, SPRING, tone } from "./tokens";
+import { ACCENT, corner, FILL2, INK, LIFT, ON_ACCENT, SPRING, tone } from "./tokens";
 
 export interface ScheduleEvent {
   id: string;
@@ -65,7 +65,7 @@ export function Schedule({ events, from = 8, to = 18, now, hour = 60, className 
               initial={reduce ? false : { opacity: 0, y: 14, scale: 0.96 }} animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 14, scale: 1, height: isOpen ? Math.max(h, 76) : h, zIndex: isOpen ? 3 : 1 }}
               whileHover={reduce ? undefined : { x: 2 }}
               transition={{ default: { ...SPRING.settle, delay: inView ? k * 0.06 : 0 }, height: SPRING.soft, opacity: { duration: 0.25 } }}
-              style={{ position: "absolute", top, left: `calc(${(l / cols) * 100}% + ${l ? 3 : 0}px)`, width: `calc(${100 / cols}% - ${l ? 3 : 0}px)`, padding: "6px 10px", border: 0, borderRadius: 14, background: isOpen ? ACCENT : tone(l % 2 ? 22 : 32), color: isOpen ? ON_ACCENT : INK, font: "inherit", textAlign: "left", cursor: "pointer", overflow: "hidden", transition: "background .2s, color .2s" }}
+              style={{ position: "absolute", top, left: `calc(${(l / cols) * 100}% + ${l ? 3 : 0}px)`, width: `calc(${100 / cols}% - ${l ? 3 : 0}px)`, padding: "6px 10px", border: 0, borderRadius: corner(14), background: isOpen ? ACCENT : tone(l % 2 ? 22 : 32), boxShadow: LIFT, color: isOpen ? ON_ACCENT : INK, font: "inherit", textAlign: "left", cursor: "pointer", overflow: "hidden", transition: "background .2s, color .2s" }}
             >
               <span style={{ display: "block", fontSize: 13, fontWeight: 600, lineHeight: 1.25, whiteSpace: isOpen ? "normal" : "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{e.title}</span>
               <span style={{ display: "block", fontSize: 11.5, opacity: 0.75, marginTop: 1, fontVariantNumeric: "tabular-nums" }}>{e.start}–{e.end}{isOpen && e.where ? ` · ${e.where}` : ""}</span>

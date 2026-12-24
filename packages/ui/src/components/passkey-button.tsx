@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL2, FILL3, NEGATIVE, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL2, FILL3, NEGATIVE, ON_ACCENT, SPRING } from "./tokens";
 import { Paths } from "./icon";
 
 export interface PasskeyButtonProps {
@@ -40,11 +40,11 @@ export function PasskeyButton({ onAuthenticate, children = "Continue with passke
       aria-disabled={phase !== "idle" || undefined}
       whileTap={phase === "idle" ? { scale: 0.97 } : undefined}
       transition={SPRING.pop}
-      style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 14, minWidth: 264, border: 0, borderRadius: 999, background: FILL2, color: "inherit", font: "inherit", fontSize: 15, fontWeight: 600, padding: "8px 24px 8px 8px", cursor: phase === "idle" ? "pointer" : "default" }}
+      style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 14, minWidth: 264, border: 0, borderRadius: corner(999), background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 15, fontWeight: 600, padding: "8px 24px 8px 8px", cursor: phase === "idle" ? "pointer" : "default" }}
     >
       <span style={{ position: "relative", display: "grid", placeItems: "center", width: 40, height: 40, flexShrink: 0 }}>
         {phase === "scan" && !reduce && [0, 1].map((i) => (
-          <motion.span key={i} aria-hidden initial={{ scale: 1, opacity: 0.35 }} animate={{ scale: 2, opacity: 0 }} transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.7, ease: "easeOut" }} style={{ position: "absolute", inset: 0, borderRadius: 999, background: ACCENT }} />
+          <motion.span key={i} aria-hidden initial={{ scale: 1, opacity: 0.35 }} animate={{ scale: 2, opacity: 0 }} transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.7, ease: "easeOut" }} style={{ position: "absolute", inset: 0, borderRadius: corner(999), background: ACCENT }} />
         ))}
         <span style={{ position: "relative", display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: 999, background: badge, color: onBadge ? ON_ACCENT : "inherit", transition: "background-color .25s" }}>
           {/* ponytail: icons stacked in place and cross-faded; popLayout offset the tick */}

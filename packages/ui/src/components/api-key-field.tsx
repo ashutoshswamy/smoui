@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL2, FILL3, NEGATIVE, POSITIVE, SPRING, SURFACE, WARNING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL2, FILL3, MONO, NEGATIVE, POSITIVE, SPRING, SURFACE, WARNING } from "./tokens";
 import { Icon, Paths } from "./icon";
 
 export interface ApiKeyFieldProps {
@@ -71,21 +71,21 @@ export function ApiKeyField({ value, label = "Secret key", onRegenerate, meta, a
     try { const next = await onRegenerate!(); setKey(next); setAsk(false); reveal(true); } catch { setFailed(true); }
     setBusy(false);
   };
-  const icon: React.CSSProperties = { border: 0, width: 40, height: 40, borderRadius: 999, background: FILL3, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0, flex: "none" };
-  const text: React.CSSProperties = { border: 0, borderRadius: 999, padding: "9px 16px", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer", background: FILL3, color: "inherit" };
+  const icon: React.CSSProperties = { border: 0, width: 40, height: 40, borderRadius: corner(999), background: FILL3, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0, flex: "none" };
+  const text: React.CSSProperties = { border: 0, borderRadius: corner(999), padding: "9px 16px", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer", background: FILL3, color: "inherit" };
   const tone = env ? (env[2].toLowerCase() === "live" ? POSITIVE : WARNING) : ACCENT;
 
   return (
-    <div className={className} style={{ width: "100%", maxWidth: 440, borderRadius: 26, background: FILL2, padding: 16 }}>
+    <div className={className} style={{ width: "100%", maxWidth: 440, borderRadius: corner(26), background: FILL2, boxShadow: EDGE, padding: 16 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "0 4px" }}>
         <span id={id} style={{ fontSize: 14, fontWeight: 600 }}>{label}</span>
-        {env && <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 999, color: tone, background: `color-mix(in srgb, ${tone} 14%, transparent)` }}>{env[2][0].toUpperCase() + env[2].slice(1).toLowerCase()}</span>}
+        {env && <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: corner(999), color: tone, background: `color-mix(in srgb, ${tone} 14%, transparent)` }}>{env[2][0].toUpperCase() + env[2].slice(1).toLowerCase()}</span>}
       </div>
 
-      <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 8, marginTop: 10, borderRadius: 20, padding: "10px 10px 10px 16px", background: SURFACE, overflow: "hidden" }}>
+      <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 8, marginTop: 10, borderRadius: corner(20), padding: "10px 10px 10px 16px", background: SURFACE, boxShadow: EDGE, overflow: "hidden" }}>
         <code
           role="textbox" aria-readonly="true" aria-labelledby={id} aria-label={show ? `${label}: ${key}` : `${label}, ends in ${key.slice(-4)}`} tabIndex={0}
-          style={{ flex: 1, minWidth: 0, fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: 14, lineHeight: 1.6, wordBreak: "break-all", userSelect: show ? "all" : "none", outline: "none" }}
+          style={{ flex: 1, minWidth: 0, fontFamily: MONO, fontSize: 14, lineHeight: 1.6, wordBreak: "break-all", userSelect: show ? "all" : "none", outline: "none" }}
         >
           {key.split("").map((c, i) => <Ch key={i} c={c} i={i} secret={i >= pre && i < key.length - 4} shown={show} wave={wave} reduce={reduce} />)}
         </code>
@@ -120,7 +120,7 @@ export function ApiKeyField({ value, label = "Secret key", onRegenerate, meta, a
           <AnimatePresence initial={false}>
             {ask && (
               <motion.div key="ask" id={`${id}-ask`} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={reduce ? { duration: 0 } : SPRING.soft} role="alertdialog" aria-label="Regenerate key" style={{ overflow: "hidden" }}>
-                <div style={{ marginTop: 10, borderRadius: 20, padding: 16, background: SURFACE, fontSize: 14 }}>
+                <div style={{ marginTop: 10, borderRadius: corner(20), padding: 16, background: SURFACE, boxShadow: EDGE, fontSize: 14 }}>
                   <p style={{ margin: 0, lineHeight: 1.45 }}><b>Rotate this key?</b> The current one stops working at once, and anything using it fails until you update it.</p>
                   {failed && <p role="alert" style={{ margin: "8px 0 0", color: NEGATIVE }}>Could not rotate the key. Try again.</p>}
                   <div style={{ display: "flex", gap: 8, marginTop: 14 }}>

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL2, SPRING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, SPRING } from "./tokens";
 import { Icon } from "./icon";
 
 export interface NumberStepperProps {
@@ -34,7 +34,7 @@ export function NumberStepper({ defaultValue = 1, min = 0, max = 99, onChange, c
     border: 0,
     color: "inherit",
     cursor: "pointer",
-    ...(buttonClassName ? {} : { width: 36, height: 36, borderRadius: 999, background: FILL2 }),
+    ...(buttonClassName ? {} : { width: 36, height: 36, borderRadius: corner(999), background: FILL2, boxShadow: EDGE }),
   } as const;
 
   return (

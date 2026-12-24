@@ -1,7 +1,7 @@
 {
   "name": "@ashutoshswamy/smoui",
-  "version": "0.1.0",
-  "description": "Animated React components built on motion: inputs, cards, charts, auth, finance, media and AI agent UI. Flat fills, spring motion, typed.",
+  "version": "0.2.0",
+  "description": "Animated React components built on motion: inputs, cards, charts, auth, finance, media and AI agent UI. Five named styles, spring motion, typed.",
   "keywords": [
     "react",
     "react-components",
@@ -63,6 +63,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./styles": {
+      "types": "./dist/styles.d.ts",
+      "import": "./dist/styles.js",
+      "require": "./dist/styles.cjs"
     }
   },
   "scripts": {

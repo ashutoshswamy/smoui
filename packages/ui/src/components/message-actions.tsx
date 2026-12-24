@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, SPRING } from "./tokens";
+import { ACCENT, corner, FILL2, SPRING } from "./tokens";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
 
@@ -21,7 +21,7 @@ export function MessageActions({ text = "", onFeedback, onRegenerate, className 
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const btn = { width: 34, height: 34, display: "grid", placeItems: "center", border: 0, borderRadius: 10, background: "transparent", color: "inherit", cursor: "pointer", position: "relative" } as const;
+  const btn = { width: 34, height: 34, display: "grid", placeItems: "center", border: 0, borderRadius: corner(10), background: "transparent", color: "inherit", cursor: "pointer", position: "relative" } as const;
   const swap = (k: string, children: React.ReactNode) => (
     <AnimatePresence mode="popLayout" initial={false}>
       <motion.span key={k} initial={reduce ? false : { scale: 0.4, opacity: 0, rotate: -30 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} exit={reduce ? undefined : { scale: 0.4, opacity: 0 }} transition={SPRING.pop} style={{ display: "grid" }}>{children}</motion.span>

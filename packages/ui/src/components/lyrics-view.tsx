@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { SPRING } from "./tokens";
+import { corner, SPRING } from "./tokens";
 
 export interface LyricLine {
   /** Seconds when the line starts. */
@@ -41,7 +41,7 @@ export function LyricsView({ lines, currentTime, onSeek, height = 320, label = "
       aria-label={label}
       tabIndex={0}
       className={className}
-      style={{ height, overflowY: "auto", padding: `${height / 2 - 24}px 20px`, scrollbarWidth: "none", WebkitMaskImage: mask, maskImage: mask, borderRadius: 20 }}
+      style={{ height, overflowY: "auto", padding: `${height / 2 - 24}px 20px`, scrollbarWidth: "none", WebkitMaskImage: mask, maskImage: mask, borderRadius: corner(20) }}
     >
       <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 10 }}>
         {lines.map((l, i) => {
@@ -54,7 +54,7 @@ export function LyricsView({ lines, currentTime, onSeek, height = 320, label = "
                 initial={false}
                 animate={{ opacity: i === active ? 1 : Math.max(0.18, 0.55 - d * 0.14), scale: i === active ? 1 : 0.94, filter: reduce ? "blur(0px)" : `blur(${i === active ? 0 : Math.min(d, 3) * 0.7}px)` }}
                 transition={reduce ? { duration: 0 } : SPRING.calm}
-                style={{ display: "block", width: "100%", padding: "4px 0", border: 0, background: "none", color: "inherit", font: "inherit", fontSize: 26, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2, textAlign: "left", cursor: onSeek ? "pointer" : "default", transformOrigin: "left center", borderRadius: 8 }}
+                style={{ display: "block", width: "100%", padding: "4px 0", border: 0, background: "none", color: "inherit", font: "inherit", fontSize: 26, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2, textAlign: "left", cursor: onSeek ? "pointer" : "default", transformOrigin: "left center", borderRadius: corner(8) }}
               >
                 {l.text}
               </motion.button>

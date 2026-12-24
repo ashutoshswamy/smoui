@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FADE_BLUR, SPRING } from "./tokens";
 import { Paths } from "./icon";
+import { useCorner } from "./style-provider";
 
 export interface StatefulButtonProps {
   children: ReactNode;
@@ -26,6 +27,7 @@ type Phase = "idle" | "loading" | "success" | "error";
 export function StatefulButton({
   children, onClick, loadingLabel = "Saving", successLabel = "Saved", errorLabel = "Failed", resetMs = 1800, type = "button", style, className,
 }: StatefulButtonProps) {
+  const cornerOf = useCorner();
   const [phase, setPhase] = useState<Phase>("idle");
   const reduce = useReducedMotion();
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -50,7 +52,7 @@ export function StatefulButton({
       onClick={run}
       whileTap={phase === "idle" ? { scale: 0.96 } : undefined}
       transition={SPRING.soft}
-      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 999, overflow: "hidden", cursor: phase === "idle" ? "pointer" : "default", ...style }}
+      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: cornerOf(999), overflow: "hidden", cursor: phase === "idle" ? "pointer" : "default", ...style }}
     >
       <AnimatePresence mode="popLayout" initial={false}>
         {phase !== "idle" && (

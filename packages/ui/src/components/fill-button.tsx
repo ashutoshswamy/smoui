@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useRef } from "react";
 import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, ON_ACCENT, SPRING } from "./tokens";
 
 export interface FillButtonProps {
   children: ReactNode;
@@ -44,7 +44,7 @@ export function FillButton({ children, onClick, className }: FillButtonProps) {
       onBlur={() => centre(false)}
       whileTap={{ scale: 0.97 }}
       transition={SPRING.pop}
-      style={{ position: "relative", overflow: "hidden", isolation: "isolate", border: 0, background: FILL2, color: "inherit", font: "inherit", cursor: "pointer", borderRadius: 999, padding: "14px 26px" }}
+      style={{ position: "relative", overflow: "hidden", isolation: "isolate", border: 0, background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", cursor: "pointer", borderRadius: corner(999), padding: "14px 26px" }}
     >
       <span style={label}>{children}</span>
       {/* Same label again, in the filled colour, revealed by the same circle that reveals the fill. */}

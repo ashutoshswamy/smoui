@@ -1,8 +1,9 @@
 import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FILL1, FILL2, FILL3, SPRING } from "./tokens";
+import { EDGE, FILL1, FILL2, FILL3, SPRING } from "./tokens";
 import { Paths } from "./icon";
 import { ICONS } from "./icons";
+import { useCorner } from "./style-provider";
 
 export interface TagInputProps {
   value?: string[];
@@ -16,6 +17,7 @@ export interface TagInputProps {
 
 /** Type and press Enter or comma to add a tag. Tags pop in and out on springs and the rest reflow. Backspace removes the last. */
 export function TagInput({ value, defaultValue = [], onChange, label, placeholder = "Add a tag", className }: TagInputProps) {
+  const cornerOf = useCorner();
   const [inner, setInner] = useState(defaultValue);
   const tags = value ?? inner;
   const [text, setText] = useState("");
@@ -37,7 +39,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
       transition={SPRING.calm}
       className={className}
       onPointerDown={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); input.current?.focus(); } }}
-      style={{ position: "relative", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, minWidth: 240, minHeight: 56, padding: 10, borderRadius: 14, background: focused ? FILL2 : FILL1, transition: "background .18s", cursor: "text" }}
+      style={{ position: "relative", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, minWidth: 240, minHeight: 56, padding: 10, borderRadius: cornerOf(14), background: focused ? FILL2 : FILL1, boxShadow: EDGE, transition: "background .18s", cursor: "text" }}
     >
       <AnimatePresence initial={false} mode="popLayout">
         {tags.map((t) => (
@@ -48,7 +50,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
             animate={{ scale: 1, opacity: 1 }}
             exit={reduce ? undefined : { scale: 0.5, opacity: 0 }}
             transition={{ default: SPRING.pop, layout: SPRING.calm, opacity: { duration: 0.15 } }}
-            style={{ display: "inline-flex", alignItems: "center", gap: 4, height: 32, padding: "0 6px 0 12px", borderRadius: 10, background: FILL3, fontSize: 14 }}
+            style={{ display: "inline-flex", alignItems: "center", gap: 4, height: 32, padding: "0 6px 0 12px", borderRadius: cornerOf(10), background: FILL3, fontSize: 14 }}
           >
             {t}
             <button

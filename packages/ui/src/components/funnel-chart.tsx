@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { SPRING, tone } from "./tokens";
+import { corner, SPRING, tone } from "./tokens";
 import { fmtWith } from "./size";
 import type { ChartPoint } from "./area-chart";
 
@@ -30,7 +30,7 @@ export function FunnelChart({ data, format: fmt, prefix, suffix, label = "Funnel
             initial={reduce ? false : { scaleX: 0, opacity: 0 }}
             animate={{ scaleX: inView ? Math.max(0.18, d.value / top) : 0, opacity: inView ? (hot === null || hot === i ? 1 : 0.45) : 0, scaleY: hot === i ? 1.06 : 1 }}
             transition={reduce ? { duration: 0 } : { scaleX: { ...SPRING.calm, delay: i * 0.1 }, scaleY: SPRING.pop, opacity: { duration: 0.2 } }}
-            style={{ width: "100%", height: 44, borderRadius: 14, background: tone(100 - i * (70 / Math.max(1, data.length - 1))), transformOrigin: "50% 50%" }}
+            style={{ width: "100%", height: 44, borderRadius: corner(14), background: tone(100 - i * (70 / Math.max(1, data.length - 1))), transformOrigin: "50% 50%" }}
           />
         </div>
       ))}

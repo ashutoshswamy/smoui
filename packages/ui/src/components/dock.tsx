@@ -8,7 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { FILL2, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, FILL2, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 
 export interface DockItem {
   label: string;
@@ -109,7 +109,7 @@ function DockIcon({
           fontSize: 12,
           fontWeight: 500,
           padding: "5px 9px",
-          borderRadius: 9,
+          borderRadius: corner(9),
           background: INVERSE,
           color: ON_INVERSE,
           pointerEvents: "none",

@@ -1,7 +1,7 @@
 // Adapted from "Slide to Confirm" by Kokonut UI (https://kokonutui.com), MIT licence. Restyled with smoui tokens, no Tailwind or lucide dependency.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
-import { FILL2, INVERSE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
+import { corner, EDGE, FILL2, INVERSE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
 import { Paths } from "./icon";
 import { ICONS } from "./icons";
 
@@ -128,7 +128,7 @@ export function SlideToConfirm({ label = "Slide to confirm", confirmingLabel = "
 
   return (
     <div className={className} data-phase={phase} style={{ position: "relative", width: "100%", maxWidth: 340, userSelect: "none" }}>
-      <div ref={track} style={{ position: "relative", height: H, borderRadius: 999, overflow: "hidden", background: FILL2, opacity: disabled ? 0.5 : 1 }}>
+      <div ref={track} style={{ position: "relative", height: H, borderRadius: corner(999), overflow: "hidden", background: FILL2, boxShadow: EDGE, opacity: disabled ? 0.5 : 1 }}>
         <motion.span aria-hidden style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", paddingLeft: 24, fontSize: 14, fontWeight: 500, whiteSpace: "nowrap", opacity: labelOpacity }}>{label}</motion.span>
         <motion.div aria-hidden style={{ position: "absolute", inset: 0, background: done ? POSITIVE : INVERSE, transition: "background .3s", clipPath: clip, opacity: inkOpacity, color: done ? "#04140a" : ON_INVERSE }}>
           <AnimatePresence initial={false} mode="popLayout">
@@ -145,7 +145,7 @@ export function SlideToConfirm({ label = "Slide to confirm", confirmingLabel = "
           aria-label={`${label}. Press Enter to confirm.`}
           aria-disabled={disabled || phase !== "idle"}
           onClick={click} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}
-          style={{ x, position: "absolute", left: INSET, top: INSET, width: THUMB, height: THUMB, display: "grid", placeItems: "center", border: 0, borderRadius: 999, padding: 0, touchAction: "none", cursor: phase === "dragging" ? "grabbing" : disabled ? "default" : "grab", background: "var(--smoui-knob, Canvas)", color: "inherit", outlineOffset: 2 }}
+          style={{ x, position: "absolute", left: INSET, top: INSET, width: THUMB, height: THUMB, display: "grid", placeItems: "center", border: 0, borderRadius: corner(999), padding: 0, touchAction: "none", cursor: phase === "dragging" ? "grabbing" : disabled ? "default" : "grab", background: "var(--smoui-knob, Canvas)", color: "inherit", outlineOffset: 2 }}
         >
           <span style={{ position: "relative", width: 20, height: 20 }}>
             <motion.svg aria-hidden viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ position: "absolute", inset: 0 }}

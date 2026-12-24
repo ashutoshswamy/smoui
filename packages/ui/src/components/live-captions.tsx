@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, ON_ACCENT, SPRING } from "./tokens";
 import { Icon } from "./icon";
 
 export interface LiveCaptionsProps {
@@ -35,15 +35,15 @@ export function LiveCaptions({ text, wordsPerSecond = 3, autoPlay = true, loop =
           const state = k === i ? "now" : k < i ? "said" : "next";
           return (
             <motion.span key={k} aria-hidden initial={false} animate={{ opacity: state === "now" ? 1 : state === "said" ? 0.5 : 0.16, y: state === "now" && !reduce ? -1 : 0 }} transition={SPRING.fade}
-              style={{ display: "inline-block", marginRight: "0.28em", padding: "0 0.14em", marginLeft: "-0.14em", borderRadius: 8, background: state === "now" ? ACCENT : "transparent", color: state === "now" ? ON_ACCENT : "inherit", transition: "background .15s, color .15s" }}>{w}</motion.span>
+              style={{ display: "inline-block", marginRight: "0.28em", padding: "0 0.14em", marginLeft: "-0.14em", borderRadius: corner(8), background: state === "now" ? ACCENT : "transparent", color: state === "now" ? ON_ACCENT : "inherit", transition: "background .15s, color .15s" }}>{w}</motion.span>
           );
         })}
       </p>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <motion.button type="button" aria-label={on ? "Pause captions" : "Play captions"} onClick={() => { if (!on && i >= words.length - 1) setI(-1); setOn(!on); }} whileTap={{ scale: 0.9 }} transition={SPRING.pop}
-          style={{ border: 0, width: 36, height: 36, borderRadius: 999, background: FILL2, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0 }}><Icon name={on ? "pauseSolid" : "playSolid"} size={16} /></motion.button>
+          style={{ border: 0, width: 36, height: 36, borderRadius: corner(999), background: FILL2, boxShadow: EDGE, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0 }}><Icon name={on ? "pauseSolid" : "playSolid"} size={16} /></motion.button>
         <span aria-hidden style={{ position: "relative", flex: 1, height: 4, borderRadius: 99, background: FILL2, overflow: "hidden" }}>
-          <motion.span initial={false} animate={{ scaleX: Math.max(0, i + 1) / words.length }} transition={SPRING.calm} style={{ position: "absolute", inset: 0, transformOrigin: "left", background: ACCENT, borderRadius: 99 }} />
+          <motion.span initial={false} animate={{ scaleX: Math.max(0, i + 1) / words.length }} transition={SPRING.calm} style={{ position: "absolute", inset: 0, transformOrigin: "left", background: ACCENT, borderRadius: corner(999) }} />
         </span>
       </div>
     </div>

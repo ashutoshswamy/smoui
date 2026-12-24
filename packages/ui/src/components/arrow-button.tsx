@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, ON_ACCENT, SPRING } from "./tokens";
 import { Paths } from "./icon";
 
 export interface ArrowButtonProps {
@@ -30,7 +30,7 @@ export function ArrowButton({ children, onClick, className }: ArrowButtonProps) 
       whileFocus="hover"
       whileTap={{ scale: 0.97 }}
       transition={SPRING.pop}
-      style={{ display: "inline-flex", alignItems: "center", gap: 14, border: 0, background: FILL2, color: "inherit", font: "inherit", cursor: "pointer", borderRadius: 999, padding: "6px 6px 6px 24px" }}
+      style={{ display: "inline-flex", alignItems: "center", gap: 14, border: 0, background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", cursor: "pointer", borderRadius: corner(999), padding: "6px 6px 6px 24px" }}
     >
       <span style={{ whiteSpace: "nowrap" }}>{children}</span>
       <motion.span

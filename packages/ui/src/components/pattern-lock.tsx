@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, FILL3, NEGATIVE, POSITIVE, SPRING } from "./tokens";
+import { ACCENT, corner, FILL2, FILL3, NEGATIVE, POSITIVE, SPRING } from "./tokens";
 
 export interface PatternLockProps {
   /** Called with the dots in the order they were connected (0 to 8, row by row). Return false to reject: the pattern flashes red and clears. */
@@ -70,7 +70,7 @@ export function PatternLock({ onComplete, minLength = 4, label = "Pattern lock",
         onPointerMove={(e) => down.current && feed(e)}
         onPointerUp={() => { if (!down.current) return; down.current = false; setTip(null); finish(path); }}
         onPointerCancel={() => { down.current = false; setPath([]); setTip(null); }}
-        style={{ position: "relative", width: SIZE, height: SIZE, maxWidth: "100%", aspectRatio: "1", touchAction: "none", borderRadius: 28, background: FILL2 }}
+        style={{ position: "relative", width: SIZE, height: SIZE, maxWidth: "100%", aspectRatio: "1", touchAction: "none", borderRadius: corner(28), background: FILL2 }}
       >
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} width="100%" height="100%" aria-hidden style={{ position: "absolute", inset: 0 }}>
           <polyline points={[...path.map((i) => `${at(i).x},${at(i).y}`), ...(tip && path.length && down.current ? [`${tip.x},${tip.y}`] : [])].join(" ")} fill="none" stroke={colour} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" opacity="0.8" style={{ transition: "stroke .2s" }} />

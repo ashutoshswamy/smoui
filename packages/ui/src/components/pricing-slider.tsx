@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { motion } from "motion/react";
-import { FILL1, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, INVERSE, LIFT, ON_INVERSE, SPRING } from "./tokens";
 import { ICONS } from "./icons";
 import { JellySlider } from "./jelly-slider";
 import { RollingNumber } from "./rolling-number";
@@ -28,7 +28,7 @@ export function PricingSlider({ steps, title = "Pay for what you use", features 
   const [i, setI] = useState(Math.floor((steps.length - 1) / 2));
   const cur = steps[i];
   return (
-    <div className={className} style={{ display: "grid", gap: 22, width: "100%", maxWidth: 360, padding: 24, borderRadius: 28, background: FILL1 }}>
+    <div className={className} style={{ display: "grid", gap: 22, width: "100%", maxWidth: 360, padding: 24, borderRadius: corner(28), background: FILL1, boxShadow: EDGE }}>
       <div>
         <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>{title}</h3>
         <p style={{ margin: "4px 0 0", fontSize: 13, opacity: 0.65 }}>Slide to your expected usage.</p>
@@ -49,7 +49,7 @@ export function PricingSlider({ steps, title = "Pay for what you use", features 
           ))}
         </ul>
       )}
-      <motion.button type="button" whileTap={{ scale: 0.97 }} transition={SPRING.pop} onClick={() => onSelect?.(cur)} style={{ height: 46, border: 0, borderRadius: 14, font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer", background: INVERSE, color: ON_INVERSE }}>
+      <motion.button type="button" whileTap={{ scale: 0.97 }} transition={SPRING.pop} onClick={() => onSelect?.(cur)} style={{ height: 46, border: 0, borderRadius: corner(14), font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer", background: INVERSE, boxShadow: LIFT, color: ON_INVERSE }}>
         {cta}
       </motion.button>
     </div>

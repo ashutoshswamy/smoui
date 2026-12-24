@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL2, INVERSE, NEGATIVE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL2, INVERSE, NEGATIVE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
 import { FloatingInput } from "./floating-input";
 import { StatefulButton } from "./stateful-button";
 import { Paths } from "./icon";
@@ -48,7 +48,7 @@ export function MagicLinkForm({ onSend, title = "Sign in with email", descriptio
   const ghost = { border: 0, background: "none", color: "inherit", font: "inherit", fontSize: 14, cursor: "pointer", padding: 4 } as const;
 
   return (
-    <motion.div animate={shake} className={className} style={{ width: "100%", maxWidth: 380, padding: 28, borderRadius: 28, background: FILL2, overflow: "hidden" }}>
+    <motion.div animate={shake} className={className} style={{ width: "100%", maxWidth: 380, padding: 28, borderRadius: corner(28), background: FILL2, boxShadow: EDGE, overflow: "hidden" }}>
       <AnimatePresence mode="wait" initial={false}>
         {!sent ? (
           <motion.div key="form" exit={reduce ? undefined : { opacity: 0, y: -8, filter: "blur(4px)" }} transition={FADE_BLUR}>

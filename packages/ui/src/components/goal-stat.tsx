@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, FILL3, POSITIVE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, FILL3, POSITIVE, SPRING } from "./tokens";
 import { Counter } from "./counter";
 import { Icon } from "./icon";
 import { fmtWith } from "./size";
@@ -26,7 +26,7 @@ export function GoalStat({ label, value, goal, prefix = "", suffix = "", note, c
   const fmt = fmtWith(undefined, prefix, suffix);
   const R = 40, C = 2 * Math.PI * R;
   return (
-    <div ref={ref} className={className} style={{ display: "flex", alignItems: "center", gap: 20, padding: 20, borderRadius: 28, background: FILL2, minWidth: 280 }}>
+    <div ref={ref} className={className} style={{ display: "flex", alignItems: "center", gap: 20, padding: 20, borderRadius: corner(28), background: FILL2, boxShadow: EDGE, minWidth: 280 }}>
       <div role="img" aria-label={`${label}: ${Math.round(share * 100)} percent of goal`} style={{ position: "relative", width: 100, height: 100, flex: "none" }}>
         <svg aria-hidden viewBox="0 0 100 100" width="100" height="100" style={{ rotate: "-90deg", color: done ? POSITIVE : ACCENT, transition: "color .4s" }}>
           <circle cx="50" cy="50" r={R} fill="none" stroke={FILL3} strokeWidth="10" />

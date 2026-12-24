@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL2, FILL3, INVERSE, ON_INVERSE, POSITIVE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, FILL3, INVERSE, ON_INVERSE, POSITIVE, SPRING, SURFACE } from "./tokens";
 import { Avatar, MeshArt } from "./avatar";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
@@ -29,9 +29,9 @@ export function ContactCard({ name, role, avatar, details, className }: ContactC
     navigator.clipboard?.writeText(d.value).catch(() => undefined);
     setDone(d.label); clearTimeout(timer.current); timer.current = setTimeout(() => setDone(null), 1400);
   };
-  const face: React.CSSProperties = { position: "absolute", inset: 0, borderRadius: 28, overflow: "hidden", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" };
+  const face: React.CSSProperties = { position: "absolute", inset: 0, borderRadius: corner(28), overflow: "hidden", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" };
   const flip = (to: boolean, label: string, icon: IconName) => (
-    <motion.button type="button" onClick={() => setBack(to)} whileTap={{ scale: 0.93 }} transition={SPRING.pop} style={{ border: 0, height: 36, padding: "0 14px 0 12px", borderRadius: 999, background: FILL3, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 500, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6 }}>
+    <motion.button type="button" onClick={() => setBack(to)} whileTap={{ scale: 0.93 }} transition={SPRING.pop} style={{ border: 0, height: 36, padding: "0 14px 0 12px", borderRadius: corner(999), background: FILL3, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 500, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6 }}>
       <Icon name={icon} size={16} strokeWidth={2} />{label}
     </motion.button>
   );
@@ -40,7 +40,7 @@ export function ContactCard({ name, role, avatar, details, className }: ContactC
       <motion.div initial={false} animate={{ rotateY: back ? 180 : 0 }} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 130, damping: 17, mass: 0.9 }} style={{ position: "relative", width: "100%", height: "100%", transformStyle: "preserve-3d" }}>
         <div aria-hidden={back} {...(back ? { inert: true } : {})} style={{ ...face, background: FILL2 }}>
           <div style={{ height: 140, position: "relative" }}><MeshArt seed={name} /></div>
-          <div style={{ position: "absolute", left: 24, top: 100 }}><span style={{ display: "block", borderRadius: 999, background: SURFACE, padding: 5, lineHeight: 0 }}><Avatar name={name} src={avatar} size={80} /></span></div>
+          <div style={{ position: "absolute", left: 24, top: 100 }}><span style={{ display: "block", borderRadius: corner(999), background: SURFACE, boxShadow: EDGE, padding: 5, lineHeight: 0 }}><Avatar name={name} src={avatar} size={80} /></span></div>
           <div style={{ padding: "52px 24px 0" }}>
             <h3 style={{ margin: 0, fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em" }}>{name}</h3>
             {role && <p style={{ margin: "2px 0 0", fontSize: 14, opacity: 0.65 }}>{role}</p>}
@@ -51,7 +51,7 @@ export function ContactCard({ name, role, avatar, details, className }: ContactC
           <h3 style={{ margin: "0 0 12px 2px", fontSize: 15, fontWeight: 600 }}>Reach {name.split(" ")[0]}</h3>
           <div style={{ display: "grid", gap: 6 }}>
             {details.map((d) => (
-              <motion.button key={d.label} type="button" onClick={() => copy(d)} whileTap={{ scale: 0.98 }} transition={SPRING.pop} aria-label={`Copy ${d.label}: ${d.value}`} style={{ border: 0, textAlign: "left", background: FILL3, color: "inherit", font: "inherit", cursor: "pointer", borderRadius: 16, padding: "10px 12px", display: "flex", alignItems: "center", gap: 10 }}>
+              <motion.button key={d.label} type="button" onClick={() => copy(d)} whileTap={{ scale: 0.98 }} transition={SPRING.pop} aria-label={`Copy ${d.label}: ${d.value}`} style={{ border: 0, textAlign: "left", background: FILL3, color: "inherit", font: "inherit", cursor: "pointer", borderRadius: corner(16), padding: "10px 12px", display: "flex", alignItems: "center", gap: 10 }}>
                 <Icon name={d.icon ?? "envelope"} size={18} strokeWidth={1.75} />
                 <span style={{ flex: 1, minWidth: 0, display: "grid" }}>
                   <span style={{ fontSize: 11, opacity: 0.6 }}>{d.label}</span>

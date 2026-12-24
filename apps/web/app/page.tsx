@@ -1,72 +1,95 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { StartScene } from "../components/start-scene";
-import { IndexScene } from "../components/index-scene";
-import { AnswerScene } from "../components/answer-scene";
-import { HeroScene } from "../components/hero-scene";
-import { SiteThemeSwitch } from "../components/theme-switch";
-import { Logo } from "../components/logo";
+import { VinylPlayer } from "@ashutoshswamy/smoui";
+import { STYLE_NAMES } from "@ashutoshswamy/smoui/styles";
+import { MoneyScreen } from "../components/finance-demos";
+import { Gestures, type Gesture } from "../components/gestures";
+import { InstallTabs } from "../components/install-tabs";
 import { SiteFooter } from "../components/site-footer";
+import { SiteHeader } from "../components/site-header";
+import { StyleLane } from "../components/style-demos";
+import { StylePicker } from "../components/style-picker";
+import { NAV } from "../lib/nav";
 import { registry } from "../lib/registry";
+import { HOME_TITLE, pageMeta } from "../lib/site";
 
 export const metadata = {
-  title: { absolute: "smoui: smooth motion, obvious UI" },
-  description: "Art-directed React components built on motion. Live previews, install commands, usage code and props for every component. Copy one into your project in minutes.",
-  alternates: { canonical: "/" },
+  ...pageMeta("/", HOME_TITLE, "Animated React components you can own. Add one with the shadcn CLI or install the npm package. Live previews, usage code and props for every component."),
+  title: { absolute: HOME_TITLE },
 };
 
-const ORDER = ["Buttons", "Inputs", "Navigation", "Cards", "Pricing", "Charts", "Overlays", "Layout", "Data", "Auth", "Finance", "Media", "Text", "AI", "Effects"];
-const by = (slug: string) => registry.find((e) => e.slug === slug)!;
-const tile = "relative flex items-center justify-center overflow-hidden rounded-[28px] bg-surface p-6";
-const cta = "inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-on-accent transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none";
-const SAMPLE: Record<string, string> = { Buttons: "magnetic-button", Inputs: "jelly-slider", Navigation: "dock", Cards: "tilt-card", Pricing: "order-summary", Charts: "donut-chart", Overlays: "dialog", Layout: "bento-grid", Data: "stat-card", Auth: "passkey-button", Finance: "balance-chart", Text: "scramble-text", AI: "ai-orb", Effects: "aurora" };
-const PRINCIPLES = [
-  { slug: "dialog", question: "Where did that come from?", answer: "A dialog grows out of the button that opened it and folds back into it, so you never lose your place." },
-  { slug: "order-summary", question: "What just changed?", answer: "Enter a promo code and the discount slides in while the total rolls down. The change is the animation." },
-  { slug: "hold-button", question: "What happens if I let go?", answer: "A destructive action fills while you hold it. Let go early and it drains back. Nothing fires by surprise." },
-];
-const h2 = "text-4xl font-semibold tracking-tighter md:text-6xl";
+const h2 = "text-3xl font-semibold tracking-tight md:text-5xl";
+const lede = "mt-4 max-w-[52ch] text-lg text-mute";
+const wrap = "mx-auto max-w-[1400px] px-4 md:px-8";
+const step = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
-function Block({ id, children }: { id?: string; children: ReactNode }) {
-  return <section id={id} className="mx-auto max-w-[1400px] scroll-mt-4 px-4 py-20 md:px-8 md:py-28">{children}</section>;
-}
+const gesture = (verb: string, slug: string, answer: string): Gesture => {
+  const c = registry.find((e) => e.slug === slug)!;
+  return { verb, answer, name: c.name, href: `/components/${slug}`, demo: c.demo };
+};
+const GESTURES: Gesture[] = [
+  gesture("Press", "product-card", "The button waits with you, then confirms when the item is really in the cart."),
+  { ...gesture("Turn", "vinyl-player", "Spin the record and the song follows. Flick it hard to cross more of the track."), demo: <VinylPlayer title="Low Tide" artist="Pale Harbor" duration={192} autoPlay /> },
+  gesture("Flick", "swipe-deck", "Let go early and the card comes back. Go far enough and it leaves, with an undo waiting."),
+  gesture("Drag", "color-picker", "The thumb leans into the move and settles where you drop it."),
+  gesture("Point", "area-chart", "The guide and the figure follow your pointer from month to month."),
+  gesture("Approve", "approval-gate", "An agent asks before it acts. Read the input, edit it, then allow or deny it."),
+];
 
 export default function Landing() {
-  const total = registry.length;
-  const ways = ORDER.map((name) => {
-    const inCat = registry.filter((e) => e.category === name);
-    const pick = inCat.find((e) => e.slug === SAMPLE[name]) ?? inCat[0];
-    return inCat.length ? { name, count: inCat.length, sample: pick.name, demo: pick.demo, items: [pick, ...inCat.filter((e) => e !== pick)].map((e) => ({ name: e.name, slug: e.slug })) } : null;
-  }).filter((x): x is NonNullable<typeof x> => x !== null);
-
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-40 mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 md:px-8">
-        <Link href="/" className="text-xl" aria-label="smoui home"><Logo size={28} /></Link>
-        <nav aria-label="Primary" className="flex items-center gap-1 text-sm">
-          <a href="#start" className="hidden rounded-full px-4 py-2 text-mute transition-colors hover:text-ink sm:block">Get started</a>
-          <Link href="/components" className="rounded-full bg-ink px-4 py-2 font-medium text-bg"><span className="max-[419px]:hidden">Browse components</span><span className="min-[420px]:hidden">Browse</span></Link>
-          <SiteThemeSwitch />
-        </nav>
-      </header>
+      <SiteHeader />
+      <main data-shell>
+        <section className={`${wrap} pt-14 text-center md:pt-20`}>
+          <h1 className="rise text-[clamp(2.75rem,6.2vw,5.5rem)] font-semibold leading-[1] tracking-tighter">Smooth motion, obvious UI.</h1>
+          <p className="rise mx-auto mt-6 max-w-[46ch] text-lg text-mute" style={step(1)}>Animated React components you can own. The screen below is built from them, and all of it works.</p>
+          <div className="rise mt-8 flex flex-wrap justify-center gap-2" style={step(2)}>
+            <Link href="/components" className="rounded-lg bg-accent px-5 py-3 font-medium text-on-accent transition-opacity hover:opacity-90">Browse components</Link>
+            <Link href="/docs/installation" className="rounded-lg bg-surface px-5 py-3 font-medium transition-colors hover:bg-line">Installation</Link>
+          </div>
+          <div className="rise mt-12 md:mt-16" style={step(3)}><MoneyScreen /></div>
+        </section>
 
-      <main>
-        <HeroScene />
+        <section className={`${wrap} pt-24 md:pt-32`}>
+          <h2 className={h2}>Every gesture gets an answer</h2>
+          <p className={`${lede} mb-10`}>Movement shows what your hand just did. Open one and try it.</p>
+          <Gestures items={GESTURES} />
+        </section>
 
-        {/* Pinned scene: three questions, each answered by a real component */}
-        <AnswerScene steps={PRINCIPLES.map((p) => ({ ...p, name: by(p.slug).name, demo: by(p.slug).demo }))} />
+        <section className="mt-24 bg-surface py-20 md:mt-32 md:py-28">
+          <div className={wrap}>
+            <h2 className={h2}>One set, five styles</h2>
+            <p className={lede}>Each style sets the corners, edges and depth of every component at once. <Link href="/docs/styles" className="font-medium text-ink underline">How styles work</Link></p>
+            {/* Five lanes side by side; narrow screens swipe through them. The padding keeps focus rings and shadows from being cut. */}
+            <div role="region" aria-label="The five styles" tabIndex={0} className="-mx-4 mt-12 grid snap-x scroll-px-4 auto-cols-[minmax(232px,1fr)] grid-flow-col gap-8 overflow-x-auto px-4 pb-4 pt-1">
+              {STYLE_NAMES.map((name) => <div key={name} className="min-w-0 snap-start"><StyleLane name={name} /></div>)}
+            </div>
+            <div className="mt-10 grid gap-3"><p className="text-mute">Use one for the rest of this site:</p><StylePicker /></div>
+          </div>
+        </section>
 
-        {/* Index: every category as huge type, a live component for each */}
-        <Block id="index">
-          <IndexScene total={total} ways={ways} />
-        </Block>
+        <section className={`${wrap} grid gap-x-16 gap-y-8 pt-24 md:pt-32 lg:grid-cols-2`}>
+          <div>
+            <h2 className={h2}>Own it, or import it</h2>
+            <p className={lede}>Copy the source into your project with the shadcn CLI and edit it freely, or install one typed package and get updates.</p>
+          </div>
+          <div className="min-w-0"><InstallTabs slug="button" file="button" name="Button" /></div>
+        </section>
 
-        {/* Get started: the install types itself, then the real component appears */}
-        <Block id="start">
-          <StartScene />
-        </Block>
+        <section className={`${wrap} pt-24 md:pt-32`}>
+          <h2 className={h2}>{registry.length} components, {NAV.length} categories</h2>
+          <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-3 text-lg md:grid-cols-3 lg:grid-cols-4">
+            {NAV.map((g) => (
+              <li key={g.name}>
+                <Link href={`/components?c=${encodeURIComponent(g.name)}`} className="group inline-flex items-baseline gap-2 rounded-lg font-medium">
+                  <span className="group-hover:underline">{g.name}</span>
+                  <span className="text-sm font-normal tabular-nums text-mute">{g.items.length}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
-
       <SiteFooter />
     </>
   );

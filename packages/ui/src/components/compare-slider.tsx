@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, animate } from "motion/react";
-import { INVERSE, ON_INVERSE } from "./tokens";
+import { corner, INVERSE, ON_INVERSE } from "./tokens";
 import { Icon } from "./icon";
 
 export interface CompareSliderProps {
@@ -34,7 +34,7 @@ export function CompareSlider({ before, after, defaultValue = 50, label = "Compa
       ref={box}
       className={className}
       onPointerEnter={() => { if (hinted.current || reduce) return; hinted.current = true; animate(p, [defaultValue, defaultValue + 12, defaultValue - 12, defaultValue], { duration: 1.1, ease: "easeInOut" }); }}
-      style={{ position: "relative", width: "100%", maxWidth: 420, aspectRatio: "4 / 3", borderRadius: 24, overflow: "hidden", touchAction: "pan-y", userSelect: "none", cursor: "ew-resize" }}
+      style={{ position: "relative", width: "100%", maxWidth: 420, aspectRatio: "4 / 3", borderRadius: corner(24), overflow: "hidden", touchAction: "pan-y", userSelect: "none", cursor: "ew-resize" }}
       onPointerDown={(e) => { box.current!.setPointerCapture(e.pointerId); setHeld(true); at(e); }}
       onPointerMove={(e) => held && at(e)}
       onPointerUp={() => setHeld(false)}
@@ -46,7 +46,7 @@ export function CompareSlider({ before, after, defaultValue = 50, label = "Compa
           <Icon name="arrowsRightLeft" size={18} strokeWidth={2} />
         </motion.span>
       </motion.div>
-      <div role="slider" tabIndex={0} aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(val)} onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); set(val + 5); } if (e.key === "ArrowLeft") { e.preventDefault(); set(val - 5); } if (e.key === "Home") set(0); if (e.key === "End") set(100); }} style={{ position: "absolute", inset: 0, outlineOffset: -3, borderRadius: 24 }} />
+      <div role="slider" tabIndex={0} aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(val)} onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); set(val + 5); } if (e.key === "ArrowLeft") { e.preventDefault(); set(val - 5); } if (e.key === "Home") set(0); if (e.key === "End") set(100); }} style={{ position: "absolute", inset: 0, outlineOffset: -3, borderRadius: corner(24) }} />
     </div>
   );
 }

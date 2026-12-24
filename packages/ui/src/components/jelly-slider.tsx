@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
-import { ACCENT, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 
 export interface JellySliderProps {
   value?: number;
@@ -115,7 +115,7 @@ export function JellySlider({ value, defaultValue = 40, min = 0, max = 100, step
             transition={SPRING.pop}
             style={{
               position: "absolute", bottom: "100%", left: "50%", x: "-50%", rotate: reduce ? 0 : lean, minWidth: 40, height: 28, padding: "0 10px", whiteSpace: "nowrap",
-              borderRadius: 10, display: "grid", placeItems: "center", fontSize: 13, fontWeight: 600,
+              borderRadius: corner(10), display: "grid", placeItems: "center", fontSize: 13, fontWeight: 600,
               fontVariantNumeric: "tabular-nums", background: INVERSE, color: ON_INVERSE,
               transformOrigin: "50% 100%", pointerEvents: "none",
             }}

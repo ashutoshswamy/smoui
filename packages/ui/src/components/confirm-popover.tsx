@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL2, FILL3, INVERSE, NEGATIVE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, FILL3, INVERSE, LIFT, NEGATIVE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
 import { Portal, useAnchored, useDismiss } from "./overlay";
 
 export interface ConfirmPopoverProps {
@@ -37,7 +37,7 @@ export function ConfirmPopover({ children, title, description, onConfirm, confir
 
   return (
     <>
-      <motion.button ref={btn} type="button" className={className} aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? id : undefined} whileTap={{ scale: 0.96 }} transition={SPRING.pop} onClick={() => setOpen((o) => !o)} style={{ border: 0, font: "inherit", color: "inherit", cursor: "pointer", background: open ? FILL3 : FILL2, borderRadius: 999, padding: "10px 18px" }}>
+      <motion.button ref={btn} type="button" className={className} aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? id : undefined} whileTap={{ scale: 0.96 }} transition={SPRING.pop} onClick={() => setOpen((o) => !o)} style={{ border: 0, font: "inherit", color: "inherit", cursor: "pointer", background: open ? FILL3 : FILL2, boxShadow: EDGE, borderRadius: corner(999), padding: "10px 18px" }}>
         {children}
       </motion.button>
       <Portal anchor={btn} z={1100}>
@@ -51,7 +51,7 @@ export function ConfirmPopover({ children, title, description, onConfirm, confir
             animate={{ opacity: pos ? 1 : 0, scale: 1, y: 0 }}
             transition={SPRING.pop}
             onKeyDown={(e) => { if (e.key === "Escape") close(); }}
-            style={{ position: "absolute", left: pos?.x ?? 0, top: pos?.y ?? 0, transformOrigin: `${pos?.ox ?? 0}px ${pos?.side === "top" ? "100%" : "0"}`, width: 272, maxWidth: "calc(100vw - 16px)", padding: 16, borderRadius: 20, background: SURFACE, pointerEvents: "auto", fontSize: 14 }}
+            style={{ position: "absolute", left: pos?.x ?? 0, top: pos?.y ?? 0, transformOrigin: `${pos?.ox ?? 0}px ${pos?.side === "top" ? "100%" : "0"}`, width: 272, maxWidth: "calc(100vw - 16px)", padding: 16, borderRadius: corner(20), background: SURFACE, boxShadow: EDGE, pointerEvents: "auto", fontSize: 14 }}
           >
             <p style={{ margin: 0, fontWeight: 600, fontSize: 15 }}>{title}</p>
             {description && <p style={{ margin: "4px 0 0", opacity: 0.65, lineHeight: 1.45 }}>{description}</p>}
@@ -59,8 +59,8 @@ export function ConfirmPopover({ children, title, description, onConfirm, confir
               {failed && <motion.p role="alert" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={FADE_BLUR} style={{ margin: "8px 0 0", color: NEGATIVE, overflow: "hidden" }}>That did not go through. Try again.</motion.p>}
             </AnimatePresence>
             <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-              <button type="button" data-autofocus onClick={close} style={{ flex: 1, border: 0, borderRadius: 999, padding: "9px 0", font: "inherit", fontWeight: 600, cursor: "pointer", background: FILL2, color: "inherit" }}>Cancel</button>
-              <button type="button" onClick={run} aria-busy={busy} style={{ flex: 1, border: 0, borderRadius: 999, padding: "9px 0", font: "inherit", fontWeight: 600, cursor: busy ? "default" : "pointer", background: danger ? "var(--smoui-danger-strong, #c9363b)" : INVERSE, color: danger ? "#fff" : ON_INVERSE, opacity: busy ? 0.7 : 1 }}>
+              <button type="button" data-autofocus onClick={close} style={{ flex: 1, border: 0, borderRadius: corner(999), padding: "9px 0", font: "inherit", fontWeight: 600, cursor: "pointer", background: FILL2, boxShadow: EDGE, color: "inherit" }}>Cancel</button>
+              <button type="button" onClick={run} aria-busy={busy} style={{ flex: 1, border: 0, borderRadius: corner(999), padding: "9px 0", font: "inherit", fontWeight: 600, cursor: busy ? "default" : "pointer", background: danger ? "var(--smoui-danger-strong, #c9363b)" : INVERSE, boxShadow: LIFT, color: danger ? "#fff" : ON_INVERSE, opacity: busy ? 0.7 : 1 }}>
                 {busy ? "Working" : failed ? "Retry" : confirmLabel}
               </button>
             </div>

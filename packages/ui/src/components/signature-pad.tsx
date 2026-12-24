@@ -3,7 +3,7 @@
 import type { KeyboardEvent, PointerEvent } from "react";
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { FILL2, FILL3 } from "./tokens";
+import { corner, EDGE, FILL2, FILL3 } from "./tokens";
 
 // The pen tip trails the pointer on a spring, which irons out the jitter of a hand on a trackpad.
 // Units are px and seconds; the simulation runs at a fixed step.
@@ -342,11 +342,11 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
   };
 
   const empty = count === 0 && !drawing;
-  const btn = { border: 0, borderRadius: 999, background: FILL2, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, padding: "6px 14px", cursor: "pointer", transition: "opacity .15s" } as const;
+  const btn = { border: 0, borderRadius: corner(999), background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, padding: "6px 14px", cursor: "pointer", transition: "opacity .15s" } as const;
   return (
     // keyboard shortcuts for undo and clear while the pad has focus
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-    <div className={className} onKeyDown={keys} style={{ width: "100%", maxWidth: 380, borderRadius: 24, background: FILL2, overflow: "hidden", userSelect: "none" }}>
+    <div className={className} onKeyDown={keys} style={{ width: "100%", maxWidth: 380, borderRadius: corner(24), background: FILL2, boxShadow: EDGE, overflow: "hidden", userSelect: "none" }}>
       <div ref={wrapRef} style={{ position: "relative", height }}>
         {/* the line to sign on */}
         <div aria-hidden style={{ position: "absolute", left: 24, right: 24, bottom: 48, display: "flex", alignItems: "flex-end", gap: 8, paddingBottom: 6, pointerEvents: "none" }}>

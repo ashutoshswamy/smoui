@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { ACCENT, FILL1, INK, SPRING } from "./tokens";
+import { ACCENT, corner, FILL1, INK, SPRING } from "./tokens";
 import { fmtWith } from "./size";
 
 export interface BulletRow {
@@ -38,12 +38,12 @@ export function BulletChart({ data, format: fmt, prefix, suffix, label = "Bullet
               <span style={{ fontWeight: 500 }}>{d.label}</span>
               <span style={{ fontVariantNumeric: "tabular-nums", opacity: 0.7 }}>{format(d.value)} <span style={{ opacity: 0.6 }}>/ {format(d.target)}</span></span>
             </div>
-            <div style={{ position: "relative", height: 22, borderRadius: 11, background: FILL1 }}>
-              <div style={{ position: "absolute", inset: 0, borderRadius: 11, overflow: "hidden" }}>
+            <div style={{ position: "relative", height: 22, borderRadius: corner(11), background: FILL1 }}>
+              <div style={{ position: "absolute", inset: 0, borderRadius: corner(11), overflow: "hidden" }}>
                 <motion.div
                   initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: inView ? d.value / max : 0 }}
                   transition={{ ...SPRING.settle, delay: i * 0.08 }}
-                  style={{ width: "100%", height: "100%", borderRadius: 11, background: ACCENT, transformOrigin: "0 50%", opacity: hit ? 1 : 0.5 }}
+                  style={{ width: "100%", height: "100%", borderRadius: corner(11), background: ACCENT, transformOrigin: "0 50%", opacity: hit ? 1 : 0.5 }}
                 />
               </div>
               <motion.span

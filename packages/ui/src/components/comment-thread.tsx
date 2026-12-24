@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Avatar } from "./avatar";
 import { Icon } from "./icon";
 import { RollingNumber } from "./rolling-number";
-import { ACCENT, FADE_BLUR, FILL1, FILL2, FILL3, HEART, INVERSE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL1, FILL2, FILL3, HEART, INVERSE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
 
 export interface CommentItem {
   id: string;
@@ -64,11 +64,11 @@ export function CommentThread({ comments, onReply, onLike, className }: CommentT
           <AnimatePresence initial={false}>
             {replyTo === item.id && onReply && (
               <motion.form key="composer" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} onSubmit={(e) => { e.preventDefault(); post(item.id); }} style={{ overflow: "hidden" }}>
-                <div style={{ display: "flex", alignItems: "flex-end", gap: 8, margin: "8px 0 4px", padding: 6, borderRadius: 20, background: FILL2 }}>
+                <div style={{ display: "flex", alignItems: "flex-end", gap: 8, margin: "8px 0 4px", padding: 6, borderRadius: corner(20), background: FILL2, boxShadow: EDGE }}>
                   <textarea ref={area} autoFocus rows={1} value={draft} aria-label={`Reply to ${item.author}`} placeholder="Write a reply" onChange={(e) => { setDraft(e.target.value); e.target.style.height = "auto"; e.target.style.height = `${Math.min(140, e.target.scrollHeight)}px`; }}
                     onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); post(item.id); } if (e.key === "Escape") setReplyTo(null); }}
                     style={{ flex: 1, minWidth: 0, resize: "none", border: 0, outline: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: 14, lineHeight: 1.45, padding: "8px 10px", maxHeight: 140 }} />
-                  <motion.button type="submit" disabled={!draft.trim()} aria-label="Post reply" whileTap={{ scale: 0.9 }} transition={SPRING.pop} style={{ width: 36, height: 36, border: 0, borderRadius: 999, background: draft.trim() ? ACCENT : FILL3, color: draft.trim() ? ON_ACCENT : "inherit", cursor: draft.trim() ? "pointer" : "default", display: "grid", placeItems: "center", padding: 0, flex: "none", opacity: draft.trim() ? 1 : 0.5, transition: "background .2s, opacity .2s" }}><Icon name="arrowUp" size={18} strokeWidth={2.4} /></motion.button>
+                  <motion.button type="submit" disabled={!draft.trim()} aria-label="Post reply" whileTap={{ scale: 0.9 }} transition={SPRING.pop} style={{ width: 36, height: 36, border: 0, borderRadius: corner(999), background: draft.trim() ? ACCENT : FILL3, color: draft.trim() ? ON_ACCENT : "inherit", cursor: draft.trim() ? "pointer" : "default", display: "grid", placeItems: "center", padding: 0, flex: "none", opacity: draft.trim() ? 1 : 0.5, transition: "background .2s, opacity .2s" }}><Icon name="arrowUp" size={18} strokeWidth={2.4} /></motion.button>
                 </div>
               </motion.form>
             )}

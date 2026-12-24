@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useAnimationFrame, useMotionValue, useReducedMotion, useTransform } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL2, FILL3, INVERSE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL2, FILL3, INVERSE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
 import { Glyph } from "./player";
 
 /** Three bars that bounce out of step while playing and fall to a dot-height rest when paused. */
@@ -42,7 +42,7 @@ export function MiniPlayer({ tracks, autoPlay = false, onTrackChange, className 
   const round: React.CSSProperties = { border: 0, borderRadius: 999, cursor: "pointer", display: "grid", placeItems: "center", color: "inherit", background: "none", width: 36, height: 36 };
 
   return (
-    <div role="group" aria-label="Player" className={className} style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", maxWidth: 360, borderRadius: 999, padding: 8, background: FILL2 }}>
+    <div role="group" aria-label="Player" className={className} style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", maxWidth: 360, borderRadius: corner(999), padding: 8, background: FILL2, boxShadow: EDGE }}>
       <span aria-hidden style={{ display: "grid", placeItems: "center", width: 48, height: 48, flexShrink: 0, borderRadius: 999, background: ACCENT, color: ON_ACCENT }}>
         <Bars on={playing} reduce={reduce} />
       </span>

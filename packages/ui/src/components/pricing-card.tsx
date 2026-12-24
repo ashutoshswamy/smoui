@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { FILL2, INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FILL2, INVERSE, LIFT, ON_INVERSE, SPRING, SURFACE } from "./tokens";
 import { ICONS } from "./icons";
 import { MeshArt } from "./avatar";
 import { RollingNumber } from "./rolling-number";
@@ -41,7 +41,7 @@ export function PricingCard({ name, description, monthly, yearly, billing = "mon
       className={className}
       whileHover={reduce ? undefined : { y: -4 }}
       transition={SPRING.settle}
-      style={{ position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap: 18, padding: 22, borderRadius: 26, width: "100%", maxWidth: 300, background: SURFACE, color: ink }}
+      style={{ position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap: 18, padding: 22, borderRadius: corner(26), width: "100%", maxWidth: 300, background: SURFACE, boxShadow: EDGE, color: ink }}
     >
       {featured && <div aria-hidden style={{ position: "absolute", inset: 0 }}><MeshArt palette={palette} seed={name} /></div>}
       <div style={{ position: "relative", display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
@@ -49,7 +49,7 @@ export function PricingCard({ name, description, monthly, yearly, billing = "mon
           <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>{name}</h3>
           {description && <p style={{ margin: "2px 0 0", fontSize: 13, opacity: 0.7 }}>{description}</p>}
         </div>
-        {badge && <span style={{ padding: "4px 10px", borderRadius: 999, fontSize: 12, fontWeight: 600, background: featured ? "rgba(11,13,18,.12)" : FILL2, whiteSpace: "nowrap" }}>{badge}</span>}
+        {badge && <span style={{ padding: "4px 10px", borderRadius: corner(999), fontSize: 12, fontWeight: 600, background: featured ? "rgba(11,13,18,.12)" : FILL2, boxShadow: EDGE, whiteSpace: "nowrap" }}>{badge}</span>}
       </div>
       <p style={{ position: "relative", margin: 0, display: "flex", alignItems: "baseline", gap: 2, fontSize: 44, fontWeight: 600, letterSpacing: "-0.04em" }} aria-label={`${currency}${price} per month, billed ${billing}`}>
         <span aria-hidden style={{ fontSize: 26 }}>{currency}</span>
@@ -73,7 +73,7 @@ export function PricingCard({ name, description, monthly, yearly, billing = "mon
         onClick={onSelect}
         whileTap={{ scale: 0.96 }}
         transition={SPRING.pop}
-        style={{ position: "relative", marginTop: "auto", height: 46, border: 0, borderRadius: 14, font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer", background: featured ? "#0b0d12" : INVERSE, color: featured ? "#fff" : ON_INVERSE }}
+        style={{ position: "relative", marginTop: "auto", height: 46, border: 0, borderRadius: corner(14), font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer", background: featured ? "#0b0d12" : INVERSE, boxShadow: LIFT, color: featured ? "#fff" : ON_INVERSE }}
       >
         {cta}
       </motion.button>

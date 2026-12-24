@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 import { ICONS } from "./icons";
 
 export interface TimelineItem {
@@ -33,7 +33,7 @@ export function Timeline({ items, current, className }: TimelineProps) {
               </span>
             )}
             <span style={{ position: "relative", width: 28, height: 28, flexShrink: 0 }}>
-              {now && !reduce && <motion.span aria-hidden animate={{ scale: [1, 1.8], opacity: [0.45, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }} style={{ position: "absolute", inset: 0, borderRadius: 999, background: ACCENT }} />}
+              {now && !reduce && <motion.span aria-hidden animate={{ scale: [1, 1.8], opacity: [0.45, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }} style={{ position: "absolute", inset: 0, borderRadius: corner(999), background: ACCENT }} />}
               <motion.span
                 initial={reduce ? false : { scale: 0 }}
                 whileInView={{ scale: 1 }}

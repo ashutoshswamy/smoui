@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL2, FILL3, NEGATIVE, SPRING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, FILL3, NEGATIVE, SPRING } from "./tokens";
 import { Avatar } from "./avatar";
 
 export interface Session {
@@ -21,7 +21,7 @@ export interface SessionListProps {
   className?: string;
 }
 
-const pill = { border: 0, borderRadius: 999, background: FILL3, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, padding: "7px 14px", cursor: "pointer", whiteSpace: "nowrap" } as const;
+const pill = { border: 0, borderRadius: corner(999), background: FILL3, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, padding: "7px 14px", cursor: "pointer", whiteSpace: "nowrap" } as const;
 
 /** Where you are signed in. Each device gets a Sign out that works on its own row: the row dims while it runs, then leaves and the rows below slide up. A failed sign-out keeps the row and offers a retry. */
 export function SessionList({ sessions, onRevoke, onRevokeOthers, className }: SessionListProps) {
@@ -44,7 +44,7 @@ export function SessionList({ sessions, onRevoke, onRevokeOthers, className }: S
   };
 
   return (
-    <div className={className} style={{ width: "100%", maxWidth: 440, borderRadius: 28, background: FILL2, padding: 12 }}>
+    <div className={className} style={{ width: "100%", maxWidth: 440, borderRadius: corner(28), background: FILL2, boxShadow: EDGE, padding: 12 }}>
       <ul role="list" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid" }}>
         <AnimatePresence mode="popLayout" initial={false}>
           {rows.map((s) => {

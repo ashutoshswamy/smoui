@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FILL2, FILL3, SPRING } from "./tokens";
+import { corner, FILL2, FILL3, SPRING } from "./tokens";
 
 export interface Crumb {
   label: string;
@@ -40,12 +40,12 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
                     href={c.href ?? "#"}
                     aria-current={last ? "page" : undefined}
                     onClick={(e) => !c.href && e.preventDefault()}
-                    style={{ padding: "6px 10px", borderRadius: 999, color: "inherit", textDecoration: "none", fontWeight: last ? 600 : 400, opacity: last ? 1 : 0.6, background: last ? FILL2 : "transparent", transition: "opacity .2s" }}
+                    style={{ padding: "6px 10px", borderRadius: corner(999), color: "inherit", textDecoration: "none", fontWeight: last ? 600 : 400, opacity: last ? 1 : 0.6, background: last ? FILL2 : "transparent", transition: "opacity .2s" }}
                   >
                     {c.label}
                   </a>
                 ) : (
-                  <button type="button" aria-label={`Show ${items.length - 2} more`} onClick={() => setOpen(true)} style={{ border: 0, background: FILL3, color: "inherit", font: "inherit", padding: "6px 12px", borderRadius: 999, cursor: "pointer", lineHeight: 1 }}>
+                  <button type="button" aria-label={`Show ${items.length - 2} more`} onClick={() => setOpen(true)} style={{ border: 0, background: FILL3, color: "inherit", font: "inherit", padding: "6px 12px", borderRadius: corner(999), cursor: "pointer", lineHeight: 1 }}>
                     …
                   </button>
                 )}

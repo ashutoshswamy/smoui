@@ -2,7 +2,7 @@ import type { RefObject } from "react";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Portal } from "./overlay";
-import { INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 
 export type RichTextFormat = "bold" | "italic" | "underline";
 
@@ -50,10 +50,10 @@ export function RichTextToolbar({ editorRef, onFormat, className }: RichTextTool
     <Portal anchor={editorRef}>
       <div style={{ position: "absolute", left: at.x, top: at.y, transform: `translate(-50%, ${at.below ? "0" : "-100%"})`, pointerEvents: "none" }}>
         <motion.div role="toolbar" aria-label="Text formatting" className={className} initial={reduce ? false : { opacity: 0, y: at.below ? -6 : 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={reduce ? { duration: 0 } : SPRING.pop}
-          style={{ position: "relative", display: "flex", gap: 2, padding: 4, borderRadius: 16, background: INVERSE, color: ON_INVERSE, pointerEvents: "auto", transformOrigin: at.below ? "50% 0" : "50% 100%" }}>
+          style={{ position: "relative", display: "flex", gap: 2, padding: 4, borderRadius: corner(16), background: INVERSE, color: ON_INVERSE, pointerEvents: "auto", transformOrigin: at.below ? "50% 0" : "50% 100%" }}>
           {FORMATS.map(({ f, glyph, style }) => (
             <motion.button key={f} type="button" aria-label={f} aria-pressed={!!on[f]} onPointerDown={(e) => e.preventDefault()} onClick={() => apply(f)} whileTap={reduce ? undefined : { scale: 0.88 }} transition={SPRING.pop}
-              style={{ width: 40, height: 36, border: 0, borderRadius: 12, background: on[f] ? "rgba(255,255,255,.22)" : "transparent", color: "inherit", fontSize: 16, cursor: "pointer", transition: "background .15s", ...style }}>{glyph}</motion.button>
+              style={{ width: 40, height: 36, border: 0, borderRadius: corner(12), background: on[f] ? "rgba(255,255,255,.22)" : "transparent", color: "inherit", fontSize: 16, cursor: "pointer", transition: "background .15s", ...style }}>{glyph}</motion.button>
           ))}
           <span aria-hidden style={{ position: "absolute", left: "50%", [at.below ? "top" : "bottom"]: -4, width: 10, height: 10, marginLeft: -5, background: INVERSE, transform: "rotate(45deg)", borderRadius: 2, zIndex: -1 }} />
         </motion.div>

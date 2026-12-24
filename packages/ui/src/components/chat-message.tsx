@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Avatar } from "./avatar";
-import { FADE_BLUR, FILL2, SPRING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, SPRING } from "./tokens";
 import { StreamingText } from "./streaming-text";
 import { TypingIndicator } from "./typing-indicator";
 import { MessageActions } from "./message-actions";
@@ -35,7 +35,7 @@ export function ChatMessage({ role, name, text, typingMs = 0, speed = 55, action
   if (!ai) {
     return (
       <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 10, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={SPRING.settle} style={{ display: "flex", justifyContent: "flex-end", transformOrigin: "100% 100%" }}>
-        <p style={{ margin: 0, maxWidth: "80%", padding: "10px 16px", borderRadius: "20px 20px 6px 20px", background: FILL2, fontSize: 15, lineHeight: 1.5 }}>{text}</p>
+        <p style={{ margin: 0, maxWidth: "80%", padding: "10px 16px", borderRadius: `${corner(20)} ${corner(20)} ${corner(6)} ${corner(20)}`, background: FILL2, boxShadow: EDGE, fontSize: 15, lineHeight: 1.5 }}>{text}</p>
       </motion.div>
     );
   }

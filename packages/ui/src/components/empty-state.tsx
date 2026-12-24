@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
-import { ACCENT, FILL2, FILL3, ON_ACCENT, SPRING, SURFACE, tone } from "./tokens";
+import { ACCENT, corner, FILL2, FILL3, ON_ACCENT, SPRING, SURFACE, tone } from "./tokens";
 
 export interface EmptyStateProps {
   title: string;
@@ -27,7 +27,7 @@ export function EmptyState({ title, description, icon = "inbox", action, onActio
     animate: { opacity: 1, y: 0, rotate: rot, x },
     variants: { rest: { rotate: rot, x }, hover: { rotate: rot * 1.7, x: x * 1.6 } },
     transition: { ...SPRING.settle, delay: d },
-    style: { position: "absolute" as const, left: "50%", top: 0, width: 76, height: 92, marginLeft: -38, borderRadius: 20, background: bg, transformOrigin: "50% 100%" },
+    style: { position: "absolute" as const, left: "50%", top: 0, width: 76, height: 92, marginLeft: -38, borderRadius: corner(20), background: bg, transformOrigin: "50% 100%" },
   });
   return (
     <motion.div className={className} initial="rest" whileHover="hover" animate="rest" style={{ display: "grid", justifyItems: "center", textAlign: "center", padding: "28px 20px", maxWidth: 360, margin: "0 auto" }}>
@@ -36,7 +36,7 @@ export function EmptyState({ title, description, icon = "inbox", action, onActio
         <motion.span {...card(11, 22, FILL3, 0.12)} />
         <motion.span {...card(0, 0, SURFACE, 0.2)} />
         <motion.span initial={reduce ? false : { scale: 0 }} animate={{ scale: 1 }} transition={{ ...SPRING.pop, delay: 0.4 }}
-          style={{ position: "absolute", left: "50%", top: 22, marginLeft: -22, width: 44, height: 44, borderRadius: 16, background: tone(100), color: ON_ACCENT, display: "grid", placeItems: "center" }}>
+          style={{ position: "absolute", left: "50%", top: 22, marginLeft: -22, width: 44, height: 44, borderRadius: corner(16), background: tone(100), color: ON_ACCENT, display: "grid", placeItems: "center" }}>
           <Icon name={icon} size={22} />
         </motion.span>
       </div>
@@ -45,8 +45,8 @@ export function EmptyState({ title, description, icon = "inbox", action, onActio
       <motion.div initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING.soft, delay: 0.44 }} style={{ display: "flex", gap: 8, marginTop: 18, flexWrap: "wrap", justifyContent: "center" }}>
         {children ?? (
           <>
-            {action && <motion.button type="button" onClick={onAction} whileTap={{ scale: 0.95 }} transition={SPRING.pop} style={{ border: 0, borderRadius: 999, padding: "10px 18px", background: ACCENT, color: ON_ACCENT, font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>{action}</motion.button>}
-            {secondary && <motion.button type="button" onClick={onSecondary} whileTap={{ scale: 0.95 }} transition={SPRING.pop} style={{ border: 0, borderRadius: 999, padding: "10px 18px", background: FILL2, color: "inherit", font: "inherit", fontSize: 14, fontWeight: 500, cursor: "pointer" }}>{secondary}</motion.button>}
+            {action && <motion.button type="button" onClick={onAction} whileTap={{ scale: 0.95 }} transition={SPRING.pop} style={{ border: 0, borderRadius: corner(999), padding: "10px 18px", background: ACCENT, color: ON_ACCENT, font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>{action}</motion.button>}
+            {secondary && <motion.button type="button" onClick={onSecondary} whileTap={{ scale: 0.95 }} transition={SPRING.pop} style={{ border: 0, borderRadius: corner(999), padding: "10px 18px", background: FILL2, color: "inherit", font: "inherit", fontSize: 14, fontWeight: 500, cursor: "pointer" }}>{secondary}</motion.button>}
           </>
         )}
       </motion.div>

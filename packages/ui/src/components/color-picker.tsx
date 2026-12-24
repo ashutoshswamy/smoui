@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
-import { FILL1, FILL2, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, FILL2, MONO, SPRING } from "./tokens";
 
 export interface ColorPickerProps {
   value?: string;
@@ -71,7 +71,7 @@ export function ColorPicker({ value, defaultValue = "#5b6cff", onChange, swatche
   const thumb = { position: "absolute", left: 0, top: 0, width: 22, height: 22, marginLeft: -11, marginTop: -11, borderRadius: 999, pointerEvents: "none" } as const;
 
   return (
-    <div className={className} style={{ display: "grid", gap: 14, width: W + 28, padding: 14, borderRadius: 26, background: FILL1, userSelect: "none" }}>
+    <div className={className} style={{ display: "grid", gap: 14, width: W + 28, padding: 14, borderRadius: corner(26), background: FILL1, boxShadow: EDGE, userSelect: "none" }}>
       <div
         ref={field}
         role="slider"
@@ -83,7 +83,7 @@ export function ColorPicker({ value, defaultValue = "#5b6cff", onChange, swatche
         onPointerDown={(e) => { drag.current = "sv"; e.currentTarget.setPointerCapture(e.pointerId); move(e); }}
         onPointerMove={move}
         onPointerUp={() => (drag.current = null)}
-        style={{ position: "relative", width: W, height: H, borderRadius: 16, cursor: "crosshair", touchAction: "none", background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(${hsv[0]} 100% 50%)`, outlineOffset: 3 }}
+        style={{ position: "relative", width: W, height: H, borderRadius: corner(16), cursor: "crosshair", touchAction: "none", background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(${hsv[0]} 100% 50%)`, outlineOffset: 3 }}
       >
         <motion.span aria-hidden style={{ ...thumb, x: sx, y: sy, background: hex, boxShadow: "0 0 0 3px #fff, 0 0 0 4px rgba(0,0,0,.25)" }} />
       </div>
@@ -104,19 +104,19 @@ export function ColorPicker({ value, defaultValue = "#5b6cff", onChange, swatche
         <motion.span aria-hidden style={{ ...thumb, top: 7, x: hx, background: `hsl(${hsv[0]} 100% 50%)`, boxShadow: "0 0 0 3px #fff, 0 0 0 4px rgba(0,0,0,.25)" }} />
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <motion.span aria-hidden animate={{ backgroundColor: hex }} transition={{ duration: 0.15 }} style={{ width: 40, height: 40, borderRadius: 14, flexShrink: 0 }} />
+        <motion.span aria-hidden animate={{ backgroundColor: hex }} transition={{ duration: 0.15 }} style={{ width: 40, height: 40, borderRadius: corner(14), flexShrink: 0 }} />
         <input
           value={text}
           aria-label="Hex color"
           spellCheck={false}
           onChange={(e) => { setText(e.target.value); const n = hex2hsv(e.target.value); if (n) commit(n); }}
           onBlur={() => setText(hex)}
-          style={{ flex: 1, minWidth: 0, height: 40, padding: "0 12px", border: 0, borderRadius: 12, background: FILL2, color: "inherit", font: "inherit", fontSize: 14, fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", outline: "none" }}
+          style={{ flex: 1, minWidth: 0, height: 40, padding: "0 12px", border: 0, borderRadius: corner(12), background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 14, fontFamily: MONO, outline: "none" }}
         />
       </div>
       <div role="group" aria-label="Swatches" style={{ display: "flex", justifyContent: "space-between" }}>
         {swatches.map((s) => (
-          <motion.button key={s} type="button" aria-label={s} whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }} transition={SPRING.pop} onClick={() => { const n = hex2hsv(s); if (n) commit(n); }} style={{ width: 24, height: 24, border: 0, borderRadius: 999, background: s, cursor: "pointer", padding: 0 }} />
+          <motion.button key={s} type="button" aria-label={s} whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }} transition={SPRING.pop} onClick={() => { const n = hex2hsv(s); if (n) commit(n); }} style={{ width: 24, height: 24, border: 0, borderRadius: corner(999), background: s, cursor: "pointer", padding: 0 }} />
         ))}
       </div>
     </div>

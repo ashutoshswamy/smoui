@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
-import { ACCENT, FADE_BLUR, FILL2, FILL3, INVERSE, ON_INVERSE, SPRING, fill, tone } from "./tokens";
+import { ACCENT, corner, FADE_BLUR, fill, FILL2, FILL3, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
 import { fmtWith, smooth, useWidth } from "./size";
 
 export interface LineSeries {
@@ -51,7 +51,7 @@ export function LineChart({ series, labels, height = 200, format: fmt, prefix, s
           const hidden = off.includes(i);
           return (
             <motion.button key={s.name} type="button" aria-pressed={!hidden} whileTap={{ scale: 0.94 }} transition={SPRING.pop} onClick={() => setOff((o) => (hidden ? o.filter((x) => x !== i) : [...o, i]))}
-              style={{ display: "inline-flex", alignItems: "center", gap: 7, height: 30, padding: "0 12px 0 10px", border: 0, borderRadius: 999, background: hidden ? "transparent" : FILL2, color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer", opacity: hidden ? 0.5 : 1, transition: "opacity .2s, background .2s" }}>
+              style={{ display: "inline-flex", alignItems: "center", gap: 7, height: 30, padding: "0 12px 0 10px", border: 0, borderRadius: corner(999), background: hidden ? "transparent" : FILL2, color: "inherit", font: "inherit", fontSize: 13, cursor: "pointer", opacity: hidden ? 0.5 : 1, transition: "opacity .2s, background .2s" }}>
               <span aria-hidden style={{ width: 8, height: 8, borderRadius: 999, background: COLORS[i % COLORS.length] }} />{s.name}
             </motion.button>
           );
@@ -77,7 +77,7 @@ export function LineChart({ series, labels, height = 200, format: fmt, prefix, s
           {idx !== null && (
             <motion.div key="tip" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1, x: X(idx) }} exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.1 } }}
               transition={{ x: { type: "spring", stiffness: 500, damping: 38 }, default: SPRING.fade }} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", zIndex: 2 }}>
-              <div style={{ transform: "translateX(-50%)", padding: "6px 10px", borderRadius: 10, background: INVERSE, color: ON_INVERSE, fontSize: 12, whiteSpace: "nowrap", display: "grid", gap: 2 }}>
+              <div style={{ transform: "translateX(-50%)", padding: "6px 10px", borderRadius: corner(10), background: INVERSE, color: ON_INVERSE, fontSize: 12, whiteSpace: "nowrap", display: "grid", gap: 2 }}>
                 <span style={{ opacity: 0.6 }}>{labels[idx]}</span>
                 {vis.map(({ s, i }) => <span key={s.name} style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{s.name} {format(s.data[idx])}</span>)}
               </div>

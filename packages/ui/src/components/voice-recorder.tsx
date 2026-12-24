@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL1, FILL2, FILL3, NEGATIVE, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL1, FILL2, FILL3, LIFT, NEGATIVE, ON_ACCENT, SPRING } from "./tokens";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
 
@@ -113,7 +113,7 @@ export function VoiceRecorder({ level, bars = 36, onStart, onStop, onSend, onDis
   return (
     <div className={className} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 10, padding: 8 }}>
       <motion.button ref={main} type="button" aria-label={label} onClick={press} whileTap={{ scale: 0.93 }} transition={SPRING.pop}
-        style={{ position: "relative", width: 60, height: 60, borderRadius: 20, border: 0, cursor: "pointer", color: mode === "recording" ? ON_ACCENT : "inherit", background: mode === "recording" ? NEGATIVE : mode === "review" ? FILL3 : FILL2, display: "grid", placeItems: "center", transition: "background .2s, color .2s" }}>
+        style={{ position: "relative", width: 60, height: 60, borderRadius: corner(20), border: 0, cursor: "pointer", color: mode === "recording" ? ON_ACCENT : "inherit", background: mode === "recording" ? NEGATIVE : mode === "review" ? FILL3 : FILL2, boxShadow: EDGE, display: "grid", placeItems: "center", transition: "background .2s, color .2s" }}>
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span key={face} initial={reduce ? false : { opacity: 0, scale: 0.4, filter: "blur(3px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.4, filter: "blur(3px)" }} transition={FADE_BLUR} style={{ display: "grid" }}>
             <Icon name={face} size={24} strokeWidth={2} />
@@ -134,8 +134,8 @@ export function VoiceRecorder({ level, bars = 36, onStart, onStop, onSend, onDis
         <AnimatePresence initial={false} mode="popLayout">
           {mode === "review" ? (
             <motion.div key="acts" initial={reduce ? false : { opacity: 0, y: 4, filter: "blur(2px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, filter: "blur(2px)" }} transition={FADE_BLUR} style={{ display: "flex", gap: 6 }}>
-              <button type="button" onClick={() => finish(false)} style={{ border: 0, background: FILL1, color: "inherit", font: "inherit", fontSize: 13, height: 30, padding: "0 12px", borderRadius: 10, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}><Icon name="xMark" size={14} strokeWidth={2} />Discard</button>
-              <button type="button" onClick={() => finish(true)} style={{ border: 0, background: ACCENT, color: ON_ACCENT, font: "inherit", fontSize: 13, fontWeight: 500, height: 30, padding: "0 12px", borderRadius: 10, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}>Send<Icon name="arrowUp" size={14} strokeWidth={2} /></button>
+              <button type="button" onClick={() => finish(false)} style={{ border: 0, background: FILL1, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 13, height: 30, padding: "0 12px", borderRadius: corner(10), cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}><Icon name="xMark" size={14} strokeWidth={2} />Discard</button>
+              <button type="button" onClick={() => finish(true)} style={{ border: 0, background: ACCENT, boxShadow: LIFT, color: ON_ACCENT, font: "inherit", fontSize: 13, fontWeight: 500, height: 30, padding: "0 12px", borderRadius: corner(10), cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}>Send<Icon name="arrowUp" size={14} strokeWidth={2} /></button>
             </motion.div>
           ) : (
             <motion.span key="cap" initial={reduce ? false : { opacity: 0, filter: "blur(2px)" }} animate={{ opacity: 0.7, filter: "blur(0px)" }} exit={{ opacity: 0, filter: "blur(2px)" }} transition={FADE_BLUR} style={{ fontSize: 13 }}>{mode === "recording" ? "Listening..." : "Click to speak"}</motion.span>

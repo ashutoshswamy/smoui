@@ -2,7 +2,8 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
-import { ACCENT, FILL2, FILL3, NEGATIVE, RING, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, FILL3, NEGATIVE, RING, SPRING } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface AttachmentChipProps {
   name: string;
@@ -28,6 +29,7 @@ const C = 2 * Math.PI * R;
 
 /** A file waiting to be sent. A ring fills around the tile while it uploads, a tick or a warning replaces it, a long name truncates with an ellipsis, and remove and retry sit inside the chip. */
 export function AttachmentChip({ name, size, type, previewUrl, status = "done", progress = 0, onRemove, onRetry, className }: AttachmentChipProps) {
+  const cornerOf = useCorner();
   const reduce = useReducedMotion();
   const [key, setKey] = useState<string | null>(null);
   const failed = status === "error";
@@ -37,7 +39,7 @@ export function AttachmentChip({ name, size, type, previewUrl, status = "done", 
     onFocus: (e: React.FocusEvent<HTMLButtonElement>) => { if (e.currentTarget.matches(":focus-visible")) setKey(k); },
     onBlur: () => setKey(null),
   });
-  const btn = { display: "grid", placeItems: "center", height: 28, border: 0, borderRadius: 999, background: FILL3, color: "inherit", font: "inherit", cursor: "pointer", padding: 0 } as const;
+  const btn = { display: "grid", placeItems: "center", height: 28, border: 0, borderRadius: corner(999), background: FILL3, color: "inherit", font: "inherit", cursor: "pointer", padding: 0 } as const;
 
   return (
     <motion.div
@@ -46,9 +48,9 @@ export function AttachmentChip({ name, size, type, previewUrl, status = "done", 
       animate={{ scale: 1, opacity: 1 }}
       transition={reduce ? { duration: 0 } : SPRING.pop}
       className={className}
-      style={{ display: "inline-flex", alignItems: "center", gap: 10, maxWidth: 300, minHeight: 52, padding: "6px 8px 6px 6px", borderRadius: 18, background: FILL2 }}
+      style={{ display: "inline-flex", alignItems: "center", gap: 10, maxWidth: 300, minHeight: 52, padding: "6px 8px 6px 6px", borderRadius: cornerOf(18), background: FILL2, boxShadow: EDGE }}
     >
-      <span style={{ position: "relative", display: "grid", placeItems: "center", width: 40, height: 40, flexShrink: 0, borderRadius: 13, background: FILL3, overflow: "hidden", color: failed ? NEGATIVE : "inherit" }}>
+      <span style={{ position: "relative", display: "grid", placeItems: "center", width: 40, height: 40, flexShrink: 0, borderRadius: corner(13), background: FILL3, overflow: "hidden", color: failed ? NEGATIVE : "inherit" }}>
         {previewUrl && !failed ? <img src={previewUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: uploading ? 0.55 : 1, transition: "opacity .2s" }} /> : <Icon name={failed ? "exclamation" : iconFor(type)} size={20} />}
         {uploading && (
           <svg aria-hidden viewBox="0 0 44 44" width="40" height="40" style={{ position: "absolute", inset: 0, transform: "rotate(-90deg)" }}>

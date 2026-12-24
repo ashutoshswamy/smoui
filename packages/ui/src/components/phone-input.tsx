@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
 import { Portal, useAnchored, useDismiss } from "./overlay";
-import { FILL2, FILL3, NEGATIVE, POSITIVE, RING, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FILL2, FILL3, NEGATIVE, POSITIVE, RING, SPRING, SURFACE } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface PhoneCountry {
   /** ISO 3166 alpha-2. */
@@ -75,6 +76,7 @@ const split = (text: string, list: PhoneCountry[], prefer: PhoneCountry) => {
 
 /** Phone field with a country picker. Digits take the country's grouping as you type, a pasted "+44…" switches the country, and the result is always E.164. */
 export function PhoneInput({ value, defaultValue = "", onChange, label, defaultCountry = "US", countries = COUNTRIES, className }: PhoneInputProps) {
+  const cornerOf = useCorner();
   const reduce = useReducedMotion();
   const id = useId();
   const [inner, setInner] = useState(defaultValue);
@@ -115,7 +117,7 @@ export function PhoneInput({ value, defaultValue = "", onChange, label, defaultC
         ref={root}
         onFocus={() => setFocus(true)}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) { setFocus(false); setTouched(true); } }}
-        style={{ display: "flex", alignItems: "center", height: 48, borderRadius: 16, background: focus ? FILL3 : FILL2, boxShadow: RING(focus), transition: "background .2s, box-shadow .15s" }}
+        style={{ display: "flex", alignItems: "center", height: 48, borderRadius: corner(16), background: focus ? FILL3 : FILL2, boxShadow: RING(focus), transition: "background .2s, box-shadow .15s" }}
       >
         <button
           type="button"
@@ -130,7 +132,7 @@ export function PhoneInput({ value, defaultValue = "", onChange, label, defaultC
             if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!open) { setHot(Math.max(0, countries.findIndex((c) => c.code === country.code))); setOpen(true); } else setHot((i) => (i + (e.key === "ArrowDown" ? 1 : countries.length - 1)) % countries.length); }
             if ((e.key === "Enter" || e.key === " ") && open) { e.preventDefault(); pick(countries[hot]); }
           }}
-          style={{ display: "flex", alignItems: "center", gap: 6, height: 36, margin: "0 4px 0 6px", padding: "0 8px 0 12px", border: 0, borderRadius: 12, background: open ? FILL3 : "transparent", color: "inherit", font: "inherit", fontSize: 14, cursor: "pointer", transition: "background .2s" }}
+          style={{ display: "flex", alignItems: "center", gap: 6, height: 36, margin: "0 4px 0 6px", padding: "0 8px 0 12px", border: 0, borderRadius: corner(12), background: open ? FILL3 : "transparent", color: "inherit", font: "inherit", fontSize: 14, cursor: "pointer", transition: "background .2s" }}
         >
           <span aria-hidden style={{ fontSize: 22, lineHeight: 1, fontFamily: FLAG_FONT }}>{flag(country.code)}</span>
           <span style={{ fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{country.dial}</span>
@@ -164,14 +166,14 @@ export function PhoneInput({ value, defaultValue = "", onChange, label, defaultC
             initial={reduce ? false : { opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={reduce ? { duration: 0 } : SPRING.settle}
-            style={{ position: "absolute", left: pos?.x ?? 0, top: pos?.y ?? 0, width: Math.max(root.current?.offsetWidth ?? 260, 260), maxWidth: "calc(100vw - 16px)", visibility: pos ? "visible" : "hidden", pointerEvents: "auto", maxHeight: 280, overflowY: "auto", padding: 6, borderRadius: 20, background: SURFACE, transformOrigin: "top" }}
+            style={{ position: "absolute", left: pos?.x ?? 0, top: pos?.y ?? 0, width: Math.max(root.current?.offsetWidth ?? 260, 260), maxWidth: "calc(100vw - 16px)", visibility: pos ? "visible" : "hidden", pointerEvents: "auto", maxHeight: 280, overflowY: "auto", padding: 6, borderRadius: corner(20), background: SURFACE, boxShadow: EDGE, transformOrigin: "top" }}
           >
             {countries.map((c, i) => {
               const on = c.code === country.code;
               return (
                 <div key={c.code} id={`${id}-o${i}`} role="option" aria-selected={on} onPointerEnter={() => setHot(i)} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(c)}
-                  style={{ position: "relative", minHeight: 40, padding: "6px 12px", display: "flex", alignItems: "center", gap: 10, borderRadius: 14, cursor: "pointer", fontSize: 14 }}>
-                  {hot === i && <motion.span layoutId={`${id}-hl`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: 14, background: FILL3 }} />}
+                  style={{ position: "relative", minHeight: 40, padding: "6px 12px", display: "flex", alignItems: "center", gap: 10, borderRadius: corner(14), cursor: "pointer", fontSize: 14 }}>
+                  {hot === i && <motion.span layoutId={`${id}-hl`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(14), background: FILL3 }} />}
                   <span aria-hidden style={{ position: "relative", width: 28, fontSize: 22, lineHeight: 1, fontFamily: FLAG_FONT }}>{flag(c.code)}</span>
                   <span style={{ position: "relative", flex: 1, minWidth: 0, fontWeight: on ? 600 : 400 }}>{c.name}</span>
                   <span style={{ position: "relative", opacity: 0.6, fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>{c.dial}</span>

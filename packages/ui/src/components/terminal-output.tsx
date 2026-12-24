@@ -3,7 +3,7 @@ import { Icon } from "./icon";
 import { Spinner } from "./spinner";
 import { CopyButton } from "./copy-button";
 import { mono } from "./agent-kit";
-import { FILL2, FILL3, NEGATIVE, POSITIVE } from "./tokens";
+import { corner, EDGE, FILL2, FILL3, NEGATIVE, POSITIVE } from "./tokens";
 
 export interface TerminalOutputProps {
   command?: string;
@@ -41,7 +41,7 @@ export function TerminalOutput({ command, output, exitCode, running, maxLines = 
   const plain = output.replace(/\x1b\[[\d;]*m/g, ""); // eslint-disable-line no-control-regex
   const ok = exitCode === 0;
   return (
-    <div className={className} style={{ minWidth: 300, borderRadius: 18, background: FILL2, overflow: "hidden" }}>
+    <div className={className} style={{ minWidth: 300, borderRadius: corner(18), background: FILL2, boxShadow: EDGE, overflow: "hidden" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 44, padding: "6px 8px 6px 14px", background: FILL3 }}>
         <span aria-hidden style={{ display: "grid", opacity: 0.7 }}><Icon name="computerDesktop" size={18} /></span>
         <span style={{ flex: 1, minWidth: 0, fontFamily: mono, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{command ? <><span style={{ opacity: 0.55 }}>$ </span>{command}</> : "Output"}</span>
@@ -54,7 +54,7 @@ export function TerminalOutput({ command, output, exitCode, running, maxLines = 
         {running ? <><Spinner size={14} label="Running" /><span style={{ opacity: 0.7 }}>Running</span></>
           : exitCode !== undefined ? <span aria-live="polite" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 600, color: ok ? POSITIVE : NEGATIVE }}><Icon name={ok ? "check" : "xMark"} size={14} strokeWidth={2.6} />{ok ? "Exited 0" : `Exited with code ${exitCode}`}</span> : null}
         {lines.length > maxLines && !running && (
-          <button type="button" onClick={() => setAll((a) => !a)} style={{ marginLeft: "auto", minHeight: 28, padding: "0 10px", border: 0, borderRadius: 10, background: FILL3, color: "inherit", font: "inherit", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>{all ? "Show less" : `Show all ${lines.length} lines`}</button>
+          <button type="button" onClick={() => setAll((a) => !a)} style={{ marginLeft: "auto", minHeight: 28, padding: "0 10px", border: 0, borderRadius: corner(10), background: FILL3, color: "inherit", font: "inherit", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>{all ? "Show less" : `Show all ${lines.length} lines`}</button>
         )}
       </div>
     </div>

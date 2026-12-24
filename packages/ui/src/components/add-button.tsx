@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, FADE_BLUR, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 import { Icon } from "./icon";
 import { RollText } from "./player";
 
@@ -87,14 +87,14 @@ export function AddButton({ quantity, defaultQuantity = 0, max = 9, name = "item
   }, [value]);
   useEffect(() => () => { clearTimeout(hold.current); clearTimeout(lim.current); }, []);
 
-  const cell: React.CSSProperties = { position: "absolute", top: 0, bottom: 0, width: H, display: "grid", placeItems: "center", border: 0, borderRadius: 999, background: "none", color: "inherit", cursor: "pointer", touchAction: "manipulation" };
+  const cell: React.CSSProperties = { position: "absolute", top: 0, bottom: 0, width: H, display: "grid", placeItems: "center", border: 0, borderRadius: corner(999), background: "none", color: "inherit", cursor: "pointer", touchAction: "manipulation" };
   const atMax = value >= max;
 
   return (
     <div className={className} style={{ position: "relative", display: "inline-flex", width: OPEN, height: H, flexShrink: 0 }}>
       <AnimatePresence>
         {limit && (
-          <motion.span role="status" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 2 }} transition={FADE_BLUR} style={{ position: "absolute", right: 0, bottom: "100%", marginBottom: 8, whiteSpace: "nowrap", borderRadius: 8, padding: "4px 8px", fontSize: 11, fontWeight: 600, background: INVERSE, color: ON_INVERSE, pointerEvents: "none" }}>Limit {max} per order</motion.span>
+          <motion.span role="status" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 2 }} transition={FADE_BLUR} style={{ position: "absolute", right: 0, bottom: "100%", marginBottom: 8, whiteSpace: "nowrap", borderRadius: corner(8), padding: "4px 8px", fontSize: 11, fontWeight: 600, background: INVERSE, color: ON_INVERSE, pointerEvents: "none" }}>Limit {max} per order</motion.span>
         )}
       </AnimatePresence>
 
@@ -104,7 +104,7 @@ export function AddButton({ quantity, defaultQuantity = 0, max = 9, name = "item
       <div style={{ position: "absolute", inset: 0, color: open ? ON_INVERSE : "inherit", transition: "color .2s" }}>
         <AnimatePresence initial={false}>
           {!open && (
-            <motion.button key="add" ref={addRef} type="button" aria-label={`${label} ${name} to cart`} onClick={() => { focusNext.current = "plus"; setDir(1); commit(1); }} exit={{ opacity: 0, transition: { duration: 0.1 } }} style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: CLOSED, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 0 0 16px", border: 0, borderRadius: 999, background: "none", color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+            <motion.button key="add" ref={addRef} type="button" aria-label={`${label} ${name} to cart`} onClick={() => { focusNext.current = "plus"; setDir(1); commit(1); }} exit={{ opacity: 0, transition: { duration: 0.1 } }} style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: CLOSED, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 0 0 16px", border: 0, borderRadius: corner(999), background: "none", color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
               <span>{label}</span>
               <span style={{ width: H, display: "grid", placeItems: "center" }}><Icon name="plus" size={16} strokeWidth={2.2} /></span>
             </motion.button>

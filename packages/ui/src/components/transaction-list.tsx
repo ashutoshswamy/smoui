@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { FILL1, FILL2, POSITIVE, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, FILL2, POSITIVE, SPRING } from "./tokens";
 import { Avatar } from "./avatar";
 import { money } from "./finance";
 
@@ -44,7 +44,7 @@ export function TransactionList({ items, currency = "USD", className }: Transact
               <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>{g}</h3>
               <span style={{ opacity: 0.55, fontVariantNumeric: "tabular-nums" }}>{signed(net, currency)}</span>
             </div>
-            <ul style={{ listStyle: "none", margin: 0, padding: 6, display: "grid", gap: 2, borderRadius: 24, background: FILL1 }}>
+            <ul style={{ listStyle: "none", margin: 0, padding: 6, display: "grid", gap: 2, borderRadius: corner(24), background: FILL1, boxShadow: EDGE }}>
               {rows.map((t) => {
                 const on = open === t.id;
                 const details = [["Category", t.category], t.time && ["Time", t.time], ["Status", t.pending ? "Pending" : "Settled"], t.note && ["Note", t.note]].filter(Boolean) as string[][];
@@ -58,7 +58,7 @@ export function TransactionList({ items, currency = "USD", className }: Transact
                       onPointerLeave={() => setHot(null)}
                       onFocus={() => setHot(t.id)}
                       onBlur={() => setHot(null)}
-                      style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr) auto", alignItems: "center", gap: 14, width: "100%", padding: "10px 12px", border: 0, borderRadius: 18, background: hot === t.id || on ? FILL2 : "transparent", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer", transition: "background .15s" }}
+                      style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr) auto", alignItems: "center", gap: 14, width: "100%", padding: "10px 12px", border: 0, borderRadius: corner(18), background: hot === t.id || on ? FILL2 : "transparent", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer", transition: "background .15s" }}
                     >
                       <Avatar name={t.merchant} size={40} />
                       <span style={{ minWidth: 0 }}>

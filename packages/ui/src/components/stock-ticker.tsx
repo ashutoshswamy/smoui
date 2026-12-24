@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { FILL1, NEGATIVE, POSITIVE, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, NEGATIVE, POSITIVE, SPRING } from "./tokens";
 import { Paths } from "./icon";
 import { money } from "./finance";
 import { smooth, useWidth } from "./size";
@@ -41,12 +41,12 @@ function Row({ q, currency, wide }: { q: Quote; currency: string; wide: boolean 
   const pts = trail.map((v, i) => [2 + (i * (SW - 4)) / Math.max(1, trail.length - 1), 3 + (1 - (v - lo) / span) * (SH - 6)] as [number, number]);
 
   return (
-    <li style={{ position: "relative", display: "grid", gridTemplateColumns: wide ? "minmax(0, 1fr) 72px 104px" : "minmax(0, 1fr) 104px", alignItems: "center", gap: 14, padding: "12px 16px", borderRadius: 18 }}>
+    <li style={{ position: "relative", display: "grid", gridTemplateColumns: wide ? "minmax(0, 1fr) 72px 104px" : "minmax(0, 1fr) 104px", alignItems: "center", gap: 14, padding: "12px 16px", borderRadius: corner(18) }}>
       {flash.n > 0 && (
-        <motion.span key={flash.n} aria-hidden initial={{ opacity: 0.22 }} animate={{ opacity: 0 }} transition={{ duration: 1 }} style={{ position: "absolute", inset: 0, borderRadius: 18, background: flash.up ? POSITIVE : NEGATIVE, pointerEvents: "none" }} />
+        <motion.span key={flash.n} aria-hidden initial={{ opacity: 0.22 }} animate={{ opacity: 0 }} transition={{ duration: 1 }} style={{ position: "absolute", inset: 0, borderRadius: corner(18), background: flash.up ? POSITIVE : NEGATIVE, pointerEvents: "none" }} />
       )}
       <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
-        <span aria-hidden style={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: 12, background: FILL1, fontSize: 13, fontWeight: 700, flexShrink: 0 }}>{q.symbol.slice(0, 2)}</span>
+        <span aria-hidden style={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: corner(12), background: FILL1, fontSize: 13, fontWeight: 700, flexShrink: 0 }}>{q.symbol.slice(0, 2)}</span>
         <div style={{ minWidth: 0 }}>
           <div style={{ fontWeight: 600, fontSize: 15 }}>{q.symbol}</div>
           <div style={{ fontSize: 13, opacity: 0.6, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{q.name}</div>
@@ -74,7 +74,7 @@ function Row({ q, currency, wide }: { q: Quote; currency: string; wide: boolean 
 export function StockTicker({ items, currency = "USD", className }: StockTickerProps) {
   const [box, w] = useWidth<HTMLUListElement>();
   return (
-    <ul ref={box} className={className} aria-label="Watchlist" style={{ listStyle: "none", margin: 0, padding: 6, display: "grid", gap: 2, width: "100%", borderRadius: 24, background: FILL1 }}>
+    <ul ref={box} className={className} aria-label="Watchlist" style={{ listStyle: "none", margin: 0, padding: 6, display: "grid", gap: 2, width: "100%", borderRadius: corner(24), background: FILL1, boxShadow: EDGE }}>
       {items.map((q) => <Row key={q.symbol} q={q} currency={currency} wide={w > 400} />)}
     </ul>
   );

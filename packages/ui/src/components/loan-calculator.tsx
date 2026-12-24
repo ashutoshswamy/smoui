@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL1, FILL3, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL3, SPRING } from "./tokens";
 import { JellySlider } from "./jelly-slider";
 import { money, useSpringText } from "./finance";
 
@@ -35,7 +35,7 @@ export function LoanCalculator({ currency = "USD", defaultAmount = 250000, defau
   const head = { display: "flex", justifyContent: "space-between", fontSize: 14 } as const;
 
   return (
-    <div className={className} style={{ display: "grid", gap: 28, width: "100%", maxWidth: 440, padding: 24, borderRadius: 28, background: FILL1 }}>
+    <div className={className} style={{ display: "grid", gap: 28, width: "100%", maxWidth: 440, padding: 24, borderRadius: corner(28), background: FILL1, boxShadow: EDGE }}>
       <div style={{ display: "grid", gap: 4 }}>
         <span style={{ fontSize: 14, opacity: 0.6 }}>Monthly payment</span>
         <motion.span style={{ fontSize: 44, fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>{monthly}</motion.span>

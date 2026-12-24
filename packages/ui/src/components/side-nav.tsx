@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import { motion, useTransform } from "motion/react";
-import { ACCENT, FILL2, SPRING } from "./tokens";
+import { ACCENT, corner, FILL2, SPRING } from "./tokens";
 import { useStretch, useStretchTrack } from "./stretch";
 
 export interface SideNavItem {
@@ -44,7 +44,7 @@ export function SideNav({ items, defaultValue, onChange, className }: SideNavPro
       style={{ position: "relative", display: "grid", gap: 2, width: 200 }}
     >
       <motion.span aria-hidden initial={false} animate={{ opacity: hot ? 1 : 0 }} transition={{ duration: 0.15 }}
-        style={{ position: "absolute", left: 0, right: 0, top: 0, borderRadius: 12, background: FILL2, pointerEvents: "none", y: hover.a, height: hH }} />
+        style={{ position: "absolute", left: 0, right: 0, top: 0, borderRadius: corner(12), background: FILL2, pointerEvents: "none", y: hover.a, height: hH }} />
       <motion.span aria-hidden style={{ ...mark.style, right: "auto", width: 3, borderRadius: 3, background: ACCENT }} />
       {items.map((it, i) => (
         <motion.button
@@ -58,7 +58,7 @@ export function SideNav({ items, defaultValue, onChange, className }: SideNavPro
           onClick={() => { setActive(it.id); onChange?.(it.id); }}
           whileTap={{ scale: 0.97 }}
           transition={SPRING.pop}
-          style={{ position: "relative", display: "flex", alignItems: "center", gap: 12, height: 44, padding: "0 14px 0 16px", border: 0, borderRadius: 12, background: "transparent", color: "inherit", font: "inherit", fontSize: 14, textAlign: "left", cursor: "pointer", opacity: it.id === active ? 1 : 0.65, transition: "opacity .2s" }}
+          style={{ position: "relative", display: "flex", alignItems: "center", gap: 12, height: 44, padding: "0 14px 0 16px", border: 0, borderRadius: corner(12), background: "transparent", color: "inherit", font: "inherit", fontSize: 14, textAlign: "left", cursor: "pointer", opacity: it.id === active ? 1 : 0.65, transition: "opacity .2s" }}
         >
           {it.icon && <span style={{ display: "grid", placeItems: "center", width: 20, height: 20 }}>{it.icon}</span>}
           {it.label}

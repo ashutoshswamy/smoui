@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL2, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, SPRING, SURFACE } from "./tokens";
 
 export interface FlyoutItem {
   id: string;
@@ -58,10 +58,10 @@ export function FlyoutNav({ items, className }: FlyoutNavProps) {
       onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
     >
       <nav aria-label="Main">
-        <ul style={{ display: "flex", gap: 2, listStyle: "none", margin: 0, padding: 4, borderRadius: 999, background: FILL2 }}>
+        <ul style={{ display: "flex", gap: 2, listStyle: "none", margin: 0, padding: 4, borderRadius: corner(999), background: FILL2, boxShadow: EDGE }}>
           {items.map((it) => {
             const on = open === it.id;
-            const common = { ref: (el: HTMLElement | null) => { btns.current[it.id] = el; }, style: { display: "block", padding: "9px 16px", border: 0, borderRadius: 999, background: on ? SURFACE : "transparent", color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, textDecoration: "none", cursor: "pointer", transition: "background .2s" } } as const;
+            const common = { ref: (el: HTMLElement | null) => { btns.current[it.id] = el; }, style: { display: "block", padding: "9px 16px", border: 0, borderRadius: corner(999), background: on ? SURFACE : "transparent", color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, textDecoration: "none", cursor: "pointer", transition: "background .2s" } } as const;
             return (
               <li key={it.id}>
                 {it.panel ? (
@@ -102,7 +102,7 @@ export function FlyoutNav({ items, className }: FlyoutNavProps) {
             animate={{ opacity: 1, y: 0, scale: 1, x: box.x, width: box.w, height: box.h }}
             exit={reduce ? undefined : { opacity: 0, y: -6, scale: 0.97 }}
             transition={{ default: SPRING.soft, opacity: { duration: 0.15 } }}
-            style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, overflow: "hidden", borderRadius: 20, background: SURFACE, zIndex: 10, transformOrigin: "top center" }}
+            style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, overflow: "hidden", borderRadius: corner(20), background: SURFACE, boxShadow: EDGE, zIndex: 10, transformOrigin: "top center" }}
           >
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div

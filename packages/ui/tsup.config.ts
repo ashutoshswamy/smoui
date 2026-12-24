@@ -1,10 +1,9 @@
 import { defineConfig } from "tsup";
 
-export default defineConfig({
-  entry: ["src/index.ts"],
-  format: ["esm", "cjs"],
-  dts: true,
-  clean: true,
-  external: ["react", "react-dom", "motion"],
-  banner: { js: '"use client";' },
-});
+const shared = { format: ["esm", "cjs"], dts: true, external: ["react", "react-dom", "motion"] } as const;
+
+// Two builds, because only the components carry "use client": the style data has to stay readable from server files.
+export default defineConfig([
+  { ...shared, format: [...shared.format], external: [...shared.external], entry: ["src/index.ts"], banner: { js: '"use client";' } },
+  { ...shared, format: [...shared.format], external: [...shared.external], entry: { styles: "src/components/styles.ts" } },
+]);

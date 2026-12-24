@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL1, FILL2, FILL3, INVERSE, NEGATIVE, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL2, FILL3, INVERSE, NEGATIVE, ON_INVERSE, SPRING } from "./tokens";
 import { money } from "./finance";
 
 export interface AmountInputProps {
@@ -23,7 +23,7 @@ const textOf = (n: number) => (n ? group(String(Math.floor(n))) + (n % 1 ? "." +
 const numOf = (t: string) => parseFloat(t.replace(/,/g, "")) || 0;
 // ponytail: step-down by length, not measured text. Swap for a ResizeObserver fit if fonts vary a lot.
 const sizeFor = (len: number) => (len > 11 ? 36 : len > 8 ? 44 : len > 6 ? 52 : 64);
-const ring = (_on: boolean) => "none";
+const ring = (_on: boolean) => EDGE;
 
 /** Big amount field. Digits group as you type, a meter tracks your limit, the figure shakes and reddens past it, and chips add or fill the max. */
 export function AmountInput({ value, defaultValue = 0, onChange, max, currency = "USD", quick = [10, 50, 100], label, className }: AmountInputProps) {
@@ -50,7 +50,7 @@ export function AmountInput({ value, defaultValue = 0, onChange, max, currency =
   const add = (q: number) => set(textOf(Math.round((n + q) * 100) / 100));
 
   const chip = (id: string, bg: string, fg = "inherit") => ({
-    flex: "1 1 0", minWidth: 64, height: 40, padding: "0 14px", border: 0, borderRadius: 14, background: bg, color: fg, font: "inherit", fontSize: 14, fontWeight: 600, fontVariantNumeric: "tabular-nums", cursor: "pointer", boxShadow: ring(key === id),
+    flex: "1 1 0", minWidth: 64, height: 40, padding: "0 14px", border: 0, borderRadius: corner(14), background: bg, color: fg, font: "inherit", fontSize: 14, fontWeight: 600, fontVariantNumeric: "tabular-nums", cursor: "pointer", boxShadow: ring(key === id),
   } as const);
   const kb = (id: string) => ({
     onFocus: (e: React.FocusEvent<HTMLButtonElement>) => { if (e.currentTarget.matches(":focus-visible")) setKey(id); },
@@ -62,7 +62,7 @@ export function AmountInput({ value, defaultValue = 0, onChange, max, currency =
       <motion.label
         animate={over && !reduce ? { x: [0, -8, 7, -5, 3, 0] } : { x: 0 }}
         transition={{ duration: 0.4 }}
-        style={{ display: "grid", gap: 14, padding: "22px 20px 18px", borderRadius: 24, background: focus ? FILL2 : FILL1, boxShadow: ring(focus), color: over ? NEGATIVE : "inherit", transition: "color .2s, background .2s, box-shadow .15s", cursor: "text" }}
+        style={{ display: "grid", gap: 14, padding: "22px 20px 18px", borderRadius: corner(24), background: focus ? FILL2 : FILL1, boxShadow: ring(focus), color: over ? NEGATIVE : "inherit", transition: "color .2s, background .2s, box-shadow .15s", cursor: "text" }}
       >
         <span style={{ fontSize: 13, fontWeight: 500, opacity: 0.6, color: "inherit" }}>{label}</span>
         <span style={{ display: "flex", alignItems: "baseline", gap: 6, minWidth: 0 }}>

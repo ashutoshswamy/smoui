@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { corner } from "./tokens";
 
 export interface AuroraProps {
   /** Content shown over the glow. */
@@ -30,7 +31,7 @@ export function Aurora({ children, colors = COLORS, duration = 22, className }: 
             key={i}
             animate={reduce ? undefined : { x: s.x.map((v) => `${v}%`), y: s.y.map((v) => `${v}%`) }}
             transition={{ duration: duration * (0.7 + i * 0.18), repeat: Infinity, ease: "easeInOut" }}
-            style={{ position: "absolute", left: s.l, top: s.t, width: s.w, aspectRatio: "1", borderRadius: 999, background: colors[i % colors.length], opacity: 0.8 }}
+            style={{ position: "absolute", left: s.l, top: s.t, width: s.w, aspectRatio: "1", borderRadius: corner(999), background: colors[i % colors.length], opacity: 0.8 }}
           />
         ))}
       </div>

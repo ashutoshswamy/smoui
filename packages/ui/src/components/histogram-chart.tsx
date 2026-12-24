@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ACCENT, INK, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
+import { ACCENT, corner, INK, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
 import { useWidth } from "./size";
 
 export interface HistogramChartProps {
@@ -59,7 +59,7 @@ export function HistogramChart({ values, bins = 12, height = 220, format: f, pre
       <AnimatePresence>
         {hot !== null && (
           <div key="tip" style={{ position: "absolute", left: Math.min(Math.max(L + hot * bw + bw / 2, 60), W - 60), top: T + ph - (counts[hot] / top) * ph - 8, transform: "translate(-50%, -100%)", pointerEvents: "none", zIndex: 5 }}>
-            <motion.div initial={{ opacity: 0, y: 4, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.pop} style={{ background: INVERSE, color: ON_INVERSE, borderRadius: 10, padding: "6px 10px", fontSize: 12, whiteSpace: "nowrap", display: "grid", gap: 1, textAlign: "center" }}>
+            <motion.div initial={{ opacity: 0, y: 4, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.pop} style={{ background: INVERSE, color: ON_INVERSE, borderRadius: corner(10), padding: "6px 10px", fontSize: 12, whiteSpace: "nowrap", display: "grid", gap: 1, textAlign: "center" }}>
               <b>{counts[hot]} {unit}</b>
               <span style={{ opacity: 0.75, fontVariantNumeric: "tabular-nums" }}>{format(lo + hot * step)} to {format(lo + (hot + 1) * step)}</span>
             </motion.div>

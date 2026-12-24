@@ -29,6 +29,7 @@ import {
   WalletIcon,
 } from "@heroicons/react/24/outline";
 import type { ReactNode } from "react";
+import { AspectRatioDemo, CheckboxGroupDemo, FieldsetDemo, FileInputDemo, InputGroupDemo, MenubarDemo, PageHeaderDemo, SelectDemo, SliderDemo, StatusDotDemo, StyleProviderDemo, SwatchPickerDemo, ToolbarDemo } from "../components/style-demos";
 import { MiniPlayerDemo, VinylDemo } from "../components/media-demos";
 import { PricingCardsDemo } from "../components/pricing-demos";
 import { EnhanceDemo, PlayDemo } from "../components/batch-demos";
@@ -223,6 +224,7 @@ import {
   EventTicket,
 } from "@ashutoshswamy/smoui";
 import { ApprovalDemo, PlanDemo, TraceDemo, SubagentDemo, TerminalDemo, DiffCardDemo, MemoryDemo, StatusDemo, RunDemo, ErrorCardDemo, AgentPickerDemo, BranchDemo, CitationDemo, CostDemo, QuestionDemo } from "../components/agent-demos";
+import { ButtonDemo, ButtonGroupDemo, InputDemo, TextareaDemo, FieldDemo, NativeSelectDemo, RadioGroupDemo, ToggleButtonDemo, ToggleGroupDemo, CardPartsDemo, SeparatorDemo, ScrollAreaDemo, CollapsibleDemo, ItemDemo, TableDemo, KbdDemo, AlertDemo, ToasterDemo } from "../components/primitives-demos";
 import { contributions, latencies } from "./batch-data";
 
 interface Prop {
@@ -232,7 +234,7 @@ interface Prop {
   description: string;
 }
 
-type Category = "Buttons" | "Inputs" | "Navigation" | "Cards" | "Pricing" | "Charts" | "Overlays" | "Layout" | "Data" | "Auth" | "Finance" | "Media" | "Text" | "AI" | "Effects";
+type Category = "Buttons" | "Inputs" | "Navigation" | "Cards" | "Pricing" | "Charts" | "Overlays" | "Layout" | "Data" | "Auth" | "Finance" | "Media" | "Text" | "AI" | "Effects" | "Feedback";
 
 export interface Entry {
   slug: string;
@@ -266,6 +268,603 @@ const stackCards = [
 ];
 
 export const registry: Entry[] = [
+  {
+    slug: "style-provider",
+    category: "Layout",
+    name: "StyleProvider",
+    description: "Gives every component inside it one named style, so buttons, fields, cards and menus always match.",
+    demo: <StyleProviderDemo />,
+    code: `import { Button, Input, StyleProvider } from "@ashutoshswamy/smoui";
+
+<StyleProvider name="outline">
+  <Input placeholder="name@company.com" />
+  <Button>Subscribe</Button>
+</StyleProvider>`,
+    props: [
+      { name: "name", type: "\"soft\" | \"outline\" | \"raised\" | \"round\" | \"sharp\"", description: "The style. Providers can be nested." },
+      { name: "children", type: "ReactNode", description: "Everything that takes on the style, including menus and dialogs it opens." },
+    ],
+  },
+  {
+    slug: "select",
+    category: "Inputs",
+    name: "Select",
+    description: "A select with its own menu, the same shape as Input. Icons in options, type to find, and nothing clips it.",
+    demo: <SelectDemo />,
+    code: `import { Select } from "@ashutoshswamy/smoui";
+
+<Select
+  aria-label="Office"
+  placeholder="Choose an office"
+  options={[
+    { value: "ber", label: "Berlin" },
+    { value: "blr", label: "Bengaluru" },
+  ]}
+/>`,
+    props: [
+      { name: "options", type: "SelectOption[]", description: "value, label, and optional media and disabled." },
+      { name: "value / defaultValue", type: "string", description: "Controlled or initial value." },
+      { name: "onChange", type: "(value: string) => void", description: "Called with the new value." },
+      { name: "placeholder", type: "string", default: "\"Select\"", description: "Shown until something is chosen." },
+      { name: "disabled", type: "boolean", default: "false", description: "Turns the control off." },
+      { name: "name", type: "string", description: "Form field name." },
+      { name: "aria-label", type: "string", description: "Accessible name when there is no Field around it." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "slider",
+    category: "Inputs",
+    name: "Slider",
+    description: "The everyday slider: label, value and track, on a native range input.",
+    demo: <SliderDemo />,
+    code: `import { Slider } from "@ashutoshswamy/smoui";
+
+<Slider label="Opacity" defaultValue={60} format={(v) => \`\${v}%\`} />`,
+    props: [
+      { name: "label", type: "string", description: "Accessible name, shown above the track." },
+      { name: "hideLabel", type: "boolean", default: "false", description: "Hides the label and value row." },
+      { name: "value / defaultValue", type: "number", description: "Controlled or initial value." },
+      { name: "min / max / step", type: "number", default: "0 / 100 / 1", description: "Range and step." },
+      { name: "onChange", type: "(value: number) => void", description: "Called on every change." },
+      { name: "format", type: "(value: number) => string", description: "Text for the value." },
+      { name: "...props", type: "input props", description: "Any other native input prop, and a ref." },
+    ],
+  },
+  {
+    slug: "menubar",
+    category: "Navigation",
+    name: "Menubar",
+    description: "The menu row of a desktop app. With one menu open, moving across the bar opens the next.",
+    demo: <MenubarDemo />,
+    code: `import { Menubar } from "@ashutoshswamy/smoui";
+
+<Menubar
+  label="Editor"
+  menus={[
+    { label: "File", items: [{ id: "new", label: "New file", shortcut: "⌘N" }] },
+    { label: "Edit", items: [{ id: "undo", label: "Undo", shortcut: "⌘Z" }] },
+  ]}
+/>`,
+    props: [
+      { name: "menus", type: "MenubarMenu[]", description: "A label and Dropdown items for each menu." },
+      { name: "onSelect", type: "(id: string) => void", description: "Called with the chosen item's id." },
+      { name: "label", type: "string", description: "Accessible name." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "input-group",
+    category: "Inputs",
+    name: "InputGroup",
+    description: "Joins fields and buttons into one control.",
+    demo: <InputGroupDemo />,
+    code: `import { Button, Input, InputGroup } from "@ashutoshswamy/smoui";
+
+<InputGroup label="Invite by email">
+  <Input type="email" aria-label="Email address" />
+  <Button>Invite</Button>
+</InputGroup>`,
+    props: [
+      { name: "children", type: "elements", description: "Input, NativeSelect, Button or anything that takes a style prop." },
+      { name: "label", type: "string", description: "Accessible name of the group." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "file-input",
+    category: "Inputs",
+    name: "FileInput",
+    description: "The browser's file picker in the shape of the other fields. For previews and progress, use FileDrop.",
+    demo: <FileInputDemo />,
+    code: `import { Field, FileInput } from "@ashutoshswamy/smoui";
+
+<Field label="Contract" hint="PDF only.">
+  <FileInput accept="application/pdf" />
+</Field>`,
+    props: [
+      { name: "buttonLabel", type: "ReactNode", default: "\"Choose file\"", description: "Text on the button." },
+      { name: "placeholder", type: "string", default: "\"No file chosen\"", description: "Shown until something is chosen." },
+      { name: "...props", type: "input props", description: "accept, multiple, onChange and any other native prop, and a ref." },
+    ],
+  },
+  {
+    slug: "checkbox-group",
+    category: "Inputs",
+    name: "CheckboxGroup",
+    description: "Pick any number from a short list. Native checkboxes underneath.",
+    demo: <CheckboxGroupDemo />,
+    code: `import { CheckboxGroup } from "@ashutoshswamy/smoui";
+
+<CheckboxGroup
+  label="Notify me about"
+  defaultValue={["replies"]}
+  options={[
+    { value: "replies", label: "Replies" },
+    { value: "mentions", label: "Mentions" },
+  ]}
+/>`,
+    props: [
+      { name: "options", type: "CheckboxGroupOption[]", description: "value, label, and optional description and disabled." },
+      { name: "label", type: "string", description: "Accessible name of the group." },
+      { name: "value / defaultValue", type: "string[]", description: "Controlled or initial value." },
+      { name: "onChange", type: "(value: string[]) => void", description: "Called with every ticked value." },
+      { name: "name", type: "string", description: "Form field name." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "swatch-picker",
+    category: "Inputs",
+    name: "SwatchPicker",
+    description: "One colour from a fixed set. The chosen swatch shrinks inside a ring of its own colour.",
+    demo: <SwatchPickerDemo />,
+    code: `import { SwatchPicker } from "@ashutoshswamy/smoui";
+
+<SwatchPicker
+  label="Label colour"
+  swatches={[
+    { color: "#d64545", name: "Red" },
+    { color: "#2f9e5f", name: "Green" },
+  ]}
+/>`,
+    props: [
+      { name: "swatches", type: "Swatch[]", description: "A CSS color and a name for each." },
+      { name: "label", type: "string", description: "Accessible name of the group." },
+      { name: "value / defaultValue", type: "string", description: "Controlled or initial value." },
+      { name: "onChange", type: "(color: string) => void", description: "Called with the chosen colour." },
+      { name: "name", type: "string", description: "Form field name." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "toolbar",
+    category: "Buttons",
+    name: "Toolbar",
+    description: "A strip of buttons that counts as one Tab stop. Arrow keys move inside it.",
+    demo: <ToolbarDemo />,
+    code: `import { Button, Toolbar, ToggleButton } from "@ashutoshswamy/smoui";
+
+<Toolbar label="Formatting">
+  <ToggleButton>Bold</ToggleButton>
+  <ToggleButton>Italic</ToggleButton>
+  <Button size="sm">Publish</Button>
+</Toolbar>`,
+    props: [
+      { name: "label", type: "string", description: "Accessible name." },
+      { name: "children", type: "ReactNode", description: "Buttons, toggles, links and separators." },
+      { name: "...props", type: "div props", description: "Any native div prop." },
+    ],
+  },
+  {
+    slug: "aspect-ratio",
+    category: "Layout",
+    name: "AspectRatio",
+    description: "Holds a shape while its image, video or map loads, so the page never jumps.",
+    demo: <AspectRatioDemo />,
+    code: `import { AspectRatio } from "@ashutoshswamy/smoui";
+
+<AspectRatio ratio={16 / 9}>
+  <img src="/photo.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+</AspectRatio>`,
+    props: [
+      { name: "ratio", type: "number", default: "16 / 9", description: "Width divided by height." },
+      { name: "...props", type: "div props", description: "Any native div prop." },
+    ],
+  },
+  {
+    slug: "page-header",
+    category: "Layout",
+    name: "PageHeader",
+    description: "The top of a screen: title, description and actions that wrap when there is no room.",
+    demo: <PageHeaderDemo />,
+    code: `import { Button, PageHeader } from "@ashutoshswamy/smoui";
+
+<PageHeader
+  title="Deployments"
+  description="Every build that reached production."
+  actions={<Button>Deploy</Button>}
+/>`,
+    props: [
+      { name: "title", type: "ReactNode", description: "The heading." },
+      { name: "description", type: "ReactNode", description: "One line under it." },
+      { name: "before", type: "ReactNode", description: "Above the title, such as Breadcrumbs." },
+      { name: "actions", type: "ReactNode", description: "Buttons on the right." },
+      { name: "level", type: "1 | 2 | 3", default: "1", description: "Heading level." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "fieldset",
+    category: "Inputs",
+    name: "Fieldset",
+    description: "A titled group of fields. Disable it and every control inside is disabled too.",
+    demo: <FieldsetDemo />,
+    code: `import { Field, Fieldset, Input } from "@ashutoshswamy/smoui";
+
+<Fieldset legend="Shipping address" description="Where we send the order.">
+  <Field label="Street"><Input /></Field>
+  <Field label="City"><Input /></Field>
+</Fieldset>`,
+    props: [
+      { name: "legend", type: "ReactNode", description: "Title of the group." },
+      { name: "description", type: "ReactNode", description: "Text under the title, announced with it." },
+      { name: "...props", type: "fieldset props", description: "disabled and any other native prop." },
+    ],
+  },
+  {
+    slug: "status-dot",
+    category: "Feedback",
+    name: "StatusDot",
+    description: "A coloured dot with its state written next to it, and a ripple for things happening now.",
+    demo: <StatusDotDemo />,
+    code: `import { StatusDot } from "@ashutoshswamy/smoui";
+
+<StatusDot tone="positive" live>Accepting orders</StatusDot>`,
+    props: [
+      { name: "children", type: "ReactNode", description: "The state in words." },
+      { name: "tone", type: "\"neutral\" | \"accent\" | \"positive\" | \"warning\" | \"negative\"", default: "\"neutral\"", description: "Colour of the dot." },
+      { name: "live", type: "boolean", default: "false", description: "Adds a slow ripple." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "button",
+    category: "Buttons",
+    name: "Button",
+    description: "The everyday button. Four looks, four sizes, a loading state that keeps its width, and a link form.",
+    demo: <ButtonDemo />,
+    code: `import { Button } from "@ashutoshswamy/smoui";
+
+<Button onClick={save}>Save changes</Button>
+<Button variant="secondary">Preview</Button>
+<Button variant="danger" loading>Delete</Button>
+<Button variant="ghost" href="/docs">Read the docs</Button>`,
+    props: [
+      { name: "variant", type: "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"", default: "\"primary\"", description: "Look." },
+      { name: "size", type: "\"sm\" | \"md\" | \"lg\" | \"icon\"", default: "\"md\"", description: "Height. icon is a 40px square and needs an aria-label." },
+      { name: "loading", type: "boolean", default: "false", description: "Spinner in place of the label. Blocks presses." },
+      { name: "href", type: "string", description: "Renders a link." },
+      { name: "...props", type: "button props", description: "Any native button prop, and a ref." },
+    ],
+  },
+  {
+    slug: "button-group",
+    category: "Buttons",
+    name: "ButtonGroup",
+    description: "Joins related buttons into one shape. Outer corners stay round and inner corners tighten.",
+    demo: <ButtonGroupDemo />,
+    code: `import { ButtonGroup, Button } from "@ashutoshswamy/smoui";
+
+<ButtonGroup label="History">
+  <Button variant="secondary">Undo</Button>
+  <Button variant="secondary">Redo</Button>
+</ButtonGroup>`,
+    props: [
+      { name: "children", type: "ReactElement[]", description: "Buttons, or anything that accepts a style prop." },
+      { name: "label", type: "string", description: "Accessible name of the group." },
+      { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Direction." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "input",
+    category: "Inputs",
+    name: "Input",
+    description: "A plain text field with room for an icon, prefix or key hint at either end.",
+    demo: <InputDemo />,
+    code: `import { Input } from "@ashutoshswamy/smoui";
+
+<Input type="email" placeholder="name@company.com" />
+<Input before="https://" placeholder="your-site.com" />`,
+    props: [
+      { name: "before", type: "ReactNode", description: "Content inside the field, before the text." },
+      { name: "after", type: "ReactNode", description: "Content inside the field, after the text." },
+      { name: "aria-invalid", type: "boolean", description: "Tints the field red." },
+      { name: "...props", type: "input props", description: "Any native input prop, and a ref." },
+    ],
+  },
+  {
+    slug: "textarea",
+    category: "Inputs",
+    name: "Textarea",
+    description: "A multi-line field that grows as you type, then scrolls when it reaches its limit.",
+    demo: <TextareaDemo />,
+    code: `import { Textarea } from "@ashutoshswamy/smoui";
+
+<Textarea placeholder="Notes" minRows={3} maxRows={8} />`,
+    props: [
+      { name: "minRows", type: "number", default: "3", description: "Rows shown when empty." },
+      { name: "maxRows", type: "number", default: "10", description: "Rows before it scrolls." },
+      { name: "...props", type: "textarea props", description: "Any native textarea prop, and a ref." },
+    ],
+  },
+  {
+    slug: "field",
+    category: "Inputs",
+    name: "Field",
+    description: "Label, control, and hint or error, wired together for screen readers without any ids from you.",
+    demo: <FieldDemo />,
+    code: `import { Field, Input } from "@ashutoshswamy/smoui";
+
+<Field label="Work email" hint="We send the receipt here." error={error}>
+  <Input type="email" />
+</Field>`,
+    props: [
+      { name: "label", type: "ReactNode", description: "Visible label, linked to the control." },
+      { name: "children", type: "ReactElement", description: "One control that accepts id and aria props." },
+      { name: "hint", type: "ReactNode", description: "Help under the control." },
+      { name: "error", type: "ReactNode", description: "Replaces the hint and marks the control invalid." },
+      { name: "required", type: "boolean", description: "Adds an asterisk and sets required on the control." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "native-select",
+    category: "Inputs",
+    name: "NativeSelect",
+    description: "The browser's own select, styled to match. Phones open their system picker.",
+    demo: <NativeSelectDemo />,
+    code: `import { NativeSelect } from "@ashutoshswamy/smoui";
+
+<NativeSelect defaultValue="eu" aria-label="Region">
+  <option value="us">United States</option>
+  <option value="eu">Europe</option>
+</NativeSelect>`,
+    props: [
+      { name: "children", type: "option elements", description: "Options and optgroups." },
+      { name: "...props", type: "select props", description: "Any native select prop, and a ref." },
+    ],
+  },
+  {
+    slug: "radio-group",
+    category: "Inputs",
+    name: "RadioGroup",
+    description: "Plain radio buttons on native inputs. The dot pops in on a spring.",
+    demo: <RadioGroupDemo />,
+    code: `import { RadioGroup } from "@ashutoshswamy/smoui";
+
+<RadioGroup
+  label="Email frequency"
+  defaultValue="weekly"
+  options={[
+    { value: "all", label: "Everything" },
+    { value: "weekly", label: "Weekly summary", description: "One email on Monday" },
+  ]}
+/>`,
+    props: [
+      { name: "options", type: "RadioGroupOption[]", description: "value, label, optional description and disabled." },
+      { name: "label", type: "string", description: "Accessible name of the group." },
+      { name: "value / defaultValue", type: "string", description: "Controlled or initial value." },
+      { name: "onChange", type: "(value: string) => void", description: "Called on selection." },
+      { name: "name", type: "string", description: "Form field name." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "toggle-button",
+    category: "Buttons",
+    name: "ToggleButton",
+    description: "A button that stays down, such as bold, mute or pin.",
+    demo: <ToggleButtonDemo />,
+    code: `import { ToggleButton } from "@ashutoshswamy/smoui";
+
+<ToggleButton defaultPressed onChange={setFollowing}>Follow</ToggleButton>`,
+    props: [
+      { name: "pressed / defaultPressed", type: "boolean", description: "Controlled or initial state." },
+      { name: "onChange", type: "(pressed: boolean) => void", description: "Called when it flips." },
+      { name: "...props", type: "button props", description: "Any native button prop, and a ref." },
+    ],
+  },
+  {
+    slug: "toggle-group",
+    category: "Buttons",
+    name: "ToggleGroup",
+    description: "A joined row of toggle buttons. Any number can be on, or one at a time.",
+    demo: <ToggleGroupDemo />,
+    code: `import { ToggleGroup } from "@ashutoshswamy/smoui";
+
+<ToggleGroup
+  label="Text style"
+  defaultValue={["bold"]}
+  items={[
+    { value: "bold", content: "Bold" },
+    { value: "italic", content: "Italic" },
+  ]}
+/>`,
+    props: [
+      { name: "items", type: "ToggleGroupItem[]", description: "value, content, optional label and disabled." },
+      { name: "label", type: "string", description: "Accessible name of the group." },
+      { name: "type", type: "\"single\" | \"multiple\"", default: "\"multiple\"", description: "How many can be on." },
+      { name: "value / defaultValue", type: "string[]", description: "Controlled or initial values." },
+      { name: "onChange", type: "(value: string[]) => void", description: "Called with every value that is on." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "card",
+    category: "Layout",
+    name: "Card",
+    description: "A flat panel composed from a header, title, description, content and footer.",
+    demo: <CardPartsDemo />,
+    code: `import { Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Input } from "@ashutoshswamy/smoui";
+
+<Card>
+  <CardHeader>
+    <CardTitle>Invite your team</CardTitle>
+    <CardDescription>They get access as soon as they accept.</CardDescription>
+  </CardHeader>
+  <CardContent><Input type="email" aria-label="Email address" /></CardContent>
+  <CardFooter><Button>Send invite</Button></CardFooter>
+</Card>`,
+    props: [
+      { name: "...props", type: "div props", description: "Every part takes native props. CardTitle is an h3 and CardDescription a p." },
+    ],
+  },
+  {
+    slug: "separator",
+    category: "Layout",
+    name: "Separator",
+    description: "A thin rule between two groups, with optional text in the middle.",
+    demo: <SeparatorDemo />,
+    code: `import { Separator } from "@ashutoshswamy/smoui";
+
+<Separator>or</Separator>`,
+    props: [
+      { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Direction. A vertical one fills the height of its row." },
+      { name: "children", type: "ReactNode", description: "Text in the middle of a horizontal rule." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "scroll-area",
+    category: "Layout",
+    name: "ScrollArea",
+    description: "Native scrolling with edges that fade only while there is more to see.",
+    demo: <ScrollAreaDemo />,
+    code: `import { ScrollArea } from "@ashutoshswamy/smoui";
+
+<ScrollArea label="Notes" maxHeight={120}>
+  <p>A long list or a long text goes here. The bottom edge fades until you reach the end of it.</p>
+</ScrollArea>`,
+    props: [
+      { name: "label", type: "string", description: "Accessible name of the region." },
+      { name: "maxHeight", type: "number | string", default: "240", description: "Tallest it gets before it scrolls." },
+      { name: "fade", type: "number", default: "28", description: "Depth of the edge fade in px." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "collapsible",
+    category: "Layout",
+    name: "Collapsible",
+    description: "One section that folds away. For a stack of them, use Accordion.",
+    demo: <CollapsibleDemo />,
+    code: `import { Collapsible } from "@ashutoshswamy/smoui";
+
+<Collapsible trigger="Advanced settings">
+  Requests time out after 30 seconds.
+</Collapsible>`,
+    props: [
+      { name: "trigger", type: "ReactNode", description: "Content of the button." },
+      { name: "open / defaultOpen", type: "boolean", description: "Controlled or initial state." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "item",
+    category: "Data",
+    name: "Item",
+    description: "The row most lists are made of: media, title, description and an action. Can be a link or a button.",
+    demo: <ItemDemo />,
+    code: `import { Item, Toggle } from "@ashutoshswamy/smoui";
+
+<Item title="Public profile" description="Anyone with the link can see it" action={<Toggle label="Public profile" />} />`,
+    props: [
+      { name: "title", type: "ReactNode", description: "First line." },
+      { name: "description", type: "ReactNode", description: "Second line." },
+      { name: "media", type: "ReactNode", description: "Leading icon, avatar or thumbnail." },
+      { name: "action", type: "ReactNode", description: "Trailing control, separately clickable." },
+      { name: "href", type: "string", description: "Makes the row a link." },
+      { name: "onClick", type: "() => void", description: "Makes the row a button." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "table",
+    category: "Data",
+    name: "Table",
+    description: "Table parts for your own markup, with a filled header and rows that light up. For sorting and selection, use DataTable.",
+    demo: <TableDemo />,
+    code: `import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@ashutoshswamy/smoui";
+
+<Table>
+  <TableHeader>
+    <TableRow><TableHead>Branch</TableHead><TableHead>Status</TableHead></TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow><TableCell>main</TableCell><TableCell>Deployed</TableCell></TableRow>
+  </TableBody>
+</Table>`,
+    props: [
+      { name: "selected", type: "boolean", description: "On TableRow: keeps the row filled." },
+      { name: "...props", type: "table props", description: "Every part takes its element's native props. TableCaption is also available." },
+    ],
+  },
+  {
+    slug: "kbd",
+    category: "Text",
+    name: "Kbd",
+    description: "Keycaps for a shortcut.",
+    demo: <KbdDemo />,
+    code: `import { Kbd } from "@ashutoshswamy/smoui";
+
+<Kbd keys={["⌘", "K"]} />`,
+    props: [
+      { name: "keys", type: "ReactNode | ReactNode[]", description: "One key, or several pressed together." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "alert",
+    category: "Feedback",
+    name: "Alert",
+    description: "A message that stays on the page beside what it is about, with an optional action and close button.",
+    demo: <AlertDemo />,
+    code: `import { Alert } from "@ashutoshswamy/smoui";
+
+<Alert tone="warning" title="Your card expires this month">
+  Update it to keep your plan.
+</Alert>`,
+    props: [
+      { name: "title", type: "ReactNode", description: "The message." },
+      { name: "children", type: "ReactNode", description: "Detail under the title." },
+      { name: "tone", type: "\"info\" | \"positive\" | \"warning\" | \"negative\"", default: "\"info\"", description: "Colour and icon. Warning and negative are announced at once." },
+      { name: "icon", type: "IconName", description: "Replaces the tone's icon." },
+      { name: "action", type: "ReactNode", description: "Button or link under the text." },
+      { name: "onDismiss", type: "() => void", description: "Adds a close button. Runs after the alert has folded away." },
+      { name: "className", type: "string", description: "Class on the outer element." },
+    ],
+  },
+  {
+    slug: "toaster",
+    category: "Feedback",
+    name: "Toaster",
+    description: "Short messages that come and go. Mount one Toaster, then call toast from anywhere. Hover pauses, a flick dismisses.",
+    demo: <ToasterDemo />,
+    code: `import { Button, Toaster, toast } from "@ashutoshswamy/smoui";
+
+<Button onClick={() => toast.success("Changes saved")}>Save</Button>
+<Toaster />`,
+    props: [
+      { name: "position", type: "\"bottom-right\" | \"bottom-center\" | \"top-right\" | \"top-center\"", default: "\"bottom-right\"", description: "Where toasts appear." },
+      { name: "limit", type: "number", default: "4", description: "Most toasts shown at once." },
+      { name: "toast(title, options)", type: "(title, options?) => string", description: "Shows a toast and returns its id. Also toast.success, toast.error and toast.dismiss(id)." },
+      { name: "toast.promise(work, text)", type: "(promise, { loading, success, error }) => promise", description: "One toast that follows a promise." },
+      { name: "options", type: "ToastOptions", description: "description, duration, action and id." },
+    ],
+  },
   {
     slug: "date-picker", category: "Inputs", name: "DatePicker",
     description: "A date field that reads like a label on a value, with a round calendar button and a clear button.",

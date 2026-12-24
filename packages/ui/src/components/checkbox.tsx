@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL3, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, corner, FILL3, ON_ACCENT, SPRING } from "./tokens";
 
 export interface CheckboxProps {
   checked?: boolean;
@@ -33,7 +33,7 @@ export function Checkbox({ checked, defaultChecked = false, onChange, children, 
         variants={{ press: { scale: 0.86 } }}
         animate={{ background: on ? ACCENT : FILL3 }}
         transition={{ scale: SPRING.pop, background: { duration: reduce ? 0 : 0.18 } }}
-        style={{ display: "grid", placeItems: "center", width: 24, height: 24, borderRadius: 8, flexShrink: 0 }}
+        style={{ display: "grid", placeItems: "center", width: 24, height: 24, borderRadius: `min(8px, ${corner(8)})`, flexShrink: 0 }}
       >
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke={ON_ACCENT} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <motion.path

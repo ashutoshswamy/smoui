@@ -21,9 +21,16 @@ export const FADE_BLUR = {
 
 /** Flat fills, no strokes. Built from currentColor so they follow the text color. */
 export const fill = (pct: number) => `color-mix(in srgb, currentColor ${pct}%, transparent)`;
-export const FILL1 = fill(5);
-export const FILL2 = fill(9);
-export const FILL3 = fill(14);
+export const FILL1 = `var(--smoui-fill-1, ${fill(5)})`;
+export const FILL2 = `var(--smoui-fill-2, ${fill(9)})`;
+export const FILL3 = `var(--smoui-fill-3, ${fill(14)})`;
+
+/** Corner radius that follows the current style (see styles.ts). 99 and up means a pill. On an element with layout or layoutId use useCorner instead. */
+export const corner = (n: number) =>
+  n >= 99 ? "var(--smoui-pill, 12px)" : `calc(${n}px * ${n > 16 ? "var(--smoui-radius-panel, var(--smoui-radius, 1))" : "var(--smoui-radius, 1)"})`;
+/** Box-shadows the current style adds: EDGE to tinted controls and panels, LIFT to solid buttons. None by default. */
+export const EDGE = "var(--smoui-edge, none)";
+export const LIFT = "var(--smoui-lift, none)";
 
 /** Theme hooks with fallbacks. Set these on :root to match your site. */
 export const ACCENT = "var(--smoui-accent, currentColor)";
@@ -41,8 +48,10 @@ export const tone = (pct: number) => `color-mix(in srgb, ${ACCENT} ${pct}%, tran
 export const HEART = "var(--smoui-heart, #ff4d6d)";
 /** Free-standing object fill (island, goo bubbles): opaque, distinct from the page. */
 export const OBJECT = "var(--smoui-object, color-mix(in srgb, CanvasText 14%, Canvas))";
+/** Typeface for code, keys and hex values. */
+export const MONO = "var(--smoui-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)";
 /** Text color for content rendered outside the component tree (portals). */
 export const INK = "var(--smoui-ink, CanvasText)";
 
-/** Focus ring as a box-shadow, so it follows the radius and takes no layout. */
-export const RING = (_on: boolean) => "none"; // focus shows as a fill change, no ring
+/** Box-shadow for fields. Focus shows as a fill change, so this is the style's edge whether focused or not. */
+export const RING = (_on: boolean) => EDGE;

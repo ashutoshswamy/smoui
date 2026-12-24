@@ -3,67 +3,57 @@
 
 :root,
 [data-theme="light"] {
-  --bg: #f1f2f5;
-  --surface: #ffffff;
-  --ink: #0f1218;
-  --mute: #5b6270;
-  --line: #d9dce3;
+  --bg: #fcfcfd;
+  --surface: #f3f4f6;
+  --ink: #16181d;
+  --mute: #5a606c;
+  --line: #e3e5ea;
   --accent: #2f3dff;
   --on-accent: #ffffff;
-  --smoui-accent: var(--accent);
-  --smoui-on-accent: var(--on-accent);
-  --smoui-surface: var(--bg);
-  --smoui-ring: var(--surface);
-  --smoui-ink: var(--ink);
-  --smoui-inverse: var(--ink);
-  --smoui-on-inverse: var(--surface);
-  --smoui-knob: var(--surface);
-  --smoui-object: #e3e5eb;
+  --smoui-surface: #e6e8ed;
+  --smoui-knob: #ffffff;
+  --smoui-object: #dcdfe6;
   color-scheme: light;
 }
 /* no-JS fallback: follow the system until the theme script sets data-theme */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #0c0e13;
-    --surface: #141720;
-    --ink: #eceef3;
-    --mute: #9aa1b0;
-    --line: #262a35;
+    --bg: #0e0f12;
+    --surface: #17191e;
+    --ink: #eceef2;
+    --mute: #9ca2ae;
+    --line: #272a31;
     --accent: #8b95ff;
-    --on-accent: #0c0e13;
-    --smoui-accent: var(--accent);
-    --smoui-on-accent: var(--on-accent);
-    --smoui-surface: var(--bg);
-    --smoui-ring: var(--surface);
-    --smoui-ink: var(--ink);
-  --smoui-ink: var(--ink);
-  --smoui-ring: var(--surface);
-  --smoui-ink: var(--ink);
-    --smoui-inverse: var(--ink);
-    --smoui-on-inverse: var(--surface);
-    --smoui-knob: var(--surface);
-    --smoui-object: #2a2e3a;
+    --on-accent: #0e0f12;
+    --smoui-surface: #24272e;
+    --smoui-knob: #17191e;
+    --smoui-object: #2e323b;
     color-scheme: dark;
   }
 }
 [data-theme="dark"] {
-  --bg: #0c0e13;
-  --surface: #141720;
-  --ink: #eceef3;
-  --mute: #9aa1b0;
-  --line: #262a35;
+  --bg: #0e0f12;
+  --surface: #17191e;
+  --ink: #eceef2;
+  --mute: #9ca2ae;
+  --line: #272a31;
   --accent: #8b95ff;
-  --on-accent: #0c0e13;
+  --on-accent: #0e0f12;
+  --smoui-surface: #24272e;
+  --smoui-knob: #17191e;
+  --smoui-object: #2e323b;
+  color-scheme: dark;
+}
+/* smoui's own variables follow whichever theme is nearest, so one preview can differ from the page */
+:root,
+[data-theme] {
   --smoui-accent: var(--accent);
   --smoui-on-accent: var(--on-accent);
-  --smoui-surface: var(--bg);
   --smoui-ring: var(--surface);
   --smoui-ink: var(--ink);
   --smoui-inverse: var(--ink);
-  --smoui-on-inverse: var(--surface);
-  --smoui-knob: var(--surface);
-  --smoui-object: #2a2e3a;
-  color-scheme: dark;
+  --smoui-on-inverse: var(--bg);
+  --smoui-mono: var(--font-dm-sans), sans-serif;
 }
 
 @theme inline {
@@ -74,10 +64,9 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: Menlo, ui-monospace, "SF Mono", Consolas, monospace;
-  --radius-card: 20px;
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-mono: var(--font-dm-sans), sans-serif; /* two typefaces on this site, so code is set in the text face too */
 }
 
 body {
@@ -88,17 +77,34 @@ body {
   transition: background-color .25s, color .25s;
 }
 ::selection { background: var(--accent); color: var(--on-accent); }
-:focus-visible { outline: none; }
+/* smoui components show focus as a fill change. In a layer, so utilities can still ask for an outline. */
+@layer base { :focus-visible { outline: none; } }
+[data-shell] :is(a, summary, [role="tab"], [tabindex="0"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 a { text-underline-offset: 0.2em; }
 code, pre { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+pre { word-spacing: .3em; } /* DM Sans has a narrow space, which would flatten indentation */
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; }
 h1, h2 { text-wrap: balance; }
 
 html, body { overflow-x: clip; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 .rise { animation: rise .7s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+/* Landing colour areas: the brand cobalt in both themes, with everything on it in white or near-black. */
+.cobalt {
+  --accent: #fcfcfd;
+  --on-accent: #2f3dff;
+  --smoui-accent: #fcfcfd;
+  --smoui-on-accent: #2f3dff;
+  --smoui-surface: #fcfcfd;
+  --smoui-inverse: #0e0f12;
+  --smoui-on-inverse: #fcfcfd;
+  background: #2f3dff;
+  color: #fcfcfd;
+}
+.gesture-strip { background: color-mix(in oklab, #2f3dff var(--shade), #0e0f12); }
+.gesture-strip:hover { filter: brightness(1.1); }
 
 /* Shiki code blocks: both themes are in the HTML as variables; the site theme picks one. */
 .code-block pre {
@@ -130,3 +136,14 @@ html, body { overflow-x: clip; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .shiki span { color: var(--shiki-dark); }
 }
+
+/* Written docs pages */
+.doc { max-width: 44rem; line-height: 1.7; }
+.doc h1 { font-size: 2.25rem; font-weight: 600; line-height: 1.15; }
+.doc h2 { margin: 3rem 0 .75rem; font-size: 1.25rem; font-weight: 600; scroll-margin-top: 5rem; }
+.doc > p, .doc > ul { margin: 1rem 0; }
+.doc > h1 + p { color: var(--mute); font-size: 1.0625rem; }
+.doc > ul { list-style: disc; padding-left: 1.25rem; }
+.doc > figure { margin: 1rem 0; }
+.doc :is(p, li, td) a { text-decoration: underline; font-weight: 500; }
+.doc :is(p, li, td) code { padding: .1em .35em; border-radius: 5px; background: var(--surface); font-size: .875em; }

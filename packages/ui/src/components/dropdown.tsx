@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion, useTransform } from "motion/react";
-import { FILL3, NEGATIVE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FILL3, NEGATIVE, SPRING, SURFACE } from "./tokens";
 import { Portal, useAnchored, useDismiss } from "./overlay";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
@@ -76,16 +76,16 @@ export function Dropdown({ trigger, items, onSelect, align = "start", triggerCla
                 initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: pos?.side === "top" ? 6 : -6 }} animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95, transition: { duration: 0.1 } }}
                 transition={reduce ? { duration: 0 } : { default: SPRING.settle, opacity: { duration: 0.15 } }}
-                style={{ position: "relative", transformOrigin: `${pos?.ox ?? 20}px ${pos?.side === "top" ? "100%" : "0%"}`, background: SURFACE, borderRadius: 18, padding: 6 }}
+                style={{ position: "relative", transformOrigin: `${pos?.ox ?? 20}px ${pos?.side === "top" ? "100%" : "0%"}`, background: SURFACE, boxShadow: EDGE, borderRadius: corner(18), padding: 6 }}
               >
-                <motion.span aria-hidden style={{ position: "absolute", left: 6, right: 6, top: 0, borderRadius: 12, background: FILL3, pointerEvents: "none", y: hl.a, height: hlH, opacity: pos ? 1 : 0 }} />
+                <motion.span aria-hidden style={{ position: "absolute", left: 6, right: 6, top: 0, borderRadius: corner(12), background: FILL3, pointerEvents: "none", y: hl.a, height: hlH, opacity: pos ? 1 : 0 }} />
                 {items.map((it, i) => (
                   <div key={it.id}>
                     {it.separator && <div aria-hidden style={{ height: 1, margin: "5px 10px", background: FILL3 }} />}
                     <button
                       ref={(el) => { rows.current[i] = el; }} role="menuitem" type="button" tabIndex={-1} disabled={it.disabled}
                       onPointerMove={() => { if (!it.disabled && hot !== i) setHot(i); }} onClick={() => pick(i)}
-                      style={{ position: "relative", display: "flex", alignItems: "center", gap: 10, width: "100%", border: 0, background: "transparent", color: it.danger ? NEGATIVE : "inherit", font: "inherit", fontSize: 14, padding: "9px 12px", borderRadius: 12, cursor: it.disabled ? "default" : "pointer", opacity: it.disabled ? 0.4 : 1, textAlign: "left" }}
+                      style={{ position: "relative", display: "flex", alignItems: "center", gap: 10, width: "100%", border: 0, background: "transparent", color: it.danger ? NEGATIVE : "inherit", font: "inherit", fontSize: 14, padding: "9px 12px", borderRadius: corner(12), cursor: it.disabled ? "default" : "pointer", opacity: it.disabled ? 0.4 : 1, textAlign: "left" }}
                     >
                       {it.icon && <Icon name={it.icon} size={17} />}
                       <span style={{ flex: 1 }}>{it.label}</span>

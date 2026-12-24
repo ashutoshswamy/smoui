@@ -3,7 +3,7 @@
 # smoui
 
 **Animated React components with real craft.**<br />
-Flat fills, spring motion, no strokes or shadows. Around 260 components, built on [motion](https://motion.dev).
+Spring motion and five named styles that restyle everything at once. 293 components, built on [motion](https://motion.dev).
 
 [![npm version](https://img.shields.io/npm/v/@ashutoshswamy/smoui?color=15140f&label=npm)](https://www.npmjs.com/package/@ashutoshswamy/smoui)
 [![types](https://img.shields.io/badge/types-included-3178c6)](#typescript)
@@ -42,6 +42,29 @@ No provider, no config file, no stylesheet. Needs React 18 or newer; `motion` is
 
 Live previews, code and props for every component are in the [docs site](https://smoui.ashutoshswamy.in).
 
+## Styles
+
+A style sets corners, edges, fills and shadows for every component at once, so a button always matches the input next to it.
+
+```tsx
+import { Button, Input, StyleProvider } from "@ashutoshswamy/smoui";
+
+<StyleProvider name="outline">
+  <Input placeholder="name@company.com" />
+  <Button>Subscribe</Button>
+</StyleProvider>;
+```
+
+| Style     | Look                                                  |
+| --------- | ----------------------------------------------------- |
+| `soft`    | Flat tinted fills, 12px corners. The default.         |
+| `outline` | A hairline edge, paler fills, tighter corners.        |
+| `raised`  | Soft fills with a small shadow.                       |
+| `round`   | Full pills for controls, wide corners for panels.     |
+| `sharp`   | Square corners.                                       |
+
+Using the shadcn CLI? `npx shadcn@latest add https://smoui.ashutoshswamy.in/r/style-outline.json` writes the same values to your `:root`.
+
 ## Theming
 
 Components use flat `currentColor` fills. Set any of these on `:root`. All are optional and all have fallbacks.
@@ -54,6 +77,7 @@ Components use flat `currentColor` fills. Set any of these on `:root`. All are o
 | `--smoui-positive` / `--smoui-negative`   | Success and error colours                      |
 | `--smoui-warning`                         | Budgets near their cap, risk labels            |
 | `--smoui-ink`                             | Text inside portals                            |
+| `--smoui-mono`                            | Typeface for code, keys and hex values         |
 | `--smoui-ring`                            | The gap colour behind stacked avatars          |
 | `--smoui-knob`                            | Slider and dial knobs                          |
 

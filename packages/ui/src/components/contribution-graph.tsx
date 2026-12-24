@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { FILL2, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
+import { corner, FILL2, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
 
 export interface ContributionDay {
   /** YYYY-MM-DD. */
@@ -64,7 +64,7 @@ export function ContributionGraph({ data, weeks = 26, end, unit = "contributions
         <AnimatePresence>
           {hot && hd && (
             <div key="tip" style={{ position: "absolute", left: 28 + hot.c * (CELL + GAP) + CELL / 2, top: 20 + hot.r * (CELL + GAP) - 8, transform: "translate(-50%, -100%)", zIndex: 5, pointerEvents: "none" }}>
-              <motion.div initial={{ opacity: 0, y: 4, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.pop} style={{ background: INVERSE, color: ON_INVERSE, borderRadius: 10, padding: "6px 10px", fontSize: 12, whiteSpace: "nowrap" }}>
+              <motion.div initial={{ opacity: 0, y: 4, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.pop} style={{ background: INVERSE, color: ON_INVERSE, borderRadius: corner(10), padding: "6px 10px", fontSize: 12, whiteSpace: "nowrap" }}>
                 <b>{byDate.get(hd) ?? 0}</b> {unit}, {new Date(utc(hd)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
               </motion.div>
             </div>

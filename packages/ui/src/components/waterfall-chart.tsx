@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ACCENT, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
+import { ACCENT, corner, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
 import { fmtWith } from "./size";
 
 export interface WaterfallStep {
@@ -50,14 +50,14 @@ export function WaterfallChart({ data, height = 200, format: fmt, prefix, suffix
                   initial={reduce ? false : { scaleY: 0, opacity: 0 }}
                   animate={{ scaleY: inView ? 1 : 0, opacity: inView ? (hover === null || hover === i ? 1 : 0.3) : 0 }}
                   transition={{ scaleY: { ...SPRING.settle, delay: i * 0.08 }, opacity: { duration: 0.2, delay: hover === null ? i * 0.08 : 0 } }}
-                  style={{ position: "absolute", left: 0, right: 0, bottom: `${(b.lo / max) * 100}%`, height: `${((b.hi - b.lo) / max) * 100}%`, minHeight: 3, borderRadius: 8, background: color, transformOrigin: d.total || up ? "50% 100%" : "50% 0%" }}
+                  style={{ position: "absolute", left: 0, right: 0, bottom: `${(b.lo / max) * 100}%`, height: `${((b.hi - b.lo) / max) * 100}%`, minHeight: 3, borderRadius: corner(8), background: color, transformOrigin: d.total || up ? "50% 100%" : "50% 0%" }}
                 />
                 <AnimatePresence>
                   {hover === i && (
                     <motion.span
                       initial={{ opacity: 0, y: 6, scale: 0.85 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }}
                       transition={{ default: SPRING.pop, opacity: { duration: 0.15 } }}
-                      style={{ position: "absolute", left: "50%", bottom: `calc(${(b.hi / max) * 100}% + 8px)`, x: "-50%", padding: "4px 8px", borderRadius: 8, background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", pointerEvents: "none", fontVariantNumeric: "tabular-nums" }}
+                      style={{ position: "absolute", left: "50%", bottom: `calc(${(b.hi / max) * 100}% + 8px)`, x: "-50%", padding: "4px 8px", borderRadius: corner(8), background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", pointerEvents: "none", fontVariantNumeric: "tabular-nums" }}
                     >
                       {d.total ? format(d.value) : `${up ? "+" : "−"}${format(Math.abs(d.value))}`}
                     </motion.span>

@@ -14,7 +14,7 @@ export interface EditorStatus { line: number; col: number; lines: number }
 const chrome = EditorView.theme({
   "&": { height: "100%", backgroundColor: "transparent !important", fontSize: "14px" },
   "&.cm-focused": { outline: "none" },
-  ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.7", overflow: "auto" },
+  ".cm-scroller": { fontFamily: "var(--font-mono)", wordSpacing: ".3em", lineHeight: "1.7", overflow: "auto" },
   ".cm-content": { padding: "8px 0 24px" },
   ".cm-gutters": { backgroundColor: "transparent !important", border: "none", color: "color-mix(in srgb, var(--mute) 60%, transparent)" },
   ".cm-lineNumbers .cm-gutterElement": { padding: "0 12px 0 20px", minWidth: "2.5rem" },

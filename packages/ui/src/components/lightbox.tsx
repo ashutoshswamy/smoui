@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { MeshArt } from "./avatar";
 import { Icon } from "./icon";
-import { FADE_BLUR, FILL2, INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, INVERSE, LIFT, ON_INVERSE, SPRING, SURFACE } from "./tokens";
 import { Portal, useOverlay } from "./overlay";
 
 export interface LightboxImage {
@@ -47,7 +47,7 @@ export function Lightbox({ images, columns = 3, className }: LightboxProps) {
     <div ref={anchor} className={className}>
       <div style={{ display: "grid", gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap: 8 }}>
         {images.map((m, i) => (
-          <button key={i} type="button" aria-label={`Open ${m.alt}`} onClick={() => { setOrigin(i); setDir(1); setOpen(i); }} style={{ padding: 0, border: 0, background: "transparent", cursor: "zoom-in", aspectRatio: "1", borderRadius: 16, overflow: "hidden", position: "relative" }}>
+          <button key={i} type="button" aria-label={`Open ${m.alt}`} onClick={() => { setOrigin(i); setDir(1); setOpen(i); }} style={{ padding: 0, border: 0, background: "transparent", cursor: "zoom-in", aspectRatio: "1", borderRadius: corner(16), overflow: "hidden", position: "relative" }}>
             <motion.div layoutId={open !== null && origin === i ? undefined : `${id}-${i}`} whileHover={reduce ? undefined : { scale: 1.06 }} transition={SPRING.soft} style={{ position: "absolute", inset: 0, opacity: open === i && origin === i ? 0 : 1 }}>
               <Pic img={m} />
             </motion.div>
@@ -65,7 +65,7 @@ export function Lightbox({ images, columns = 3, className }: LightboxProps) {
               style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", pointerEvents: "none", outline: "none" }}
             >
               <div style={{ position: "relative", width: "min(720px, 92vw)", pointerEvents: "none" }}>
-                <div style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: 24, overflow: "hidden", pointerEvents: "auto" }}>
+                <div style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: corner(24), overflow: "hidden", pointerEvents: "auto" }}>
                   <AnimatePresence initial={false} custom={dir} mode="popLayout">
                     <motion.div
                       key={open}
@@ -89,12 +89,12 @@ export function Lightbox({ images, columns = 3, className }: LightboxProps) {
               </div>
               {[["chevronLeft", -1, "Previous", { left: 16 }], ["chevronRight", 1, "Next", { right: 16 }]].map(([n, d, l, side]) => (
                 <motion.button key={l as string} type="button" aria-label={l as string} onClick={() => go(d as number)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} whileTap={{ scale: 0.9 }} transition={SPRING.pop}
-                  style={{ position: "absolute", top: "50%", marginTop: -22, width: 44, height: 44, border: 0, borderRadius: 999, background: SURFACE, color: "inherit", display: "grid", placeItems: "center", cursor: "pointer", pointerEvents: "auto", ...(side as object) }}>
+                  style={{ position: "absolute", top: "50%", marginTop: -22, width: 44, height: 44, border: 0, borderRadius: corner(999), background: SURFACE, boxShadow: EDGE, color: "inherit", display: "grid", placeItems: "center", cursor: "pointer", pointerEvents: "auto", ...(side as object) }}>
                   <Icon name={n as "chevronLeft"} size={20} strokeWidth={2.2} />
                 </motion.button>
               ))}
               <motion.button type="button" aria-label="Close" onClick={close} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} whileTap={{ scale: 0.9 }} transition={SPRING.pop}
-                style={{ position: "absolute", top: 16, right: 16, width: 44, height: 44, border: 0, borderRadius: 999, background: INVERSE, color: ON_INVERSE, display: "grid", placeItems: "center", cursor: "pointer", pointerEvents: "auto" }}>
+                style={{ position: "absolute", top: 16, right: 16, width: 44, height: 44, border: 0, borderRadius: corner(999), background: INVERSE, boxShadow: LIFT, color: ON_INVERSE, display: "grid", placeItems: "center", cursor: "pointer", pointerEvents: "auto" }}>
                 <Icon name="xMark" size={20} strokeWidth={2.2} />
               </motion.button>
             </div>

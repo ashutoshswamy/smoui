@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { FADE_BLUR, SPRING, tone } from "./tokens";
+import { corner, FADE_BLUR, SPRING, tone } from "./tokens";
 import type { ChartPoint } from "./area-chart";
 import { fmtWith } from "./size";
 
@@ -73,7 +73,7 @@ export function DonutChart({ data, size = 168, thickness = 18, format: fmt, pref
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 4, minWidth: 140 }}>
         {data.map((d, i) => (
           <li key={d.label} tabIndex={0} onPointerEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}
-            style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 8px", borderRadius: 10, fontSize: 13, cursor: "default", outline: "none", opacity: hover === null || hover === i ? 1 : 0.45, transition: "opacity .2s" }}>
+            style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 8px", borderRadius: corner(10), fontSize: 13, cursor: "default", outline: "none", opacity: hover === null || hover === i ? 1 : 0.45, transition: "opacity .2s" }}>
             <span aria-hidden style={{ width: 10, height: 10, borderRadius: 4, background: tone(TONES[i % TONES.length]) }} />
             <span style={{ flex: 1 }}>{d.label}</span>
             <span style={{ fontVariantNumeric: "tabular-nums", opacity: 0.7 }}>{Math.round((d.value / total) * 100)}%</span>

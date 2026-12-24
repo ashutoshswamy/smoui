@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
+import { corner, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
 import { fmtWith } from "./size";
 
 export interface StackedBarChartProps {
@@ -40,7 +40,7 @@ export function StackedBarChart({ data, series, height = 180, format: fmt, prefi
                 style={{ width: "100%", height: (sums[i] / max) * height, display: "flex", flexDirection: "column-reverse", gap: 2, transformOrigin: "50% 100%" }}
               >
                 {d.parts.map((p, k) => (
-                  <span key={k} style={{ flex: p, minHeight: 0, background: tone(TONES[k % TONES.length]), borderRadius: k === d.parts.length - 1 ? "10px 10px 4px 4px" : 4 }} />
+                  <span key={k} style={{ flex: p, minHeight: 0, background: tone(TONES[k % TONES.length]), borderRadius: k === d.parts.length - 1 ? `${corner(10)} ${corner(10)} 4px 4px` : 4 }} />
                 ))}
               </motion.div>
               <AnimatePresence>
@@ -48,7 +48,7 @@ export function StackedBarChart({ data, series, height = 180, format: fmt, prefi
                   <motion.div
                     initial={{ opacity: 0, y: 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.1 } }}
                     transition={{ default: SPRING.pop, opacity: { duration: 0.15 } }}
-                    style={{ position: "absolute", left: "50%", bottom: (sums[i] / max) * height + 14, x: "-50%", zIndex: 2, padding: "8px 10px", borderRadius: 12, background: INVERSE, color: ON_INVERSE, fontSize: 12, whiteSpace: "nowrap", pointerEvents: "none", display: "grid", gap: 3 }}
+                    style={{ position: "absolute", left: "50%", bottom: (sums[i] / max) * height + 14, x: "-50%", zIndex: 2, padding: "8px 10px", borderRadius: corner(12), background: INVERSE, color: ON_INVERSE, fontSize: 12, whiteSpace: "nowrap", pointerEvents: "none", display: "grid", gap: 3 }}
                   >
                     <b style={{ fontVariantNumeric: "tabular-nums" }}>{d.label} · {format(sums[i])}</b>
                     {d.parts.map((p, k) => (

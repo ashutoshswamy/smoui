@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, INVERSE, ON_ACCENT, RING, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, INVERSE, ON_ACCENT, RING, SPRING } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface TabBarItem {
   id: string;
@@ -23,6 +24,7 @@ export interface TabBarProps {
 
 /** Icon bar where the active tab grows to reveal its label and its icon pops. Arrow keys, Home and End move between tabs, badges bounce in, and the bar never gets wider than it needs to be. */
 export function TabBar({ items, value, defaultValue, onChange, label = "Tabs", className }: TabBarProps) {
+  const cornerOf = useCorner();
   const [inner, setInner] = useState(defaultValue ?? items[0]?.id);
   const active = value ?? inner;
   const [key, setKey] = useState<string | null>(null);
@@ -33,7 +35,7 @@ export function TabBar({ items, value, defaultValue, onChange, label = "Tabs", c
 
   return (
     <nav aria-label={label} className={className} style={{ display: "inline-flex" }}>
-      <ul style={{ display: "flex", gap: 4, listStyle: "none", margin: 0, padding: 6, borderRadius: 999, background: FILL2 }}>
+      <ul style={{ display: "flex", gap: 4, listStyle: "none", margin: 0, padding: 6, borderRadius: corner(999), background: FILL2, boxShadow: EDGE }}>
         {items.map((it, i) => {
           const on = it.id === active;
           return (
@@ -58,9 +60,9 @@ export function TabBar({ items, value, defaultValue, onChange, label = "Tabs", c
                 onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setKey(it.id); }}
                 onBlur={() => setKey(null)}
                 transition={SPRING.soft}
-                style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 13px", border: 0, borderRadius: 999, background: "none", color: on ? ON_ACCENT : "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", opacity: on ? 1 : 0.65, boxShadow: RING(key === it.id), transition: "color .2s, opacity .2s" }}
+                style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 13px", border: 0, borderRadius: cornerOf(999), background: "none", color: on ? ON_ACCENT : "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", opacity: on ? 1 : 0.65, boxShadow: RING(key === it.id), transition: "color .2s, opacity .2s" }}
               >
-                {on && <motion.span layoutId={`tb-${id}`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: 999, background: ACCENT }} />}
+                {on && <motion.span layoutId={`tb-${id}`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(999), background: ACCENT }} />}
                 <motion.span layout="position" style={{ position: "relative", display: "grid", placeItems: "center", width: 22, height: 22 }}>
                   <motion.span key={on ? "on" : "off"} initial={reduce || !on ? false : { scale: 0.6, rotate: -12 }} animate={{ scale: 1, rotate: 0 }} transition={SPRING.pop} style={{ display: "grid" }}>{it.icon}</motion.span>
                   <AnimatePresence initial={false}>
@@ -72,7 +74,7 @@ export function TabBar({ items, value, defaultValue, onChange, label = "Tabs", c
                         animate={{ scale: 1 }}
                         exit={{ scale: 0 }}
                         transition={SPRING.pop}
-                        style={{ position: "absolute", top: -6, right: typeof it.badge === "number" ? -8 : -3, minWidth: typeof it.badge === "number" ? 16 : 8, height: typeof it.badge === "number" ? 16 : 8, padding: typeof it.badge === "number" ? "0 4px" : 0, borderRadius: 999, background: INVERSE, color: "var(--smoui-on-inverse, Canvas)", fontSize: 10, fontWeight: 700, lineHeight: "16px", textAlign: "center", fontVariantNumeric: "tabular-nums", boxSizing: "border-box" }}
+                        style={{ position: "absolute", top: -6, right: typeof it.badge === "number" ? -8 : -3, minWidth: typeof it.badge === "number" ? 16 : 8, height: typeof it.badge === "number" ? 16 : 8, padding: typeof it.badge === "number" ? "0 4px" : 0, borderRadius: corner(999), background: INVERSE, color: "var(--smoui-on-inverse, Canvas)", fontSize: 10, fontWeight: 700, lineHeight: "16px", textAlign: "center", fontVariantNumeric: "tabular-nums", boxSizing: "border-box" }}
                       >
                         {typeof it.badge === "number" ? (it.badge > 9 ? "9+" : it.badge) : null}
                       </motion.span>

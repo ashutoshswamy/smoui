@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { HEART, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, HEART, SPRING, SURFACE } from "./tokens";
 import { RollingNumber } from "./rolling-number";
 import { ICONS } from "./icons";
 
@@ -36,7 +36,7 @@ export function LikeButton({ count, defaultLiked = false, onChange, className }:
       onClick={toggle}
       whileTap={{ scale: 0.94 }}
       transition={SPRING.pop}
-      style={{ display: "inline-flex", alignItems: "center", gap: 10, height: 56, padding: "0 20px 0 16px", border: 0, borderRadius: 999, background: SURFACE, color: "inherit", cursor: "pointer", font: "inherit", fontSize: 17, fontWeight: 600, userSelect: "none", WebkitUserSelect: "none" }}
+      style={{ display: "inline-flex", alignItems: "center", gap: 10, height: 56, padding: "0 20px 0 16px", border: 0, borderRadius: corner(999), background: SURFACE, boxShadow: EDGE, color: "inherit", cursor: "pointer", font: "inherit", fontSize: 17, fontWeight: 600, userSelect: "none", WebkitUserSelect: "none" }}
     >
       <span style={{ position: "relative", width: 26, height: 26 }}>
         {burst > 0 && !reduce && liked && (

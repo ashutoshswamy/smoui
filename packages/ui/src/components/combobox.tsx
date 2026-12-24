@@ -2,7 +2,8 @@ import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
 import { Portal, useAnchored, useDismiss } from "./overlay";
-import { FADE_BLUR, FILL2, FILL3, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, FILL3, SPRING, SURFACE } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface ComboboxOption { value: string; label: string; /** A second line under the label. */ description?: string }
 
@@ -25,6 +26,7 @@ function Mark({ text, q }: { text: string; q: string }) {
 
 /** Type to narrow, arrows to move, Enter to choose. The highlight is one pill that glides between rows, matched text is bold, the chosen row carries a tick, and a clear button resets the field. */
 export function Combobox({ options, label, value, defaultValue, onChange, placeholder = "Search", className }: ComboboxProps) {
+  const cornerOf = useCorner();
   const [inner, setInner] = useState(defaultValue);
   const selected = options.find((o) => o.value === (value ?? inner));
   const [query, setQuery] = useState(selected?.label ?? "");
@@ -59,11 +61,11 @@ export function Combobox({ options, label, value, defaultValue, onChange, placeh
             if (e.key === "Enter" && open && matches[hot]) { e.preventDefault(); pick(matches[hot]); }
             if (e.key === "Tab") { setOpen(false); setQuery(selected?.label ?? ""); }
           }}
-          style={{ width: "100%", height: 46, boxSizing: "border-box", padding: "0 76px 0 42px", border: 0, borderRadius: 16, background: open ? FILL3 : FILL2, color: "inherit", font: "inherit", fontSize: 15, outline: "none", transition: "background .2s" }} />
+          style={{ width: "100%", height: 46, boxSizing: "border-box", padding: "0 76px 0 42px", border: 0, borderRadius: corner(16), background: open ? FILL3 : FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 15, outline: "none", transition: "background .2s" }} />
         <AnimatePresence initial={false}>
           {selected && !open && (
             <motion.button key="x" type="button" aria-label={`Clear ${label}`} onClick={clear} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} whileTap={{ scale: 0.88 }} transition={SPRING.pop}
-              style={{ position: "absolute", right: 40, top: 9, width: 28, height: 28, border: 0, borderRadius: 999, background: FILL3, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0 }}><Icon name="xMark" size={14} strokeWidth={2.4} /></motion.button>
+              style={{ position: "absolute", right: 40, top: 9, width: 28, height: 28, border: 0, borderRadius: corner(999), background: FILL3, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0 }}><Icon name="xMark" size={14} strokeWidth={2.4} /></motion.button>
           )}
         </AnimatePresence>
         <motion.span aria-hidden animate={{ rotate: open ? 180 : 0 }} transition={SPRING.settle} style={{ position: "absolute", right: 13, top: 13, pointerEvents: "none", display: "grid", opacity: 0.6 }}><Icon name="chevronDown" size={18} /></motion.span>
@@ -71,13 +73,13 @@ export function Combobox({ options, label, value, defaultValue, onChange, placeh
       {open && (
         <Portal anchor={anchor}>
           <motion.div ref={panel} id={`${id}-list`} role="listbox" aria-label={label} initial={reduce ? false : { opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={reduce ? { duration: 0 } : SPRING.settle}
-            style={{ position: "absolute", left: pos?.x ?? 0, top: pos?.y ?? 0, width: anchor.current?.offsetWidth ?? 240, maxWidth: "calc(100vw - 16px)", visibility: pos ? "visible" : "hidden", pointerEvents: "auto", maxHeight: 280, overflowY: "auto", padding: 6, borderRadius: 20, background: SURFACE, transformOrigin: "top" }}>
+            style={{ position: "absolute", left: pos?.x ?? 0, top: pos?.y ?? 0, width: anchor.current?.offsetWidth ?? 240, maxWidth: "calc(100vw - 16px)", visibility: pos ? "visible" : "hidden", pointerEvents: "auto", maxHeight: 280, overflowY: "auto", padding: 6, borderRadius: corner(20), background: SURFACE, boxShadow: EDGE, transformOrigin: "top" }}>
             {matches.length ? matches.map((o, i) => {
               const on = selected?.value === o.value;
               return (
                 <div key={o.value} id={`${id}-option-${i}`} role="option" aria-selected={on} onPointerEnter={() => setHot(i)} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(o)}
-                  style={{ position: "relative", minHeight: o.description ? 52 : 40, padding: "6px 12px", display: "flex", alignItems: "center", gap: 10, borderRadius: 14, cursor: "pointer", fontSize: 14 }}>
-                  {hot === i && <motion.span layoutId={`${id}-hl`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: 14, background: FILL3 }} />}
+                  style={{ position: "relative", minHeight: o.description ? 52 : 40, padding: "6px 12px", display: "flex", alignItems: "center", gap: 10, borderRadius: corner(14), cursor: "pointer", fontSize: 14 }}>
+                  {hot === i && <motion.span layoutId={`${id}-hl`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(14), background: FILL3 }} />}
                   <span style={{ position: "relative", display: "grid", flex: 1, minWidth: 0 }}>
                     <span style={{ fontWeight: on ? 600 : 400 }}><Mark text={o.label} q={q} /></span>
                     {o.description && <span style={{ fontSize: 12, opacity: 0.6 }}><Mark text={o.description} q={q} /></span>}

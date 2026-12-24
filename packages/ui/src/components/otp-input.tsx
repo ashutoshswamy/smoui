@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL1, FILL3, NEGATIVE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL1, FILL3, NEGATIVE, SPRING } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface OtpInputProps {
   length?: number;
@@ -32,6 +33,7 @@ const CELL_H = 56;
 
 /** One-time code field built on a single real input, so SMS autofill, paste, the mobile keyboard and screen readers all just work. The cells are the display: the active one is marked by a highlight that glides between cells and a blinking caret, each new character pops in, and an error shakes the row. Click any cell to edit that one; typing over a filled cell replaces it. */
 export function OtpInput({ length = 6, value, defaultValue = "", onChange, onComplete, type = "numeric", mask = false, groupSize, error, disabled, autoFocus, name, label = "One-time code", className, cellClassName }: OtpInputProps) {
+  const cornerOf = useCorner();
   const clean = (s: string) => (type === "numeric" ? s.replace(/\D/g, "") : s.replace(/[^a-z0-9]/gi, "").toUpperCase()).slice(0, length);
   const [own, setOwn] = useState(clean(defaultValue));
   const v = value !== undefined ? clean(value) : own;
@@ -87,9 +89,9 @@ export function OtpInput({ length = 6, value, defaultValue = "", onChange, onCom
                 className={cellClassName}
                 onPointerDown={(e) => { if (e.pointerType !== "touch") { e.preventDefault(); pick(i); } }}
                 onClick={() => pick(i)}
-                style={{ position: "relative", display: "grid", placeItems: "center", flex: "1 1 0", minWidth: 0, maxWidth: 52, height: CELL_H, borderRadius: 16, background: err ? `color-mix(in srgb, ${NEGATIVE} 14%, transparent)` : FILL1, fontSize: 22, fontWeight: 700, fontVariantNumeric: "tabular-nums", color: err ? NEGATIVE : "inherit", cursor: disabled ? "default" : "text", transition: "background-color .2s, color .2s" }}
+                style={{ position: "relative", display: "grid", placeItems: "center", flex: "1 1 0", minWidth: 0, maxWidth: 52, height: CELL_H, borderRadius: corner(16), boxShadow: EDGE, background: err ? `color-mix(in srgb, ${NEGATIVE} 14%, transparent)` : FILL1, fontSize: 22, fontWeight: 700, fontVariantNumeric: "tabular-nums", color: err ? NEGATIVE : "inherit", cursor: disabled ? "default" : "text", transition: "background-color .2s, color .2s" }}
               >
-                {on && <motion.span layoutId={`${id}-hl`} transition={reduce ? { duration: 0 } : SPRING.lead} style={{ position: "absolute", inset: 0, borderRadius: 16, background: err ? `color-mix(in srgb, ${NEGATIVE} 24%, transparent)` : FILL3 }} />}
+                {on && <motion.span layoutId={`${id}-hl`} transition={reduce ? { duration: 0 } : SPRING.lead} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(16), background: err ? `color-mix(in srgb, ${NEGATIVE} 24%, transparent)` : FILL3 }} />}
                 <AnimatePresence initial={false} mode="popLayout">
                   {ch && <motion.span key={ch} initial={reduce ? false : { opacity: 0, scale: 0.5, y: 6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, scale: 0.6 }} transition={SPRING.pop} style={{ position: "relative" }}>{mask ? "•" : ch}</motion.span>}
                 </AnimatePresence>

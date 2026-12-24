@@ -5,7 +5,7 @@ import { Calendar } from "./calendar";
 import { Icon } from "./icon";
 import { Popover } from "./popover";
 import { Swap } from "./swap";
-import { FILL2, FILL3, SPRING } from "./tokens";
+import { corner, EDGE, FILL2, FILL3, SPRING } from "./tokens";
 
 export interface DatePickerProps {
   label: string;
@@ -41,7 +41,7 @@ const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).ge
 const short = (d: Date, l: string) => new Intl.DateTimeFormat(l, { month: "short", day: "numeric" }).format(d);
 const long = (d: Date, l: string) => new Intl.DateTimeFormat(l, { dateStyle: "medium" }).format(d);
 
-const field = (open: boolean): CSSProperties => ({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 60, width: "100%", boxSizing: "border-box", padding: "8px 8px 8px 16px", border: 0, borderRadius: 20, background: open ? FILL3 : FILL2, color: "inherit", font: "inherit", cursor: "pointer", textAlign: "left", transition: "background .2s" });
+const field = (open: boolean): CSSProperties => ({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 60, width: "100%", boxSizing: "border-box", padding: "8px 8px 8px 16px", border: 0, borderRadius: corner(20), background: open ? FILL3 : FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", cursor: "pointer", textAlign: "left", transition: "background .2s" });
 
 function Chipicon({ open }: { open: boolean }) {
   return (
@@ -54,7 +54,7 @@ function Chipicon({ open }: { open: boolean }) {
 function Clear({ onClick, label }: { onClick: () => void; label: string }) {
   return (
     <motion.button type="button" aria-label={label} onClick={onClick} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} whileTap={{ scale: 0.88 }} transition={SPRING.pop}
-      style={{ position: "absolute", right: 62, top: "50%", marginTop: -14, width: 28, height: 28, border: 0, borderRadius: 999, background: FILL3, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0 }}>
+      style={{ position: "absolute", right: 62, top: "50%", marginTop: -14, width: 28, height: 28, border: 0, borderRadius: corner(999), background: FILL3, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0 }}>
       <Icon name="xMark" size={14} strokeWidth={2.4} />
     </motion.button>
   );
@@ -100,7 +100,7 @@ export function DateRangePicker({ label, value, defaultValue = { from: null, to:
             <span style={{ display: "grid", gap: 2, minWidth: 0, marginRight: clearable ? 36 : 0 }}>
               <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12 }}>
                 <span style={{ opacity: 0.6 }}>{label}</span>
-                {nights > 0 && <span style={{ fontWeight: 600, padding: "1px 8px", borderRadius: 999, background: FILL3 }}>{nights} {nights === 1 ? "night" : "nights"}</span>}
+                {nights > 0 && <span style={{ fontWeight: 600, padding: "1px 8px", borderRadius: corner(999), background: FILL3 }}>{nights} {nights === 1 ? "night" : "nights"}</span>}
               </span>
               {selected.from ? (
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 500 }}>

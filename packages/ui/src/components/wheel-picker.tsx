@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from "motion/react";
-import { FILL2, SPRING } from "./tokens";
+import { corner, FILL2, SPRING } from "./tokens";
 
 export interface WheelPickerProps {
   items: string[];
@@ -69,7 +69,7 @@ export function WheelPicker({ items, defaultIndex = 0, onChange, label, itemHeig
       onWheel={(e) => { e.preventDefault(); go(idx + Math.sign(e.deltaY)); }}
       style={{ position: "relative", height: h * VISIBLE, width: "100%", minWidth: 140, overflow: "hidden", perspective: 600, touchAction: "none", outlineOffset: 3, userSelect: "none" }}
     >
-      <span aria-hidden style={{ position: "absolute", left: 0, right: 0, top: h * 2, height: h, borderRadius: 14, background: FILL2, pointerEvents: "none" }} />
+      <span aria-hidden style={{ position: "absolute", left: 0, right: 0, top: h * 2, height: h, borderRadius: corner(14), background: FILL2, pointerEvents: "none" }} />
       <motion.ul
         drag="y"
         dragConstraints={{ top: -(n - 1) * h, bottom: 0 }}

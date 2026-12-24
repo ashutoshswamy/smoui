@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
 import { Btn, mono } from "./agent-kit";
-import { FILL1, FILL2, NEGATIVE, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, FILL2, NEGATIVE, SPRING } from "./tokens";
 
 export interface ErrorRetryCardProps {
   /** The tool or step that failed. */
@@ -22,7 +22,7 @@ export function ErrorRetryCard({ name, message, input, onRetry, onRetryEdited, o
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(input ?? "");
   return (
-    <div role="alert" className={className} style={{ minWidth: 300, borderRadius: 18, background: FILL1, padding: 14, display: "grid", gap: 12 }}>
+    <div role="alert" className={className} style={{ minWidth: 300, borderRadius: corner(18), background: FILL1, boxShadow: EDGE, padding: 14, display: "grid", gap: 12 }}>
       <div style={{ display: "flex", gap: 10 }}>
         <span aria-hidden style={{ display: "grid", color: NEGATIVE, paddingTop: 1 }}><Icon name="exclamation" size={22} strokeWidth={2.2} /></span>
         <span style={{ display: "grid", gap: 4, minWidth: 0 }}>
@@ -34,7 +34,7 @@ export function ErrorRetryCard({ name, message, input, onRetry, onRetryEdited, o
         {editing && (
           <motion.textarea key="edit" aria-label={`Arguments for ${name}`} value={text} onChange={(e) => setText(e.target.value)} rows={Math.min(8, text.split("\n").length + 1)} spellCheck={false}
             initial={reduce ? false : { opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={SPRING.fade}
-            style={{ width: "100%", boxSizing: "border-box", resize: "vertical", padding: "10px 12px", border: 0, outline: "none", borderRadius: 12, background: FILL2, color: "inherit", fontFamily: mono, fontSize: 12.5, lineHeight: 1.55 }} />
+            style={{ width: "100%", boxSizing: "border-box", resize: "vertical", padding: "10px 12px", border: 0, outline: "none", borderRadius: corner(12), background: FILL2, boxShadow: EDGE, color: "inherit", fontFamily: mono, fontSize: 12.5, lineHeight: 1.55 }} />
         )}
       </AnimatePresence>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>

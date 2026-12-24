@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 
 export interface RangeSliderProps {
   value?: [number, number];
@@ -71,7 +71,7 @@ export function RangeSlider({ value, defaultValue = [25, 75], min = 0, max = 100
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? undefined : { opacity: 0, y: 6, scale: 0.8 }}
             transition={SPRING.fade}
-            style={{ position: "absolute", bottom: T + 6, left: "50%", x: "-50%", padding: "4px 8px", borderRadius: 8, background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", pointerEvents: "none" }}
+            style={{ position: "absolute", bottom: T + 6, left: "50%", x: "-50%", padding: "4px 8px", borderRadius: corner(8), background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", pointerEvents: "none" }}
           >
             {format(v)}
           </motion.span>

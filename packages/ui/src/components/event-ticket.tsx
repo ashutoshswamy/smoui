@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { hash } from "./mesh";
-import { FILL1, FILL2, FILL3, INVERSE, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, FILL2, FILL3, INVERSE, SPRING } from "./tokens";
 
 export interface EventTicketProps {
   event: string;
@@ -29,10 +29,10 @@ export function EventTicket({ event, date, venue, admission = "General admission
   const label = (t: string) => <span style={{ display: "block", fontSize: 12, opacity: 0.58, marginBottom: 2 }}>{t}</span>;
   return (
     <motion.article className={className} aria-label={`${event} ticket`} whileHover={reduce ? undefined : { y: -3 }} transition={SPRING.settle}
-      style={{ position: "relative", display: "grid", gridTemplateColumns: `minmax(0, 1fr) ${STUB}px`, width: "100%", maxWidth: 480, minWidth: 300, borderRadius: 26, background: FILL1, overflow: "hidden", WebkitMask: `${cut("0")} top / 100% 51% no-repeat, ${cut("100%")} bottom / 100% 51% no-repeat`, mask: `${cut("0")} top / 100% 51% no-repeat, ${cut("100%")} bottom / 100% 51% no-repeat` }}>
+      style={{ position: "relative", display: "grid", gridTemplateColumns: `minmax(0, 1fr) ${STUB}px`, width: "100%", maxWidth: 480, minWidth: 300, borderRadius: corner(26), background: FILL1, boxShadow: EDGE, overflow: "hidden", WebkitMask: `${cut("0")} top / 100% 51% no-repeat, ${cut("100%")} bottom / 100% 51% no-repeat`, mask: `${cut("0")} top / 100% 51% no-repeat, ${cut("100%")} bottom / 100% 51% no-repeat` }}>
       <div style={{ padding: "22px 20px 22px 24px", minWidth: 0, display: "grid", alignContent: "space-between", gap: 22 }}>
         <div>
-          <span style={{ display: "inline-flex", height: 24, padding: "0 10px", alignItems: "center", borderRadius: 999, background: FILL3, fontSize: 12, fontWeight: 600 }}>{admission}</span>
+          <span style={{ display: "inline-flex", height: 24, padding: "0 10px", alignItems: "center", borderRadius: corner(999), background: FILL3, fontSize: 12, fontWeight: 600 }}>{admission}</span>
           <h3 style={{ margin: "14px 0 0", fontSize: 26, lineHeight: 1.1, fontWeight: 700, letterSpacing: "-0.035em", textWrap: "balance" as never }}>{event}</h3>
         </div>
         <div style={{ display: "grid", gap: 12, fontSize: 14 }}>

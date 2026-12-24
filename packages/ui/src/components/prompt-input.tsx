@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL1, FILL2, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL1, FILL2, INVERSE, LIFT, ON_INVERSE, SPRING } from "./tokens";
 import { Icon } from "./icon";
 
 export interface PromptInputProps {
@@ -56,7 +56,7 @@ export function PromptInput({ onSend, onStop, loading, simulateMs = 0, placehold
     <form
       className={className}
       onSubmit={(e) => { e.preventDefault(); send(); }}
-      style={{ width: "100%", maxWidth: 420, display: "flex", alignItems: "flex-end", gap: 8, padding: 8, borderRadius: 26, background: focus ? FILL2 : FILL1, transition: "background .2s" }}
+      style={{ width: "100%", maxWidth: 420, display: "flex", alignItems: "flex-end", gap: 8, padding: 8, borderRadius: corner(26), background: focus ? FILL2 : FILL1, boxShadow: EDGE, transition: "background .2s" }}
     >
       <span aria-hidden style={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: 999, flexShrink: 0, opacity: 0.55 }}><Icon name="paperclip" size={20} /></span>
       <textarea
@@ -80,7 +80,7 @@ export function PromptInput({ onSend, onStop, loading, simulateMs = 0, placehold
         animate={{ scale: running || can ? 1 : 0.88, opacity: running || can ? 1 : 0.4 }}
         whileTap={{ scale: 0.9 }}
         transition={SPRING.pop}
-        style={{ position: "relative", width: 40, height: 40, flexShrink: 0, display: "grid", placeItems: "center", border: 0, borderRadius: 999, background: INVERSE, color: ON_INVERSE, cursor: running || can ? "pointer" : "default", overflow: "hidden" }}
+        style={{ position: "relative", width: 40, height: 40, flexShrink: 0, display: "grid", placeItems: "center", border: 0, borderRadius: corner(999), background: INVERSE, boxShadow: LIFT, color: ON_INVERSE, cursor: running || can ? "pointer" : "default", overflow: "hidden" }}
       >
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span key={running ? "stop" : "send"} initial={reduce ? false : { scale: 0.4, opacity: 0, rotate: -40 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} exit={reduce ? undefined : { scale: 0.4, opacity: 0, rotate: 40 }} transition={{ default: SPRING.pop, opacity: FADE_BLUR.opacity }} style={{ display: "grid" }}>

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ACCENT, FILL1, FILL2, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, FILL1, FILL2, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 
 export interface ScatterPoint {
   label: string;
@@ -93,7 +93,7 @@ export function ScatterChart({ data, xLabel = "x", yLabel = "y", xSuffix = "", y
               initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }}
               transition={{ default: SPRING.pop, opacity: { duration: 0.15 } }}
               style={{
-                position: "absolute", zIndex: 4, pointerEvents: "none", padding: "7px 10px", borderRadius: 11, background: INVERSE, color: ON_INVERSE, fontSize: 12, whiteSpace: "nowrap", display: "grid", gap: 2,
+                position: "absolute", zIndex: 4, pointerEvents: "none", padding: "7px 10px", borderRadius: corner(11), background: INVERSE, color: ON_INVERSE, fontSize: 12, whiteSpace: "nowrap", display: "grid", gap: 2,
                 left: `${px(h.x)}%`, x: px(h.x) > 68 ? "calc(-100% - 6px)" : "6px",
                 bottom: py(h.y) > 72 ? undefined : `calc(${py(h.y)}% + ${dia(hover) / 2 + 8}px)`,
                 top: py(h.y) > 72 ? `calc(${100 - py(h.y)}% + ${dia(hover) / 2 + 8}px)` : undefined,

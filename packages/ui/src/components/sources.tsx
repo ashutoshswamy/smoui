@@ -1,8 +1,9 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FILL2, FILL3, SPRING } from "./tokens";
+import { corner, EDGE, FILL2, FILL3, SPRING } from "./tokens";
 import { MeshArt } from "./avatar";
 import { Icon } from "./icon";
+import { useCorner } from "./style-provider";
 
 export interface Source {
   id: string;
@@ -20,11 +21,12 @@ export interface SourcesProps {
 
 /** "4 sources" as a pill of overlapping covers. Open it and the list unfolds in place, each source numbered to match the citations in the answer. */
 export function Sources({ sources, label = "sources", defaultOpen = false, className }: SourcesProps) {
+  const cornerOf = useCorner();
   const [open, setOpen] = useState(defaultOpen);
   const reduce = useReducedMotion();
   const id = useId();
   return (
-    <motion.div layout className={className} transition={SPRING.soft} style={{ borderRadius: 22, background: FILL2, overflow: "hidden", width: "100%", maxWidth: 360 }}>
+    <motion.div layout className={className} transition={SPRING.soft} style={{ borderRadius: cornerOf(22), background: FILL2, boxShadow: EDGE, overflow: "hidden", width: "100%", maxWidth: 360 }}>
       <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} style={{ border: 0, background: "transparent", color: "inherit", font: "inherit", cursor: "pointer", width: "100%", height: 48, padding: "0 16px 0 10px", display: "flex", alignItems: "center", gap: 12, textAlign: "left" }}>
         <span aria-hidden style={{ display: "inline-flex" }}>
           {sources.slice(0, 4).map((s, i) => (
@@ -41,10 +43,10 @@ export function Sources({ sources, label = "sources", defaultOpen = false, class
           <motion.ul id={id} initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={reduce ? { duration: 0 } : SPRING.soft} style={{ listStyle: "none", margin: 0, padding: 0, overflow: "hidden" }}>
             <li style={{ height: 0 }} aria-hidden />
             {sources.map((s, i) => {
-              const row = { display: "flex", alignItems: "center", gap: 12, padding: "10px 16px 10px 12px", margin: "0 6px", borderRadius: 14, color: "inherit", textDecoration: "none", transition: "background .15s" } as const;
+              const row = { display: "flex", alignItems: "center", gap: 12, padding: "10px 16px 10px 12px", margin: "0 6px", borderRadius: corner(14), color: "inherit", textDecoration: "none", transition: "background .15s" } as const;
               const body = (
                 <>
-                  <span aria-hidden style={{ width: 24, height: 24, borderRadius: 8, background: FILL3, display: "grid", placeItems: "center", fontSize: 12, fontWeight: 600, flex: "none", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                  <span aria-hidden style={{ width: 24, height: 24, borderRadius: corner(8), background: FILL3, display: "grid", placeItems: "center", fontSize: 12, fontWeight: 600, flex: "none", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
                   <span style={{ minWidth: 0, flex: 1, display: "grid" }}>
                     <span style={{ fontSize: 14, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.title}</span>
                     <span style={{ fontSize: 12, opacity: 0.6 }}>{s.domain}</span>

@@ -3,7 +3,7 @@
 # smoui
 
 **Animated React components with real craft.**<br />
-Flat fills, spring motion, no strokes or shadows. Around 260 components, each with a live preview, copyable code and a props table.
+Spring motion and five named styles that restyle everything at once. 293 components, each with a live preview, copyable code and a props table.
 
 [**Documentation**](https://smoui.ashutoshswamy.in) &nbsp;·&nbsp; [GitHub](https://github.com/ashutoshswamy/smoui) &nbsp;·&nbsp; [Report a bug](https://github.com/ashutoshswamy/smoui/issues)
 
@@ -26,14 +26,14 @@ Install, import, use. No provider, no config file.
 
 ## Contents
 
-[Why smoui](#why-smoui) · [Install](#install) · [Quick start](#quick-start) · [What is in it](#what-is-in-it) · [Agent components](#agent-components) · [Theming](#theming) · [Accessibility](#accessibility) · [TypeScript](#typescript) · [Repo layout](#repo-layout) · [Development](#development) · [Adding a component](#adding-a-component) · [Author](#author)
+[Why smoui](#why-smoui) · [Install](#install) · [Quick start](#quick-start) · [What is in it](#what-is-in-it) · [Agent components](#agent-components) · [Styles](#styles) · [Theming](#theming) · [Accessibility](#accessibility) · [TypeScript](#typescript) · [Repo layout](#repo-layout) · [Development](#development) · [Adding a component](#adding-a-component) · [Author](#author)
 
 ## Why smoui
 
 |                       |                                                                                                            |
 | --------------------- | ---------------------------------------------------------------------------------------------------------- |
 | **Fewer, crafted**    | Each component has one job and one moment of motion worth watching, not a catalogue of generic effects.    |
-| **Flat by design**    | Fills built from `currentColor`. No borders, no shadows, no focus rings, so it sits on any background.     |
+| **One style, everywhere** | Pick `soft`, `outline`, `raised`, `round` or `sharp` and buttons, fields, cards and menus all follow.  |
 | **Spring motion**     | Shared spring presets (`settle`, `soft`, `pop`, `calm`) keep movement consistent across the whole library. |
 | **Themeable**         | A handful of optional `--smoui-*` CSS variables, all with fallbacks. Light and dark follow `currentColor`. |
 | **Built for agents**  | Tool calls, approval gates, plans, traces, subagents, terminal output, diffs, memory, citations and cost.  |
@@ -41,6 +41,16 @@ Install, import, use. No provider, no config file.
 | **Respects the user** | Every animation honours `prefers-reduced-motion`.                                                          |
 
 ## Install
+
+Copy a component's source into your project with the shadcn CLI:
+
+```sh
+npx shadcn@latest add https://smoui.ashutoshswamy.in/r/button.json
+```
+
+It lands in `components/smoui/` with the helpers it needs, and it is yours to edit. To use short names, add `"@smoui": "https://smoui.ashutoshswamy.in/r/{name}.json"` under `registries` in `components.json`, then run `npx shadcn@latest add @smoui/button`. To match an existing shadcn theme, add `@smoui/theme`.
+
+Or install everything as a package:
 
 ```sh
 npm install @ashutoshswamy/smoui
@@ -74,6 +84,7 @@ Components are styled inline. Where a component's docs say it uses Tailwind clas
 
 | Area               | Examples                                                                             |
 | ------------------ | ------------------------------------------------------------------------------------ |
+| **Primitives**     | Button, Input, Textarea, Field, Card, Table, Alert, Toaster, ScrollArea, Collapsible |
 | **Inputs**         | PhoneInput (with flags), AddressAutocomplete, AmountInput, OtpInput, pickers         |
 | **Agents and AI**  | ToolCallCard, ApprovalGate, PlanList, AgentTrace, SubagentPanel, Citation, CostMeter |
 | **Cards**          | Profile, product, pricing, booking, ticket and team cards                            |
@@ -108,6 +119,29 @@ Fifteen components for products that put an AI agent in front of a person.
 | `QuestionPrompt`  | A clarifying question with options, free text and skip.                         |
 
 `ToolCallCard`, `ToolSteps`, `ThinkingPanel`, `Sources`, `TokenMeter` and `ChatMessage` complete the set.
+
+## Styles
+
+A style sets corners, edges, fills and shadows for every component at once, so a button always matches the input next to it.
+
+```tsx
+import { Button, Input, StyleProvider } from "@ashutoshswamy/smoui";
+
+<StyleProvider name="outline">
+  <Input placeholder="name@company.com" />
+  <Button>Subscribe</Button>
+</StyleProvider>;
+```
+
+| Style     | Look                                                  |
+| --------- | ----------------------------------------------------- |
+| `soft`    | Flat tinted fills, 12px corners. The default.         |
+| `outline` | A hairline edge, paler fills, tighter corners.        |
+| `raised`  | Soft fills with a small shadow.                       |
+| `round`   | Full pills for controls, wide corners for panels.     |
+| `sharp`   | Square corners.                                       |
+
+Using the shadcn CLI? `npx shadcn@latest add https://smoui.ashutoshswamy.in/r/style-outline.json` writes the same values to your `:root`.
 
 ## Theming
 
@@ -173,11 +207,11 @@ The site imports `smoui` from `packages/ui/dist`. After you edit a component, re
 ## Adding a component
 
 1. Write `packages/ui/src/components/<name>.tsx`. Export it and its prop types from `packages/ui/src/index.ts`.
-2. Add a demo under `apps/web/components/` and an entry in `apps/web/lib/registry.tsx` (slug, category, description, demo, code, props). The docs page is built from that entry.
+2. Add a demo under `apps/web/components/` and an entry in `apps/web/lib/registry.tsx` (slug, category, description, demo, code, props). The docs page and the shadcn registry file (`/r/<slug>.json`) are built from that entry.
 
 House rules:
 
-- Flat `currentColor` fills. No borders, shadows or focus rings.
+- Use the shared tokens so every style reaches your component: `FILL1`-`FILL3` for tints, `corner(n)` for radii, `EDGE` on tinted controls and panels, `LIFT` on solid buttons. On an element with `layout` or `layoutId`, take the radius from `useCorner()`. No hardcoded borders or shadows.
 - Spring presets come from `components/tokens.ts`.
 - Heroicons only.
 - Every animation honours `prefers-reduced-motion`.

@@ -1,10 +1,11 @@
 import type { KeyboardEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
-import { ACCENT, FILL1, FILL2, FILL3, NEGATIVE, SPRING, tone } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL2, FILL3, NEGATIVE, SPRING, tone } from "./tokens";
 import { JellySlider } from "./jelly-slider";
 import { StatefulButton } from "./stateful-button";
 import { Paths } from "./icon";
+import { useCorner } from "./style-provider";
 
 export interface AvatarUploadProps {
   /** Called with the cropped square image (512px PNG) and an object URL for it. Return a promise to show the saving state. */
@@ -39,6 +40,7 @@ function Preview({ src, nat, dw, dh, x, y, size, d }: { src: string; nat: [numbe
 
 /** Drop or choose a photo, then frame it under a crop circle: the stage shows the whole photo, the circle shows what you keep, and three live previews show how it will look. Drag, zoom, or use the arrow keys. */
 export function AvatarUpload({ onSave, onRemove, size = 168, maxSizeMB = 5, label = "Profile photo", className }: AvatarUploadProps) {
+  const cornerOf = useCorner();
   const reduce = useReducedMotion();
   const stage = Math.round(size * 1.7);
   const file = useRef<HTMLInputElement>(null);
@@ -99,7 +101,7 @@ export function AvatarUpload({ onSave, onRemove, size = 168, maxSizeMB = 5, labe
     e.preventDefault();
   };
 
-  const pill = { height: 38, padding: "0 18px", border: 0, borderRadius: 999, background: FILL2, color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" } as const;
+  const pill = { height: 38, padding: "0 18px", border: 0, borderRadius: 999, background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" } as const;
   const hole = `radial-gradient(circle at 50% 50%, transparent ${size / 2 - 0.5}px, ${SCRIM} ${size / 2 + 0.5}px)`;
 
   return (
@@ -114,7 +116,7 @@ export function AvatarUpload({ onSave, onRemove, size = 168, maxSizeMB = 5, labe
           onDragOver={(e) => { e.preventDefault(); setOver(true); }}
           onDragLeave={() => setOver(false)}
           onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files?.[0]); }}
-          style={{ position: "relative", width: stage, height: stage, maxWidth: "100%", borderRadius: 36, background: over ? tone(22) : FILL1, overflow: "hidden", transition: "background .2s" }}
+          style={{ position: "relative", width: stage, height: stage, maxWidth: "100%", borderRadius: cornerOf(36), background: over ? tone(22) : FILL1, overflow: "hidden", transition: "background .2s" }}
         >
           {src ? (
             <div
@@ -122,7 +124,7 @@ export function AvatarUpload({ onSave, onRemove, size = 168, maxSizeMB = 5, labe
               tabIndex={0}
               aria-label="Crop. Drag the photo, or use the arrow keys to move it and plus and minus to zoom."
               onKeyDown={nudge}
-              style={{ position: "absolute", inset: 0, outlineOffset: -4, borderRadius: 36 }}
+              style={{ position: "absolute", inset: 0, outlineOffset: -4, borderRadius: corner(36) }}
             >
               <motion.img
                 ref={img}

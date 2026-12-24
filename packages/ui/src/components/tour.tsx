@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL3, ON_ACCENT, SPRING, SURFACE } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL3, LIFT, ON_ACCENT, SPRING, SURFACE } from "./tokens";
 import { Portal } from "./overlay";
 
 export interface TourStep {
@@ -90,7 +90,7 @@ export function Tour({ steps, trigger, open: controlled, onOpenChange, onFinish,
                 key="card" role="dialog" aria-label={step.title}
                 initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1, left: card.left, top: card.top }} exit={{ opacity: 0, transition: { duration: 0.1 } }}
                 transition={reduce ? { duration: 0 } : { left: SPRING.soft, top: SPRING.soft, default: SPRING.settle, opacity: { duration: 0.15 } }}
-                style={{ position: "absolute", width: CARD, background: SURFACE, borderRadius: 20, padding: 18, pointerEvents: "auto" }}
+                style={{ position: "absolute", width: CARD, background: SURFACE, boxShadow: EDGE, borderRadius: corner(20), padding: 18, pointerEvents: "auto" }}
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={i} initial={{ opacity: 0, y: 6, filter: "blur(3px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -6, filter: "blur(3px)" }} transition={FADE_BLUR}>
@@ -103,8 +103,8 @@ export function Tour({ steps, trigger, open: controlled, onOpenChange, onFinish,
                     {steps.map((_, k) => <motion.i key={k} animate={{ width: k === i ? 18 : 6, opacity: k === i ? 1 : 0.35 }} transition={SPRING.settle} style={{ height: 6, borderRadius: 3, background: k === i ? ACCENT : "currentColor" }} />)}
                   </span>
                   <span style={{ display: "flex", gap: 6 }}>
-                    {i > 0 && <button type="button" onClick={() => setI(i - 1)} style={{ border: 0, borderRadius: 999, padding: "7px 12px", background: FILL3, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 500, cursor: "pointer" }}>Back</button>}
-                    <button type="button" onClick={next} autoFocus style={{ border: 0, borderRadius: 999, padding: "7px 14px", background: ACCENT, color: ON_ACCENT, font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>{i === steps.length - 1 ? "Done" : "Next"}</button>
+                    {i > 0 && <button type="button" onClick={() => setI(i - 1)} style={{ border: 0, borderRadius: corner(999), padding: "7px 12px", background: FILL3, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 500, cursor: "pointer" }}>Back</button>}
+                    <button type="button" onClick={next} autoFocus style={{ border: 0, borderRadius: corner(999), padding: "7px 14px", background: ACCENT, boxShadow: LIFT, color: ON_ACCENT, font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>{i === steps.length - 1 ? "Done" : "Next"}</button>
                   </span>
                 </div>
               </motion.div>

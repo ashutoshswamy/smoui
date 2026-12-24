@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { Counter } from "./counter";
-import { FILL3, INVERSE, NEGATIVE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FILL3, INVERSE, NEGATIVE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
 import { colors, GRAIN, hash, mesh, PALETTES } from "./mesh";
 import { Avatar } from "./avatar";
 
@@ -61,7 +61,7 @@ function FollowButton({ following, onClick, name, busy }: { following: boolean; 
       onBlur={leave}
       whileTap={{ scale: 0.94 }}
       transition={SPRING.pop}
-      style={{ position: "relative", width: 104, height: 38, border: 0, borderRadius: 999, overflow: "hidden", cursor: busy ? "progress" : "pointer", font: "inherit", fontSize: 14, fontWeight: 600, background: SURFACE, color: "inherit", flexShrink: 0 }}
+      style={{ position: "relative", width: 104, height: 38, border: 0, borderRadius: corner(999), overflow: "hidden", cursor: busy ? "progress" : "pointer", font: "inherit", fontSize: 14, fontWeight: 600, background: SURFACE, boxShadow: EDGE, color: "inherit", flexShrink: 0 }}
     >
       <AnimatePresence initial={false}>
         <motion.span
@@ -111,7 +111,7 @@ export function ProfileCard({ name, role, bio, avatar, palette, stats = [], foll
 
   if (variant === "compact") {
     return (
-      <article className={className} aria-label={name} style={{ display: "flex", alignItems: "center", gap: 12, padding: 12, borderRadius: 22, background: SURFACE, width: "100%", maxWidth: 360, boxSizing: "border-box" }}>
+      <article className={className} aria-label={name} style={{ display: "flex", alignItems: "center", gap: 12, padding: 12, borderRadius: corner(22), background: SURFACE, boxShadow: EDGE, width: "100%", maxWidth: 360, boxSizing: "border-box" }}>
         <Avatar name={name} src={avatar} palette={pal} size={48} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <p style={{ margin: 0, fontSize: 15, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</p>
@@ -135,12 +135,12 @@ export function ProfileCard({ name, role, bio, avatar, palette, stats = [], foll
         py.set(((e.clientY - r.top) / r.height - 0.5) * 2);
       }}
       onPointerLeave={() => { px.set(0); py.set(0); }}
-      style={{ width: "100%", maxWidth: 320, padding: 8, borderRadius: 26, background: SURFACE }}
+      style={{ width: "100%", maxWidth: 320, padding: 8, borderRadius: corner(26), background: SURFACE, boxShadow: EDGE }}
     >
-      <motion.div aria-hidden style={{ height: 104, borderRadius: 18, backgroundColor: m.backgroundColor, backgroundBlendMode: m.backgroundBlendMode, ...(banner ? { backgroundImage: `url(${banner})`, backgroundSize: "cover", backgroundPosition: "center" } : { backgroundImage: reduce ? m.backgroundImage : bg }) }} />
+      <motion.div aria-hidden style={{ height: 104, borderRadius: corner(18), backgroundColor: m.backgroundColor, backgroundBlendMode: m.backgroundBlendMode, ...(banner ? { backgroundImage: `url(${banner})`, backgroundSize: "cover", backgroundPosition: "center" } : { backgroundImage: reduce ? m.backgroundImage : bg }) }} />
       <div style={{ padding: "0 12px 12px" }}>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginTop: -30 }}>
-          <span style={{ borderRadius: 999, outline: `5px solid ${SURFACE}`, display: "block" }}>
+          <span style={{ borderRadius: corner(999), outline: `5px solid ${SURFACE}`, display: "block" }}>
             <Avatar name={name} src={avatar} palette={pal} size={64} />
           </span>
           <span style={{ display: "flex", marginBottom: -14 }}>

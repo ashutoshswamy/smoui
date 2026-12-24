@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ACCENT, FILL2, FILL3, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, FILL3, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
 import { money } from "./finance";
 import { AddButton } from "./add-button";
 import { RollText } from "./player";
@@ -33,11 +33,11 @@ export function CartSummary({ items, defaultQuantities = {}, currency = "USD", o
   last.current = total;
 
   return (
-    <section aria-label="Cart" className={className} style={{ width: "100%", maxWidth: 400, borderRadius: 28, background: FILL2 }}>
+    <section aria-label="Cart" className={className} style={{ width: "100%", maxWidth: 400, borderRadius: corner(28), background: FILL2, boxShadow: EDGE }}>
       <ul style={{ listStyle: "none", margin: 0, padding: "8px 16px" }}>
         {items.map((it, n) => (
           <li key={it.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 0", borderTop: n ? `1px solid ${FILL3}` : 0 }}>
-            <span aria-hidden style={{ display: "grid", placeItems: "center", width: 44, height: 44, flexShrink: 0, borderRadius: 14, background: tone(16), color: ACCENT, fontWeight: 700, fontSize: 18 }}>{it.name[0]}</span>
+            <span aria-hidden style={{ display: "grid", placeItems: "center", width: 44, height: 44, flexShrink: 0, borderRadius: corner(14), background: tone(16), color: ACCENT, fontWeight: 700, fontSize: 18 }}>{it.name[0]}</span>
             <span style={{ minWidth: 0, flex: 1 }}>
               <span style={{ display: "block", fontSize: 14, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{it.name}</span>
               <span style={{ display: "block", fontSize: 12, opacity: 0.65, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{money(it.price, currency, 2)}{it.detail ? ` ${it.detail}` : ""}</span>
@@ -51,7 +51,7 @@ export function CartSummary({ items, defaultQuantities = {}, currency = "USD", o
           <p style={{ margin: 0, fontSize: 12, opacity: 0.65 }}>{count ? `Subtotal, ${count} ${count === 1 ? "item" : "items"}` : "Your cart is empty"}</p>
           <p style={{ margin: "2px 0 0", fontSize: 20, fontWeight: 700 }}><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{money(total, currency, 2)}</span><RollText text={money(total, currency, 2)} dir={dir} /></p>
         </div>
-        <motion.button type="button" disabled={!count} whileTap={count ? { scale: 0.96 } : undefined} transition={SPRING.pop} onClick={() => onCheckout?.(q)} style={{ border: 0, borderRadius: 999, padding: "11px 20px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: count ? "pointer" : "not-allowed", background: count ? INVERSE : FILL3, color: count ? ON_INVERSE : "inherit", opacity: count ? 1 : 0.5, transition: "background-color .2s, opacity .2s" }}>Checkout</motion.button>
+        <motion.button type="button" disabled={!count} whileTap={count ? { scale: 0.96 } : undefined} transition={SPRING.pop} onClick={() => onCheckout?.(q)} style={{ border: 0, borderRadius: corner(999), padding: "11px 20px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: count ? "pointer" : "not-allowed", background: count ? INVERSE : FILL3, color: count ? ON_INVERSE : "inherit", opacity: count ? 1 : 0.5, transition: "background-color .2s, opacity .2s" }}>Checkout</motion.button>
       </div>
     </section>
   );

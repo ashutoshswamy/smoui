@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
-import { FILL1, FILL3, SPRING } from "./tokens";
+import { corner, FILL1, FILL3, SPRING } from "./tokens";
 
 export interface TreeNode {
   id: string;
@@ -57,7 +57,7 @@ export function Tree({ nodes, value, defaultValue, onChange, defaultOpen = [], l
         <div
           role="treeitem" data-node={n.id} aria-level={depth + 1} aria-expanded={has ? isOpen : undefined} aria-selected={on} tabIndex={focus === n.id ? 0 : -1}
           onClick={() => { setFocus(n.id); has ? toggle(n.id) : select(n.id); }} onFocus={() => setFocus(n.id)} onKeyDown={(e) => i >= 0 && key(e, i)}
-          style={{ display: "flex", alignItems: "center", gap: 8, height: 36, padding: `0 10px 0 ${10 + depth * 18}px`, borderRadius: 12, cursor: "pointer", fontSize: 14, background: on ? FILL3 : "transparent", fontWeight: on ? 600 : 400, transition: reduce ? undefined : "background .2s", userSelect: "none" }}
+          style={{ display: "flex", alignItems: "center", gap: 8, height: 36, padding: `0 10px 0 ${10 + depth * 18}px`, borderRadius: corner(12), cursor: "pointer", fontSize: 14, background: on ? FILL3 : "transparent", fontWeight: on ? 600 : 400, transition: reduce ? undefined : "background .2s", userSelect: "none" }}
           onPointerEnter={(e) => { if (!on) e.currentTarget.style.background = FILL1; }} onPointerLeave={(e) => { if (!on) e.currentTarget.style.background = "transparent"; }}
         >
           <motion.span aria-hidden animate={{ rotate: isOpen ? 90 : 0 }} transition={SPRING.settle} style={{ display: "grid", width: 16, opacity: has ? 0.7 : 0 }}><Icon name="chevronRight" size={14} strokeWidth={2.4} /></motion.span>

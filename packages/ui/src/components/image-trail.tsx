@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { SPRING } from "./tokens";
+import { corner, SPRING } from "./tokens";
 
 export interface ImageTrailProps {
   /** What gets dropped along the pointer's path, in turn. Images, tiles, anything. */
@@ -39,7 +39,7 @@ export function ImageTrail({ items, size = 96, gap = 70, max = 7, children, heig
   };
 
   return (
-    <div onPointerMove={move} onPointerLeave={() => { last.current = null; }} className={className} style={{ position: "relative", height, overflow: "hidden", borderRadius: 24, display: "grid", placeItems: "center" }}>
+    <div onPointerMove={move} onPointerLeave={() => { last.current = null; }} className={className} style={{ position: "relative", height, overflow: "hidden", borderRadius: corner(24), display: "grid", placeItems: "center" }}>
       {children}
       <AnimatePresence>
         {drops.map((d) => (
@@ -50,7 +50,7 @@ export function ImageTrail({ items, size = 96, gap = 70, max = 7, children, heig
             animate={{ scale: 1, opacity: 1, rotate: d.tilt }}
             exit={{ scale: 0.6, opacity: 0, transition: { duration: 0.35 } }}
             transition={SPRING.pop}
-            style={{ position: "absolute", left: d.x - size / 2, top: d.y - size / 2, width: size, height: size, borderRadius: 16, overflow: "hidden", pointerEvents: "none" }}
+            style={{ position: "absolute", left: d.x - size / 2, top: d.y - size / 2, width: size, height: size, borderRadius: corner(16), overflow: "hidden", pointerEvents: "none" }}
           >
             {items[d.i]}
           </motion.div>

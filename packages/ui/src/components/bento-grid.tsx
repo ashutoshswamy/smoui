@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { FILL1, SPRING } from "./tokens";
+import { corner, FILL1, SPRING } from "./tokens";
 import { MeshArt } from "./avatar";
 
 export interface BentoItem {
@@ -40,7 +40,7 @@ function Tile({ it, i, row }: { it: BentoItem; i: number; row: number }) {
       onPointerEnter={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set(e.clientX - r.left); my.set(e.clientY - r.top); x.jump(mx.get()); y.jump(my.get()); on.set(1); }}
       onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set(e.clientX - r.left); my.set(e.clientY - r.top); }}
       onPointerLeave={() => on.set(0)}
-      style={{ position: "relative", overflow: "hidden", borderRadius: 26, background: mesh ? "transparent" : FILL1, gridColumn: `span ${it.span?.cols ?? 1}`, gridRow: `span ${it.span?.rows ?? 1}`, minHeight: row, padding: 20, display: "flex", flexDirection: "column", justifyContent: "space-between", color: mesh ? "#0b0d12" : "inherit" }}
+      style={{ position: "relative", overflow: "hidden", borderRadius: corner(26), background: mesh ? "transparent" : FILL1, gridColumn: `span ${it.span?.cols ?? 1}`, gridRow: `span ${it.span?.rows ?? 1}`, minHeight: row, padding: 20, display: "flex", flexDirection: "column", justifyContent: "space-between", color: mesh ? "#0b0d12" : "inherit" }}
     >
       {mesh && <div aria-hidden style={{ position: "absolute", inset: 0 }}><MeshArt palette={it.palette} seed={it.id} /></div>}
       {!mesh && <motion.span aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", background: glow, opacity: on }} />}

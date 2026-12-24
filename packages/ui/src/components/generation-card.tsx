@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
 import type { AnimationPlaybackControls } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL1, FILL2, FILL3, INVERSE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL1, FILL2, FILL3, INVERSE, LIFT, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
 import { colors, hash, PALETTES } from "./mesh";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
@@ -76,7 +76,7 @@ function Thumb({ scene, on, onPick, label }: { scene: HTMLCanvasElement; on: boo
   const r = useRef<HTMLCanvasElement>(null);
   useEffect(() => { r.current?.getContext("2d")?.drawImage(scene, 0, 0, 56, 42); }, [scene]);
   return (
-    <motion.button type="button" aria-label={label} aria-pressed={on} onClick={onPick} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: on ? 1.08 : 1, opacity: on ? 1 : 0.6 }} whileTap={{ scale: 0.92 }} transition={SPRING.pop} style={{ border: 0, padding: 0, width: 28, height: 21, borderRadius: 6, overflow: "hidden", cursor: "pointer", background: FILL3, display: "block" }}>
+    <motion.button type="button" aria-label={label} aria-pressed={on} onClick={onPick} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: on ? 1.08 : 1, opacity: on ? 1 : 0.6 }} whileTap={{ scale: 0.92 }} transition={SPRING.pop} style={{ border: 0, padding: 0, width: 28, height: 21, borderRadius: corner(6), overflow: "hidden", cursor: "pointer", background: FILL3, display: "block" }}>
       <canvas ref={r} width={56} height={42} style={{ width: "100%", height: "100%", display: "block" }} />
     </motion.button>
   );
@@ -151,8 +151,8 @@ export function GenerationCard({ defaultPrompt = "A lighthouse at dusk", placeho
   const submit = (e: FormEvent) => { e.preventDefault(); if (working) stop(); else go(); };
 
   return (
-    <form onSubmit={submit} className={className} style={{ width: "100%", maxWidth: 340, display: "grid", gap: 8, padding: 8, borderRadius: 30, background: FILL2 }}>
-      <div style={{ position: "relative", aspectRatio: `${W} / ${H}`, borderRadius: 22, overflow: "hidden", background: FILL2 }}>
+    <form onSubmit={submit} className={className} style={{ width: "100%", maxWidth: 340, display: "grid", gap: 8, padding: 8, borderRadius: corner(30), background: FILL2, boxShadow: EDGE }}>
+      <div style={{ position: "relative", aspectRatio: `${W} / ${H}`, borderRadius: corner(22), overflow: "hidden", background: FILL2, boxShadow: EDGE }}>
         <canvas ref={cv} width={W} height={H} aria-label={shown && !working ? `Generated picture: ${shown.prompt}` : undefined} role={shown && !working ? "img" : undefined} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", opacity: idle ? 0 : 1 }} />
         <AnimatePresence>
           {idle && (
@@ -161,7 +161,7 @@ export function GenerationCard({ defaultPrompt = "A lighthouse at dusk", placeho
             </motion.div>
           )}
           {working && (
-            <motion.div key="status" initial={{ opacity: 0, y: -6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.9 }} transition={SPRING.pop} style={{ position: "absolute", left: 10, top: 10, height: 28, padding: "0 12px 0 10px", borderRadius: 999, background: INVERSE, color: ON_INVERSE, display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12, fontVariantNumeric: "tabular-nums" }}>
+            <motion.div key="status" initial={{ opacity: 0, y: -6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.9 }} transition={SPRING.pop} style={{ position: "absolute", left: 10, top: 10, height: 28, padding: "0 12px 0 10px", borderRadius: corner(999), background: INVERSE, color: ON_INVERSE, display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12, fontVariantNumeric: "tabular-nums" }}>
               <motion.i aria-hidden animate={reduce ? undefined : { scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ duration: 1, repeat: Infinity }} style={{ width: 6, height: 6, borderRadius: 99, background: "currentColor" }} />
               <span style={{ position: "relative", display: "inline-grid", minWidth: 62 }}>
                 <AnimatePresence mode="popLayout" initial={false}><motion.span key={phase} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={FADE_BLUR}>{PHASES[phase]}</motion.span></AnimatePresence>
@@ -171,14 +171,14 @@ export function GenerationCard({ defaultPrompt = "A lighthouse at dusk", placeho
           )}
         </AnimatePresence>
         {items.length > 1 && !working && (
-          <div style={{ position: "absolute", left: 10, bottom: 10, display: "flex", gap: 6, padding: 5, borderRadius: 11, background: INVERSE }}>
+          <div style={{ position: "absolute", left: 10, bottom: 10, display: "flex", gap: 6, padding: 5, borderRadius: corner(11), background: INVERSE }}>
             {items.map((it, i) => <Thumb key={it.seed} scene={sceneFor(it.seed)} on={i === cur} onPick={() => { setCur(i); setPrompt(it.prompt); }} label={`Picture ${i + 1}: ${it.prompt}`} />)}
           </div>
         )}
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 6, height: 52, padding: "0 6px 0 18px", borderRadius: 999, background: FILL1 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, height: 52, padding: "0 6px 0 18px", borderRadius: corner(999), background: FILL1, boxShadow: EDGE }}>
         <input value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={placeholder} aria-label="Prompt" disabled={working} style={{ flex: 1, minWidth: 0, border: 0, outline: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: 15, opacity: working ? 0.5 : 1 }} />
-        <motion.button type="submit" aria-label={label} disabled={!working && !prompt.trim()} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ border: 0, flex: "none", width: 40, height: 40, borderRadius: 999, background: ACCENT, color: ON_ACCENT, cursor: "pointer", display: "grid", placeItems: "center", opacity: !working && !prompt.trim() ? 0.35 : 1, transition: "opacity .2s" }}>
+        <motion.button type="submit" aria-label={label} disabled={!working && !prompt.trim()} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ border: 0, flex: "none", width: 40, height: 40, borderRadius: corner(999), background: ACCENT, boxShadow: LIFT, color: ON_ACCENT, cursor: "pointer", display: "grid", placeItems: "center", opacity: !working && !prompt.trim() ? 0.35 : 1, transition: "opacity .2s" }}>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span key={icon} initial={reduce ? false : { opacity: 0, scale: 0.4, rotate: -40 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 0.4, rotate: 40 }} transition={SPRING.pop} style={{ display: "grid" }}><Icon name={icon} size={icon === "stopSolid" ? 18 : 20} strokeWidth={2.2} /></motion.span>
           </AnimatePresence>

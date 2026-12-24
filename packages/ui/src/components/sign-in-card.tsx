@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { FILL2, INVERSE, NEGATIVE, ON_INVERSE } from "./tokens";
+import { corner, EDGE, FILL2, INVERSE, NEGATIVE, ON_INVERSE } from "./tokens";
 import { FloatingInput } from "./floating-input";
 import { PasswordInput } from "./password-input";
 import { Checkbox } from "./checkbox";
@@ -57,7 +57,7 @@ export function SignInCard({ onSubmit, title = "Welcome back", description = "Si
   };
 
   return (
-    <motion.div animate={shake} className={className} style={{ width: "100%", maxWidth: 380, padding: 28, borderRadius: 28, background: FILL2 }}>
+    <motion.div animate={shake} className={className} style={{ width: "100%", maxWidth: 380, padding: 28, borderRadius: corner(28), background: FILL2, boxShadow: EDGE }}>
       <h2 style={{ margin: 0, fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em" }}>{title}</h2>
       {description && <p style={{ margin: "6px 0 0", fontSize: 14, opacity: 0.65 }}>{description}</p>}
       {providers && <div style={{ display: "grid", gap: 8, marginTop: 20 }}>{providers}</div>}

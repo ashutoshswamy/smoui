@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/rea
 import { Avatar } from "./avatar";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
-import { FILL2, FILL3, SPRING } from "./tokens";
+import { corner, FILL2, FILL3, SPRING } from "./tokens";
 
 export interface FeedItem {
   id: string;
@@ -49,7 +49,7 @@ export function ActivityFeed({ items, className }: ActivityFeedProps) {
             <div style={{ flex: 1, minWidth: 0, paddingTop: 2 }}>
               <div style={{ fontSize: 14, lineHeight: 1.45 }}><b style={{ fontWeight: 600 }}>{it.name}</b> <span style={{ opacity: 0.65 }}>{it.action}</span>{it.target && <> <b style={{ fontWeight: 600 }}>{it.target}</b></>}</div>
               <div style={{ fontSize: 12.5, opacity: 0.5, marginTop: 1 }}>{it.time}</div>
-              {it.detail && <div style={{ marginTop: 8, padding: "9px 12px", borderRadius: 14, background: FILL3, fontSize: 13.5, lineHeight: 1.5 }}>{it.detail}</div>}
+              {it.detail && <div style={{ marginTop: 8, padding: "9px 12px", borderRadius: corner(14), background: FILL3, fontSize: 13.5, lineHeight: 1.5 }}>{it.detail}</div>}
             </div>
           </motion.li>
         ))}

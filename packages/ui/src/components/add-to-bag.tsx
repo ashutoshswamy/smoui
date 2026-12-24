@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, corner, FADE_BLUR, ON_ACCENT, SPRING } from "./tokens";
 import { Icon } from "./icon";
+import { useCorner } from "./style-provider";
 
 export interface AddToBagProps {
   label?: string;
@@ -13,10 +14,11 @@ export interface AddToBagProps {
   className?: string;
 }
 
-const step = { border: 0, background: "transparent", color: "inherit", cursor: "pointer", width: 44, height: 44, borderRadius: 999, display: "grid", placeItems: "center", padding: 0 } as const;
+const step = { border: 0, background: "transparent", color: "inherit", cursor: "pointer", width: 44, height: 44, borderRadius: corner(999), display: "grid", placeItems: "center", padding: 0 } as const;
 
 /** One pill that is the add button until you press it, then grows a stepper in place. Step back to zero and it folds into the button again. */
 export function AddToBag({ label = "Add to bag", value, defaultValue = 0, max = 9, onChange, className }: AddToBagProps) {
+  const cornerOf = useCorner();
   const [own, setOwn] = useState(defaultValue);
   const q = value ?? own;
   const dir = useRef(1);
@@ -27,7 +29,7 @@ export function AddToBag({ label = "Add to bag", value, defaultValue = 0, max = 
   useEffect(() => { if (prev.current === 0 && q > 0) plus.current?.focus({ preventScroll: true }); prev.current = q; }, [q]);
   const fade = reduce ? { duration: 0 } : FADE_BLUR;
   return (
-    <motion.div layout role="group" aria-label={label} className={className} transition={SPRING.settle} style={{ display: "inline-grid", height: 44, borderRadius: 999, background: ACCENT, color: ON_ACCENT, overflow: "hidden" }}>
+    <motion.div layout role="group" aria-label={label} className={className} transition={SPRING.settle} style={{ display: "inline-grid", height: 44, borderRadius: cornerOf(999), background: ACCENT, color: ON_ACCENT, overflow: "hidden" }}>
       <AnimatePresence mode="popLayout" initial={false}>
         {q === 0 ? (
           <motion.button key="add" type="button" onClick={() => set(1)} initial={reduce ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.1 } }} transition={SPRING.settle} whileTap={{ scale: 0.97 }}

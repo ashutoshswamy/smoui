@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { hash, mesh, PALETTES } from "./mesh";
-import { FADE_BLUR, FILL3, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING, SURFACE, WARNING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL3, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING, SURFACE, WARNING } from "./tokens";
 import { Portal, useAnchored, useDismiss } from "./overlay";
 
 export interface MeshArtProps {
@@ -148,7 +148,7 @@ export function AvatarGroup({ people, max = 4, size = 40, overlap = 0.32, ringCo
             animate={{ opacity: 1, y: 0, x: x(hover) + size / 2, scale: 1 }}
             exit={{ opacity: 0, y: 4, transition: { duration: 0.12 } }}
             transition={{ ...FADE_BLUR, x: SPRING.settle }}
-            style={{ position: "absolute", left: 0, bottom: "100%", marginBottom: 12, translate: "-50% 0", whiteSpace: "nowrap", borderRadius: 10, padding: "5px 10px", fontSize: 12, fontWeight: 600, lineHeight: 1.3, textAlign: "center", background: INVERSE, color: ON_INVERSE, pointerEvents: "none", zIndex: 60 }}
+            style={{ position: "absolute", left: 0, bottom: "100%", marginBottom: 12, translate: "-50% 0", whiteSpace: "nowrap", borderRadius: corner(10), padding: "5px 10px", fontSize: 12, fontWeight: 600, lineHeight: 1.3, textAlign: "center", background: INVERSE, color: ON_INVERSE, pointerEvents: "none", zIndex: 60 }}
           >
             {shown[hover].name}
             {shown[hover].detail && <span style={{ display: "block", fontWeight: 400, opacity: 0.7 }}>{shown[hover].detail}</span>}
@@ -166,10 +166,10 @@ export function AvatarGroup({ people, max = 4, size = 40, overlap = 0.32, ringCo
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: -6 }}
             animate={{ opacity: pos ? 1 : 0, scale: 1, y: 0 }}
             transition={SPRING.pop}
-            style={{ position: "absolute", left: pos?.x ?? 0, top: pos?.y ?? 0, transformOrigin: `${pos?.ox ?? 0}px ${pos?.side === "top" ? "100%" : "0"}`, width: 240, maxWidth: "calc(100vw - 16px)", maxHeight: 280, overflowY: "auto", padding: 6, borderRadius: 18, background: SURFACE, pointerEvents: "auto", fontSize: 14 }}
+            style={{ position: "absolute", left: pos?.x ?? 0, top: pos?.y ?? 0, transformOrigin: `${pos?.ox ?? 0}px ${pos?.side === "top" ? "100%" : "0"}`, width: 240, maxWidth: "calc(100vw - 16px)", maxHeight: 280, overflowY: "auto", padding: 6, borderRadius: corner(18), background: SURFACE, boxShadow: EDGE, pointerEvents: "auto", fontSize: 14 }}
           >
             {rest.map((p) => (
-              <div key={p.name} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: 12 }}>
+              <div key={p.name} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: corner(12) }}>
                 <Avatar {...p} size={32} />
                 <span style={{ minWidth: 0, flex: 1 }}>
                   <span style={{ display: "block", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</span>

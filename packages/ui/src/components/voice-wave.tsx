@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, NEGATIVE, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, EDGE, FILL2, NEGATIVE, ON_ACCENT, SPRING } from "./tokens";
 import { Icon } from "./icon";
 
 export interface VoiceWaveProps {
@@ -40,7 +40,7 @@ export function VoiceWave({ listening, defaultListening = false, onChange, level
       onClick={() => { setOwn(!on); onChange?.(!on); }}
       whileTap={{ scale: 0.97 }}
       transition={SPRING.settle}
-      style={{ border: 0, padding: 4, borderRadius: 999, background: FILL2, color: "inherit", font: "inherit", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0, overflow: "hidden" }}
+      style={{ border: 0, padding: 4, borderRadius: 999, background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 0, overflow: "hidden" }}
     >
       <motion.span layout="position" style={{ width: 48, height: 48, borderRadius: 999, background: on ? NEGATIVE : ACCENT, color: ON_ACCENT, display: "grid", placeItems: "center", flex: "none", transition: "background .2s" }}>
         <Icon name={on ? "stopSolid" : "mic"} size={22} strokeWidth={2} />

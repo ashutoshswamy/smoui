@@ -4,7 +4,7 @@ import { Avatar } from "./avatar";
 import { Icon } from "./icon";
 import { RollingNumber } from "./rolling-number";
 import { Stars } from "./stars";
-import { ACCENT, FILL1, FILL3, ON_ACCENT, POSITIVE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL3, ON_ACCENT, POSITIVE, SPRING } from "./tokens";
 
 export interface ReviewProps {
   author: string;
@@ -34,7 +34,7 @@ export function Review({ author, rating, body, title, date, avatar, verified, he
   useLayoutEffect(() => { if (text.current) setFull(text.current.scrollHeight); }, [body]);
   const long = full > CLAMP + 8;
   return (
-    <article className={className} style={{ padding: 22, borderRadius: 26, background: FILL1, maxWidth: 460 }}>
+    <article className={className} style={{ padding: 22, borderRadius: corner(26), background: FILL1, boxShadow: EDGE, maxWidth: 460 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <Avatar name={author} src={avatar} size={40} />
         <div style={{ display: "grid", gap: 2, flex: 1, minWidth: 0 }}>
@@ -53,7 +53,7 @@ export function Review({ author, rating, body, title, date, avatar, verified, he
         {long && <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} style={{ border: 0, background: "none", padding: "4px 0", font: "inherit", fontSize: 13, fontWeight: 650, color: "inherit", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 4 }}>{open ? "Show less" : "Read more"}</button>}
         {helpful !== undefined && (
           <motion.button type="button" aria-pressed={yes} onClick={() => { setYes(!yes); onHelpful?.(!yes); }} whileTap={reduce ? undefined : { scale: 0.93 }} transition={SPRING.pop}
-            style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 7, height: 34, padding: "0 13px", border: 0, borderRadius: 999, background: yes ? ACCENT : FILL3, color: yes ? ON_ACCENT : "inherit", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "background .2s, color .2s" }}>
+            style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 7, height: 34, padding: "0 13px", border: 0, borderRadius: corner(999), background: yes ? ACCENT : FILL3, color: yes ? ON_ACCENT : "inherit", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "background .2s, color .2s" }}>
             <AnimatePresence mode="popLayout" initial={false}><motion.span key={yes ? "s" : "o"} initial={{ scale: 0.4, rotate: -20, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} exit={{ opacity: 0 }} transition={SPRING.pop} style={{ display: "grid" }}><Icon name={yes ? "thumbUpSolid" : "thumbUp"} size={16} /></motion.span></AnimatePresence>
             Helpful <span style={{ display: "inline-flex", opacity: 0.85 }}><RollingNumber value={helpful + (yes ? 1 : 0)} /></span>
           </motion.button>

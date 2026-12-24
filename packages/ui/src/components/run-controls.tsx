@@ -1,6 +1,6 @@
 import { Icon } from "./icon";
 import { Btn, clock } from "./agent-kit";
-import { FILL1, NEGATIVE, POSITIVE } from "./tokens";
+import { corner, EDGE, FILL1, NEGATIVE, POSITIVE } from "./tokens";
 
 export interface RunControlsProps {
   status: "running" | "paused" | "done" | "error";
@@ -19,7 +19,7 @@ export interface RunControlsProps {
 export function RunControls({ status, elapsedMs, step, steps, onPause, onResume, onStop, onRetry, className }: RunControlsProps) {
   const live = status === "running" || status === "paused";
   return (
-    <div className={className} role="group" aria-label="Run controls" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: 6, borderRadius: 18, background: FILL1 }}>
+    <div className={className} role="group" aria-label="Run controls" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: 6, borderRadius: corner(18), background: FILL1, boxShadow: EDGE }}>
       {live ? (
         <>
           {status === "running"

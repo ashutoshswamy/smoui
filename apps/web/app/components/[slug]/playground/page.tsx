@@ -9,7 +9,7 @@ export const generateStaticParams = () => registry.map((c) => ({ slug: c.slug })
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = registry.find((e) => e.slug === slug);
-  return { title: c ? `${c.name} playground` : "Playground", robots: { index: false, follow: true }, alternates: { canonical: `/components/${slug}` } };
+  return { title: c ? `${c.name} playground` : "Playground", robots: { index: false, follow: true }, alternates: { canonical: `/components/${slug}/playground` } };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

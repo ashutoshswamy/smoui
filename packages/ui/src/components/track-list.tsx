@@ -1,7 +1,8 @@
 import { useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
-import { ACCENT, FILL1, FILL3, RING, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL3, RING, SPRING } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface Track {
   id: string;
@@ -38,6 +39,7 @@ function Bars({ live }: { live: boolean }) {
 
 /** Rows of tracks. The loaded one gets a highlight that glides to it and animated bars while it plays, hovering a row turns its number into a play arrow, and arrow keys move between rows. */
 export function TrackList({ tracks, current, playing = false, onSelect, label, className }: TrackListProps) {
+  const cornerOf = useCorner();
   const reduce = useReducedMotion();
   const id = useId();
   const [key, setKey] = useState<string | null>(null);
@@ -46,7 +48,7 @@ export function TrackList({ tracks, current, playing = false, onSelect, label, c
   const focusable = tracks.some((t) => t.id === current) ? current : tracks[0]?.id;
 
   return (
-    <div role="list" aria-label={label} className={className} style={{ display: "grid", gap: 2, minWidth: 300, padding: 6, borderRadius: 22, background: FILL1 }}>
+    <div role="list" aria-label={label} className={className} style={{ display: "grid", gap: 2, minWidth: 300, padding: 6, borderRadius: corner(22), background: FILL1, boxShadow: EDGE }}>
       {tracks.map((t, i) => {
         const on = t.id === current;
         return (
@@ -66,9 +68,9 @@ export function TrackList({ tracks, current, playing = false, onSelect, label, c
               }}
               onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setKey(t.id); }}
               onBlur={() => setKey(null)}
-              style={{ position: "relative", display: "flex", alignItems: "center", gap: 14, minHeight: 56, padding: "8px 16px 8px 14px", border: 0, borderRadius: 16, background: "none", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer", boxShadow: RING(key === t.id) }}
+              style={{ position: "relative", display: "flex", alignItems: "center", gap: 14, minHeight: 56, padding: "8px 16px 8px 14px", border: 0, borderRadius: corner(16), background: "none", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer", boxShadow: RING(key === t.id) }}
             >
-              {on && <motion.span layoutId={`${id}-hl`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: 16, background: FILL3 }} />}
+              {on && <motion.span layoutId={`${id}-hl`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(16), background: FILL3 }} />}
               <span style={{ position: "relative", display: "grid", placeItems: "center", width: 20, fontSize: 14, fontVariantNumeric: "tabular-nums", opacity: on ? 1 : 0.5 }}>
                 {on ? (hover === t.id && playing ? <Icon name="pauseSolid" size={16} /> : <Bars live={playing} />) : hover === t.id || key === t.id ? <Icon name="playSolid" size={16} /> : i + 1}
               </span>

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL3, SPRING, tone } from "./tokens";
+import { corner, FADE_BLUR, FILL3, SPRING, tone } from "./tokens";
 
 export interface RingDatum {
   label: string;
@@ -62,7 +62,7 @@ export function RingChart({ rings, size = 180, thickness = 14, center, label = "
       </div>
       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 4, minWidth: 130 }}>
         {rings.map((r, i) => (
-          <li key={r.label} tabIndex={0} onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 8px", borderRadius: 10, fontSize: 13, outline: "none", opacity: hot === null || hot === i ? 1 : 0.45, transition: "opacity .2s" }}>
+          <li key={r.label} tabIndex={0} onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 8px", borderRadius: corner(10), fontSize: 13, outline: "none", opacity: hot === null || hot === i ? 1 : 0.45, transition: "opacity .2s" }}>
             <span aria-hidden style={{ width: 10, height: 10, borderRadius: 999, background: tone(TONES[i % TONES.length]) }} />
             <span style={{ flex: 1 }}>{r.label}</span>
             <span style={{ fontVariantNumeric: "tabular-nums", opacity: 0.7 }}>{Math.round(pct(r) * 100)}%</span>

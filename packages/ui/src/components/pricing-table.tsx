@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useTransform } from "motion/react";
-import { FILL2, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, FILL2, INVERSE, LIFT, ON_INVERSE, SPRING } from "./tokens";
 import { useStretch } from "./stretch";
 import { PillNav } from "./pill-nav";
 import { RollingNumber } from "./rolling-number";
@@ -80,7 +80,7 @@ export function PricingTable({ plans, featured = 0, currency = "$", className }:
         <motion.span
           aria-hidden
           style={{
-            position: "absolute", left: 0, top: 0, borderRadius: 20, background: INVERSE, pointerEvents: "none",
+            position: "absolute", left: 0, top: 0, borderRadius: corner(20), background: INVERSE, pointerEvents: "none",
             x: hx.a, y: hy.a, width: w, height: h, opacity: ready ? 1 : 0,
           }}
         />
@@ -95,7 +95,7 @@ export function PricingTable({ plans, featured = 0, currency = "$", className }:
               onFocus={() => setHover(i)}
               onBlur={() => setHover(null)}
               style={{
-                position: "relative", display: "flex", flexDirection: "column", gap: 14, padding: 14, borderRadius: 20,
+                position: "relative", display: "flex", flexDirection: "column", gap: 14, padding: 14, borderRadius: corner(20),
                 background: on ? "transparent" : FILL2, color: on ? ON_INVERSE : "inherit",
                 transition: "color .25s, background .25s",
               }}
@@ -128,8 +128,8 @@ export function PricingTable({ plans, featured = 0, currency = "$", className }:
                 whileTap={{ scale: 0.96 }}
                 transition={SPRING.pop}
                 style={{
-                  marginTop: "auto", height: 40, border: 0, borderRadius: 12, font: "inherit", fontSize: 14, fontWeight: 500, cursor: "pointer",
-                  background: on ? ON_INVERSE : INVERSE, color: on ? INVERSE : ON_INVERSE,
+                  marginTop: "auto", height: 40, border: 0, borderRadius: corner(12), font: "inherit", fontSize: 14, fontWeight: 500, cursor: "pointer",
+                  background: on ? ON_INVERSE : INVERSE, boxShadow: LIFT, color: on ? INVERSE : ON_INVERSE,
                   transition: reduce ? undefined : "background .25s, color .25s",
                 }}
               >

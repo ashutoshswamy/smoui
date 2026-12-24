@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useSpringText } from "./finance";
-import { ACCENT, FILL1, FILL3, NEGATIVE, SPRING, WARNING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL3, NEGATIVE, SPRING, WARNING } from "./tokens";
 
 export interface TokenSegment {
   label: string;
@@ -38,7 +38,7 @@ export function TokenMeter({ used = 0, limit, segments, warnAt = 0.8, label = "C
   let start = 0;
 
   return (
-    <div className={className} style={{ display: "grid", gap: 12, minWidth: 260, padding: 18, borderRadius: 20, background: FILL1 }}>
+    <div className={className} style={{ display: "grid", gap: 12, minWidth: 260, padding: 18, borderRadius: corner(20), background: FILL1, boxShadow: EDGE }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
         <span style={{ fontSize: 14, fontWeight: 600 }}>{label}</span>
         <span style={{ fontSize: 14, fontVariantNumeric: "tabular-nums", color: share >= warnAt ? color : undefined, transition: "color .2s" }}>
@@ -53,7 +53,7 @@ export function TokenMeter({ used = 0, limit, segments, warnAt = 0.8, label = "C
         aria-valuemax={limit}
         aria-valuenow={Math.min(total, limit)}
         aria-valuetext={`${total.toLocaleString("en-US")} of ${limit.toLocaleString("en-US")} ${unit}`}
-        style={{ position: "relative", height: 12, borderRadius: 6, background: FILL3, overflow: "hidden" }}
+        style={{ position: "relative", height: 12, borderRadius: corner(6), background: FILL3, overflow: "hidden" }}
       >
         {parts.map((p, i) => {
           const from = Math.min(start / limit, 1);

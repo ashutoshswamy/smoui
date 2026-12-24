@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { FILL2, FILL3, INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FILL2, FILL3, INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
 import { MeshArt } from "./avatar";
 import { hash } from "./mesh";
 
@@ -57,13 +57,13 @@ export function IdBadge({ name, role, id, org = "smoui", avatar, fields, classNa
     last.current = { x: e.clientX, t: now };
   };
   const bars = Array.from({ length: 40 }, (_, i) => 1 + ((hash(id) >> (i % 24)) & 1) + ((i * 7 + hash(id)) % 3 === 0 ? 1 : 0));
-  const face: React.CSSProperties = { position: "absolute", inset: 0, borderRadius: 28, background: SURFACE, overflow: "hidden", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" };
+  const face: React.CSSProperties = { position: "absolute", inset: 0, borderRadius: corner(28), background: SURFACE, overflow: "hidden", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" };
   const cell = (f: BadgeField) => <div key={f.label} style={{ display: "grid", gap: 1 }}><span style={{ fontSize: 11, opacity: 0.55 }}>{f.label}</span><span style={{ fontSize: 14, fontWeight: 600 }}>{f.value}</span></div>;
   return (
     <div className={className} style={{ display: "grid", justifyItems: "center", perspective: 1100 }}>
       <motion.div onPointerMove={push} onPointerLeave={() => target.set(0)} style={{ rotate: sway, transformOrigin: "50% 0", display: "grid", justifyItems: "center" }}>
         <span aria-hidden style={{ width: 20, height: 52, background: INVERSE, borderRadius: "0 0 3px 3px" }} />
-        <span aria-hidden style={{ width: 44, height: 14, borderRadius: 7, background: FILL3, marginBottom: -7, position: "relative", zIndex: 2, display: "grid", placeItems: "center" }}><i style={{ width: 24, height: 4, borderRadius: 2, background: INVERSE, opacity: 0.55 }} /></span>
+        <span aria-hidden style={{ width: 44, height: 14, borderRadius: corner(7), background: FILL3, marginBottom: -7, position: "relative", zIndex: 2, display: "grid", placeItems: "center" }}><i style={{ width: 24, height: 4, borderRadius: 2, background: INVERSE, opacity: 0.55 }} /></span>
         <motion.button
           type="button" aria-label={`${name}, ${id}. ${back ? "Show front" : "Show code side"}`} aria-pressed={back} onClick={() => setBack(!back)}
           whileTap={{ scale: 0.985 }} transition={SPRING.pop}
@@ -71,10 +71,10 @@ export function IdBadge({ name, role, id, org = "smoui", avatar, fields, classNa
         >
           <motion.div initial={false} animate={{ rotateY: back ? 180 : 0 }} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 17 }} style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d" }}>
             <div style={face}>
-              <div style={{ position: "relative", margin: 8, height: 176, borderRadius: 22, overflow: "hidden" }}>
+              <div style={{ position: "relative", margin: 8, height: 176, borderRadius: corner(22), overflow: "hidden" }}>
                 {avatar ? <img src={avatar} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : <MeshArt seed={name} />}
-                <span style={{ position: "absolute", left: 12, top: 12, height: 26, padding: "0 11px", borderRadius: 999, background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center" }}>{org}</span>
-                <span style={{ position: "absolute", right: 12, bottom: 12, height: 26, padding: "0 11px", borderRadius: 999, background: SURFACE, fontSize: 12, fontWeight: 600, letterSpacing: "0.06em", fontVariantNumeric: "tabular-nums", display: "inline-flex", alignItems: "center" }}>{id}</span>
+                <span style={{ position: "absolute", left: 12, top: 12, height: 26, padding: "0 11px", borderRadius: corner(999), background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center" }}>{org}</span>
+                <span style={{ position: "absolute", right: 12, bottom: 12, height: 26, padding: "0 11px", borderRadius: corner(999), background: SURFACE, boxShadow: EDGE, fontSize: 12, fontWeight: 600, letterSpacing: "0.06em", fontVariantNumeric: "tabular-nums", display: "inline-flex", alignItems: "center" }}>{id}</span>
               </div>
               <div style={{ padding: "6px 20px 0" }}>
                 <h3 style={{ margin: 0, fontSize: 24, fontWeight: 700, letterSpacing: "-0.025em", lineHeight: 1.1 }}>{name}</h3>
@@ -84,7 +84,7 @@ export function IdBadge({ name, role, id, org = "smoui", avatar, fields, classNa
               <div aria-hidden style={{ position: "absolute", left: 20, right: 20, bottom: 18, display: "flex", alignItems: "stretch", gap: 2, height: 28 }}>{bars.map((w, i) => <span key={i} style={{ flex: w, background: INVERSE, borderRadius: 1 }} />)}</div>
             </div>
             <div style={{ ...face, transform: "rotateY(180deg)", background: FILL2, display: "grid", placeItems: "center", alignContent: "center", gap: 16 }}>
-              <span style={{ borderRadius: 20, background: SURFACE, padding: 16, lineHeight: 0 }}><Code seed={id} /></span>
+              <span style={{ borderRadius: corner(20), background: SURFACE, boxShadow: EDGE, padding: 16, lineHeight: 0 }}><Code seed={id} /></span>
               <div style={{ textAlign: "center" }}><p style={{ margin: 0, fontSize: 15, fontWeight: 700, letterSpacing: "0.08em", fontVariantNumeric: "tabular-nums" }}>{id}</p><p style={{ margin: "4px 0 0", fontSize: 12, opacity: 0.6 }}>Press again to flip back</p></div>
             </div>
           </motion.div>

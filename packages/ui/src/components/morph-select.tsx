@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useTransform } from "motion/react";
 import { useStretch } from "./stretch";
-import { FILL2, FILL3, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FILL2, FILL3, SPRING, SURFACE } from "./tokens";
 import { Paths } from "./icon";
 import { ICONS } from "./icons";
 
@@ -85,8 +85,8 @@ export function MorphSelect({ options, value, defaultValue, onChange, label, cla
         onKeyDown={key}
         style={{
           width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12,
-          height: 44, padding: "0 14px", borderRadius: 12, cursor: "pointer", color: "inherit", font: "inherit",
-          fontSize: 14, border: 0, background: FILL2,
+          height: 44, padding: "0 14px", borderRadius: corner(12), cursor: "pointer", color: "inherit", font: "inherit",
+          fontSize: 14, border: 0, background: FILL2, boxShadow: EDGE,
         }}
       >
         {options[selected]?.label}
@@ -111,14 +111,14 @@ export function MorphSelect({ options, value, defaultValue, onChange, label, cla
             transition={{ default: { type: "spring", stiffness: 400, damping: 24 }, opacity: { duration: 0.15 } }}
             style={{
               position: "absolute", top: "calc(100% + 6px)", left: 0, right: 0, zIndex: 20, margin: 0,
-              padding: 6, listStyle: "none", borderRadius: 16, transformOrigin: "50% 0",
-              background: SURFACE,
+              padding: 6, listStyle: "none", borderRadius: corner(16), transformOrigin: "50% 0",
+              background: SURFACE, boxShadow: EDGE,
             }}
           >
             <motion.span
               aria-hidden
               style={{
-                position: "absolute", left: 6, right: 6, top: 0, borderRadius: 10, pointerEvents: "none",
+                position: "absolute", left: 6, right: 6, top: 0, borderRadius: corner(10), pointerEvents: "none",
                 background: FILL3, y: hl.a, height: hlH,
               }}
             />
@@ -133,7 +133,7 @@ export function MorphSelect({ options, value, defaultValue, onChange, label, cla
                 onClick={() => pick(i)}
                 style={{
                   position: "relative", height: 38, padding: "0 10px", display: "flex", alignItems: "center",
-                  justifyContent: "space-between", borderRadius: 10, cursor: "pointer", fontSize: 14,
+                  justifyContent: "space-between", borderRadius: corner(10), cursor: "pointer", fontSize: 14,
                 }}
               >
                 {o.label}

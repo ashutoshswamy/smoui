@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FILL1, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 import { useStretchTrack } from "./stretch";
 
 export interface TabItem {
@@ -39,11 +39,11 @@ export function Tabs({ tabs, defaultValue, onChange, className }: TabsProps) {
 
   return (
     <div className={className} style={{ width: "100%", maxWidth: 420 }}>
-      <div ref={track.container} role="tablist" onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); pick(idx + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); pick(idx - 1); } }} style={{ position: "relative", display: "flex", padding: 4, borderRadius: 999, background: FILL1 }}>
-        <motion.span aria-hidden style={{ ...track.style, top: 4, bottom: 4, borderRadius: 999, background: INVERSE }} />
+      <div ref={track.container} role="tablist" onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); pick(idx + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); pick(idx - 1); } }} style={{ position: "relative", display: "flex", padding: 4, borderRadius: corner(999), background: FILL1, boxShadow: EDGE }}>
+        <motion.span aria-hidden style={{ ...track.style, top: 4, bottom: 4, borderRadius: corner(999), background: INVERSE }} />
         {tabs.map((t, i) => (
           <button key={t.id} ref={track.item(i)} role="tab" id={`tab-${t.id}`} aria-selected={t.id === active} aria-controls={`panel-${t.id}`} tabIndex={t.id === active ? 0 : -1} type="button" onClick={() => pick(i)}
-            style={{ position: "relative", flex: 1, padding: "9px 14px", border: 0, borderRadius: 999, background: "transparent", font: "inherit", fontSize: 14, fontWeight: 500, cursor: "pointer", color: t.id === active ? ON_INVERSE : "inherit", opacity: t.id === active ? 1 : 0.65, transition: "color .2s, opacity .2s", whiteSpace: "nowrap" }}>
+            style={{ position: "relative", flex: 1, padding: "9px 14px", border: 0, borderRadius: corner(999), background: "transparent", font: "inherit", fontSize: 14, fontWeight: 500, cursor: "pointer", color: t.id === active ? ON_INVERSE : "inherit", opacity: t.id === active ? 1 : 0.65, transition: "color .2s, opacity .2s", whiteSpace: "nowrap" }}>
             {t.label}
           </button>
         ))}

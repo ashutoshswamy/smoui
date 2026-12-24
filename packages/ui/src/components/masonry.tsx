@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { MeshArt } from "./avatar";
 import { hash, PALETTES } from "./mesh";
-import { INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
 
 export interface MasonryItem {
   id: string;
@@ -94,15 +94,15 @@ export function Masonry({ items, columns, minWidth = 160, gap = 10, flush = true
               animate={{ opacity: inView || reduce ? 1 : 0, y: inView || reduce ? 0 : 28, scale: inView || reduce ? 1 : 0.96 }}
               whileHover={reduce ? undefined : { y: -4 }}
               transition={{ default: { ...SPRING.settle, delay: inView ? (order.get(it.id) ?? 0) * 0.05 : 0 }, opacity: { duration: 0.3 } }}
-              style={{ position: "relative", width: "100%", height: "100%", borderRadius: 18, overflow: "hidden" }}
+              style={{ position: "relative", width: "100%", height: "100%", borderRadius: corner(18), overflow: "hidden" }}
             >
               {it.src
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img src={it.src} alt={it.title} draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                 : <MeshArt palette={pal} seed={it.title} />}
               <figcaption style={{ position: "absolute", left: 10, bottom: 10, right: 10, display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-                <span style={{ padding: "4px 10px", borderRadius: 999, background: SURFACE, fontSize: 12.5, fontWeight: 600 }}>{it.title}</span>
-                {it.tag && <span style={{ padding: "4px 9px", borderRadius: 999, background: INVERSE, color: ON_INVERSE, fontSize: 11.5, fontWeight: 600 }}>{it.tag}</span>}
+                <span style={{ padding: "4px 10px", borderRadius: corner(999), background: SURFACE, boxShadow: EDGE, fontSize: 12.5, fontWeight: 600 }}>{it.title}</span>
+                {it.tag && <span style={{ padding: "4px 9px", borderRadius: corner(999), background: INVERSE, color: ON_INVERSE, fontSize: 11.5, fontWeight: 600 }}>{it.tag}</span>}
               </figcaption>
             </motion.div>
           </motion.figure>

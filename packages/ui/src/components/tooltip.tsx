@@ -1,7 +1,7 @@
 import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Portal, useAnchored } from "./overlay";
-import { INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 
 export interface TooltipProps {
   content: ReactNode;
@@ -68,14 +68,14 @@ export function Tooltip({ content, shortcut, side = "top", delay = 450, children
             transition={reduce ? { duration: 0 } : SPRING.pop}
             style={{
               position: "absolute", left: pos?.x ?? 0, top: pos?.y ?? 0, visibility: pos ? "visible" : "hidden", pointerEvents: "none",
-              display: "flex", alignItems: "center", gap: 8, maxWidth: 260, minHeight: 32, padding: "6px 11px", borderRadius: 11,
+              display: "flex", alignItems: "center", gap: 8, maxWidth: 260, minHeight: 32, padding: "6px 11px", borderRadius: corner(11),
               background: INVERSE, color: ON_INVERSE, fontSize: 13, fontWeight: 500, lineHeight: 1.35, transformOrigin: `${pos?.ox ?? 0}px ${flip === "top" ? "100%" : "0%"}`,
             }}
           >
             <span aria-hidden style={{ position: "absolute", left: (pos?.ox ?? 0) - 5, [flip === "top" ? "bottom" : "top"]: -4, width: 10, height: 10, borderRadius: 3, background: INVERSE, transform: "rotate(45deg)" }} />
             <span style={{ position: "relative" }}>{content}</span>
             {shortcut && (
-              <kbd style={{ position: "relative", font: "inherit", fontSize: 11, fontWeight: 600, minWidth: 20, height: 20, padding: "0 5px", borderRadius: 6, display: "grid", placeItems: "center", background: "color-mix(in srgb, var(--smoui-on-inverse, Canvas) 16%, transparent)" }}>{shortcut}</kbd>
+              <kbd style={{ position: "relative", font: "inherit", fontSize: 11, fontWeight: 600, minWidth: 20, height: 20, padding: "0 5px", borderRadius: corner(6), display: "grid", placeItems: "center", background: "color-mix(in srgb, var(--smoui-on-inverse, Canvas) 16%, transparent)" }}>{shortcut}</kbd>
             )}
           </motion.div>
         </Portal>

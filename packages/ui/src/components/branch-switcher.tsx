@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
-import { FILL2, SPRING } from "./tokens";
+import { corner, EDGE, FILL2, SPRING } from "./tokens";
 
 export interface BranchSwitcherProps {
   /** Zero-based index of the version shown. */
@@ -16,10 +16,10 @@ export interface BranchSwitcherProps {
 export function BranchSwitcher({ index, count, onChange, onRegenerate, className }: BranchSwitcherProps) {
   const reduce = useReducedMotion();
   const btn = (label: string, name: "chevronLeft" | "chevronRight" | "refresh", fn: () => void, off?: boolean) => (
-    <motion.button type="button" aria-label={label} disabled={off} onClick={fn} whileTap={reduce || off ? undefined : { scale: 0.86 }} style={{ display: "grid", placeItems: "center", width: 32, height: 32, border: 0, borderRadius: 999, background: "transparent", color: "inherit", cursor: off ? "default" : "pointer", padding: 0, opacity: off ? 0.3 : 0.85 }}><Icon name={name} size={16} strokeWidth={2.2} /></motion.button>
+    <motion.button type="button" aria-label={label} disabled={off} onClick={fn} whileTap={reduce || off ? undefined : { scale: 0.86 }} style={{ display: "grid", placeItems: "center", width: 32, height: 32, border: 0, borderRadius: corner(999), background: "transparent", color: "inherit", cursor: off ? "default" : "pointer", padding: 0, opacity: off ? 0.3 : 0.85 }}><Icon name={name} size={16} strokeWidth={2.2} /></motion.button>
   );
   return (
-    <span role="group" aria-label="Versions" className={className} style={{ display: "inline-flex", alignItems: "center", height: 36, padding: "0 2px", borderRadius: 999, background: FILL2, fontSize: 13, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
+    <span role="group" aria-label="Versions" className={className} style={{ display: "inline-flex", alignItems: "center", height: 36, padding: "0 2px", borderRadius: corner(999), background: FILL2, boxShadow: EDGE, fontSize: 13, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
       {btn("Previous version", "chevronLeft", () => onChange(index - 1), index <= 0)}
       <span aria-live="polite" style={{ position: "relative", display: "inline-grid", placeItems: "center", minWidth: 40, overflow: "hidden", height: 20 }}>
         <AnimatePresence initial={false} mode="popLayout">

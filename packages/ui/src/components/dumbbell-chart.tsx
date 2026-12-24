@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL1, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING, fill, tone } from "./tokens";
+import { ACCENT, corner, FADE_BLUR, fill, FILL1, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING, tone } from "./tokens";
 import { fmtWith } from "./size";
 
 export interface DumbbellRow {
@@ -74,7 +74,7 @@ export function DumbbellChart({ data, fromLabel = "Before", toLabel = "After", f
                   <motion.span aria-hidden initial={reduce ? false : { x: a, scale: 0 }} animate={{ x: go ? b : a, scale: go ? (hover === i ? 1.15 : 1) : 0 }} transition={{ x: spring, scale: { ...SPRING.pop, delay: go && hover === null ? 0.1 + i * 0.07 : 0 } }} style={{ position: "absolute", top: 14 - R_TO, left: 0, width: R_TO * 2, height: R_TO * 2, marginLeft: -R_TO, borderRadius: 999, background: ACCENT }} />
                   <AnimatePresence>
                     {hover === i && [["from", d.from, a], ["to", d.to, b]].map(([k, v, x]) => (
-                      <motion.span key={k as string} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={FADE_BLUR} style={{ position: "absolute", top: "100%", left: 0, x: Math.max(0, Math.min(w - 44, (x as number) - 22)), width: 44, textAlign: "center", marginTop: 2, borderRadius: 6, padding: "1px 0", fontSize: 11, fontWeight: 600, background: INVERSE, color: ON_INVERSE, pointerEvents: "none", zIndex: 2 }}>{format(v as number)}</motion.span>
+                      <motion.span key={k as string} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={FADE_BLUR} style={{ position: "absolute", top: "100%", left: 0, x: Math.max(0, Math.min(w - 44, (x as number) - 22)), width: 44, textAlign: "center", marginTop: 2, borderRadius: corner(6), padding: "1px 0", fontSize: 11, fontWeight: 600, background: INVERSE, color: ON_INVERSE, pointerEvents: "none", zIndex: 2 }}>{format(v as number)}</motion.span>
                     ))}
                   </AnimatePresence>
                 </div>

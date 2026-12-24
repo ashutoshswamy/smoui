@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { forwardRef, useEffect, useId, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL1, FILL2, SPRING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL1, FILL2, SPRING } from "./tokens";
 
 export interface FloatingInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
   label: string;
@@ -33,13 +33,13 @@ export const FloatingInput = forwardRef<HTMLInputElement, FloatingInputProps>(fu
 
   return (
     <div className={className} style={{ display: "grid", gap: 6, minWidth: 220 }}>
-      <motion.div animate={shake} style={{ position: "relative", height: 56, borderRadius: 14, background: FILL1 }}>
+      <motion.div animate={shake} style={{ position: "relative", height: 56, borderRadius: corner(14), background: FILL1, boxShadow: EDGE }}>
         <motion.span
           aria-hidden
           initial={false}
           animate={{ opacity: focused ? 1 : 0 }}
           transition={{ duration: 0.18 }}
-          style={{ position: "absolute", inset: 0, borderRadius: 14, background: FILL2, pointerEvents: "none" }}
+          style={{ position: "absolute", inset: 0, borderRadius: corner(14), background: FILL2, pointerEvents: "none" }}
         />
         <motion.label
           htmlFor={fid}
@@ -66,7 +66,7 @@ export const FloatingInput = forwardRef<HTMLInputElement, FloatingInputProps>(fu
           {...rest}
           style={{
             position: "absolute", inset: 0, width: "100%", padding: `22px ${trailing ? 72 : 16}px 0 16px`, border: 0, outline: "none",
-            background: "transparent", color: "inherit", font: "inherit", fontSize: 15, borderRadius: 14,
+            background: "transparent", color: "inherit", font: "inherit", fontSize: 15, borderRadius: corner(14),
           }}
         />
         {trailing && <div style={{ position: "absolute", right: 8, top: 0, bottom: 0, display: "flex", alignItems: "center" }}>{trailing}</div>}

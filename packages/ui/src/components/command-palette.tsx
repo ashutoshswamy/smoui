@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useTransform } from "motion/react";
-import { FADE_BLUR, FILL1, FILL2, FILL3, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL1, FILL2, FILL3, SPRING, SURFACE } from "./tokens";
 import { Portal, useOverlay } from "./overlay";
 import { Icon } from "./icon";
 import { useStretch } from "./stretch";
@@ -99,15 +99,15 @@ export function CommandPalette({ groups, trigger, shortcut = true, placeholder =
                   if (e.key === "ArrowUp") { e.preventDefault(); setHot((h) => (h - 1 + flat.length) % Math.max(1, flat.length)); }
                   if (e.key === "Enter") { e.preventDefault(); run(flat[hot]); }
                 }}
-                style={{ width: "min(560px, calc(100vw - 24px))", borderRadius: 24, background: SURFACE, overflow: "hidden", pointerEvents: "auto", outline: "none", transformOrigin: "50% 0" }}
+                style={{ width: "min(560px, calc(100vw - 24px))", borderRadius: corner(24), background: SURFACE, boxShadow: EDGE, overflow: "hidden", pointerEvents: "auto", outline: "none", transformOrigin: "50% 0" }}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "0 18px", height: 60, background: FILL1 }}>
                   <Icon name="search" size={20} />
                   <input data-autofocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label="Search commands" role="combobox" aria-expanded aria-controls="smoui-cmd-list" aria-activedescendant={flat[hot] ? `smoui-cmd-${flat[hot].id}` : undefined} style={{ flex: 1, minWidth: 0, border: 0, outline: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: 16 }} />
-                  <kbd style={{ font: "inherit", fontSize: 11, fontWeight: 600, padding: "3px 7px", borderRadius: 7, background: FILL2 }}>esc</kbd>
+                  <kbd style={{ font: "inherit", fontSize: 11, fontWeight: 600, padding: "3px 7px", borderRadius: corner(7), background: FILL2, boxShadow: EDGE }}>esc</kbd>
                 </div>
                 <div ref={list} id="smoui-cmd-list" role="listbox" style={{ position: "relative", maxHeight: 340, overflow: "auto", padding: 8 }}>
-                  <motion.span aria-hidden style={{ position: "absolute", left: 8, right: 8, top: 0, borderRadius: 12, background: FILL3, pointerEvents: "none", y: hl.a, height: hlH, opacity: flat.length ? 1 : 0 }} />
+                  <motion.span aria-hidden style={{ position: "absolute", left: 8, right: 8, top: 0, borderRadius: corner(12), background: FILL3, pointerEvents: "none", y: hl.a, height: hlH, opacity: flat.length ? 1 : 0 }} />
                   {filtered.map((g) => (
                     <div key={g.heading} role="group" aria-label={g.heading}>
                       <p style={{ margin: 0, padding: "10px 12px 4px", fontSize: 12, fontWeight: 500, opacity: 0.55 }}>{g.heading}</p>
@@ -115,7 +115,7 @@ export function CommandPalette({ groups, trigger, shortcut = true, placeholder =
                         const i = ++idx;
                         return (
                           <div key={it.id} id={`smoui-cmd-${it.id}`} role="option" aria-selected={i === hot} ref={(el) => { rows.current[i] = el; }} onPointerMove={() => hot !== i && setHot(i)} onClick={() => run(it)}
-                            style={{ position: "relative", display: "flex", alignItems: "center", gap: 12, height: 42, padding: "0 12px", borderRadius: 12, cursor: "pointer", fontSize: 14 }}>
+                            style={{ position: "relative", display: "flex", alignItems: "center", gap: 12, height: 42, padding: "0 12px", borderRadius: corner(12), cursor: "pointer", fontSize: 14 }}>
                             {it.icon && <span style={{ display: "grid", opacity: 0.75 }}>{it.icon}</span>}
                             <span style={{ flex: 1 }}>{it.label}</span>
                             {it.hint && <kbd style={{ font: "inherit", fontSize: 11, fontWeight: 500, opacity: 0.55 }}>{it.hint}</kbd>}

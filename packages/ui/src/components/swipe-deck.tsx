@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
-import { FADE_BLUR, FILL2, HEART, INVERSE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
+import { corner, FADE_BLUR, FILL2, HEART, INVERSE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
 import { MeshArt } from "./avatar";
 import { Icon } from "./icon";
 
@@ -69,16 +69,16 @@ function Top({ card, threshold, labels, onDecide, flyRef, focusRef, enterFrom, h
     >
       <Face card={card} h={h} />
       {/* The card was tinted while it sat underneath. Let the tint drain instead of popping off when it takes the top. */}
-      <motion.span aria-hidden initial={reduce || !fromUnder ? false : { opacity: DIM }} animate={{ opacity: 0 }} transition={reduce ? { duration: 0 } : { duration: 0.45, ease: "easeOut" }} style={{ position: "absolute", inset: 0, borderRadius: 26, background: "CanvasText", pointerEvents: "none" }} />
-      <motion.span aria-hidden style={{ position: "absolute", left: 16, top: 16, opacity: yes, padding: "6px 12px", borderRadius: 999, background: POSITIVE, color: "#04140a", fontSize: 13, fontWeight: 700 }}>{labels[1]}</motion.span>
-      <motion.span aria-hidden style={{ position: "absolute", right: 16, top: 16, opacity: no, padding: "6px 12px", borderRadius: 999, background: HEART, color: "#fff", fontSize: 13, fontWeight: 700 }}>{labels[0]}</motion.span>
+      <motion.span aria-hidden initial={reduce || !fromUnder ? false : { opacity: DIM }} animate={{ opacity: 0 }} transition={reduce ? { duration: 0 } : { duration: 0.45, ease: "easeOut" }} style={{ position: "absolute", inset: 0, borderRadius: corner(26), background: "CanvasText", pointerEvents: "none" }} />
+      <motion.span aria-hidden style={{ position: "absolute", left: 16, top: 16, opacity: yes, padding: "6px 12px", borderRadius: corner(999), background: POSITIVE, color: "#04140a", fontSize: 13, fontWeight: 700 }}>{labels[1]}</motion.span>
+      <motion.span aria-hidden style={{ position: "absolute", right: 16, top: 16, opacity: no, padding: "6px 12px", borderRadius: corner(999), background: HEART, color: "#fff", fontSize: 13, fontWeight: 700 }}>{labels[0]}</motion.span>
     </motion.div>
   );
 }
 
 function Face({ card, h }: { card: DeckCard; h: number }) {
   return (
-    <div style={{ position: "absolute", inset: 0, borderRadius: 26, overflow: "hidden", background: "var(--smoui-surface, color-mix(in srgb, Canvas 90%, CanvasText))", transition: "background-color .3s", userSelect: "none" }}>
+    <div style={{ position: "absolute", inset: 0, borderRadius: corner(26), overflow: "hidden", background: "var(--smoui-surface, color-mix(in srgb, Canvas 90%, CanvasText))", transition: "background-color .3s", userSelect: "none" }}>
       <div style={{ height: Math.round(h * 0.656) }}>
         {card.image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -125,7 +125,7 @@ export function SwipeDeck({ cards, threshold = 110, onSwipe, labels = ["Nope", "
     setI((n) => n - 1);
   };
   const left = cards.length - i;
-  const btn = { width: 52, height: 52, border: 0, borderRadius: 999, display: "grid", placeItems: "center", cursor: "pointer", fontSize: 20 } as const;
+  const btn = { width: 52, height: 52, border: 0, borderRadius: corner(999), display: "grid", placeItems: "center", cursor: "pointer", fontSize: 20 } as const;
 
   return (
     <div className={className} style={{ display: "grid", gap: 20, justifyItems: "center" }}>
@@ -143,7 +143,7 @@ export function SwipeDeck({ cards, threshold = 110, onSwipe, labels = ["Nope", "
           return (
             <motion.div key={`${round}-${c.id}`} initial={false} animate={{ scale: 1 - depth * 0.05, y: depth * 12 }} transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, zIndex: 3 - depth, transformOrigin: "50% 100%" }}>
               <Face card={c} h={H} />
-              <motion.span aria-hidden initial={false} animate={{ opacity: DIM * (depth === 1 ? 1 : 1.8) }} transition={reduce ? { duration: 0 } : { duration: 0.45, ease: "easeOut" }} style={{ position: "absolute", inset: 0, borderRadius: 26, background: "CanvasText", pointerEvents: "none" }} />
+              <motion.span aria-hidden initial={false} animate={{ opacity: DIM * (depth === 1 ? 1 : 1.8) }} transition={reduce ? { duration: 0 } : { duration: 0.45, ease: "easeOut" }} style={{ position: "absolute", inset: 0, borderRadius: corner(26), background: "CanvasText", pointerEvents: "none" }} />
             </motion.div>
           );
         })}

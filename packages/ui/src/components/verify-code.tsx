@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL2, NEGATIVE, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL2, NEGATIVE, ON_ACCENT, SPRING } from "./tokens";
 import { OtpInput } from "./otp-input";
 import { Paths } from "./icon";
 
@@ -75,7 +75,7 @@ export function VerifyCode({ onVerify, onResend, length = 6, sentTo, resendSecon
       </motion.div>
       <p role="status" aria-live="polite" style={{ margin: 0, fontSize: 13, textAlign: "center", opacity: phase === "bad" ? 1 : 0.65, color: phase === "bad" ? NEGATIVE : undefined }}>{note}</p>
       {phase !== "ok" && (
-        <motion.button type="button" onClick={resend} disabled={wait > 0} whileTap={wait > 0 ? undefined : { scale: 0.95 }} transition={SPRING.pop} style={{ border: 0, borderRadius: 999, background: FILL2, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, padding: "8px 16px", cursor: wait > 0 ? "default" : "pointer", opacity: wait > 0 ? 0.55 : 1, fontVariantNumeric: "tabular-nums", transition: "opacity .2s" }}>
+        <motion.button type="button" onClick={resend} disabled={wait > 0} whileTap={wait > 0 ? undefined : { scale: 0.95 }} transition={SPRING.pop} style={{ border: 0, borderRadius: corner(999), background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, padding: "8px 16px", cursor: wait > 0 ? "default" : "pointer", opacity: wait > 0 ? 0.55 : 1, fontVariantNumeric: "tabular-nums", transition: "opacity .2s" }}>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span key={wait > 0 ? "w" : "r"} initial={reduce ? false : { y: 8, opacity: 0, filter: "blur(3px)" }} animate={{ y: 0, opacity: 1, filter: "blur(0px)" }} exit={reduce ? undefined : { y: -8, opacity: 0, filter: "blur(3px)" }} transition={FADE_BLUR} style={{ display: "block" }}>
               {wait > 0 ? `Resend in ${mmss(wait)}` : "Resend code"}

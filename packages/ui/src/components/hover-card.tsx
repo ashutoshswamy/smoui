@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, SPRING, SURFACE } from "./tokens";
 import { Portal, useAnchored } from "./overlay";
 
 export interface HoverCardProps {
@@ -37,7 +37,7 @@ export function HoverCard({ children, content, side = "bottom", width = 280, del
                 initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: pos?.side === "top" ? 6 : -6 }} animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, transition: { duration: 0.1 } }}
                 transition={reduce ? { duration: 0 } : { default: SPRING.settle, opacity: { duration: 0.15 } }}
-                style={{ transformOrigin: `${pos?.ox ?? 40}px ${pos?.side === "top" ? "100%" : "0%"}`, background: SURFACE, borderRadius: 20, padding: 16, fontSize: 14, lineHeight: 1.5 }}
+                style={{ transformOrigin: `${pos?.ox ?? 40}px ${pos?.side === "top" ? "100%" : "0%"}`, background: SURFACE, boxShadow: EDGE, borderRadius: corner(20), padding: 16, fontSize: 14, lineHeight: 1.5 }}
               >
                 {content}
               </motion.div>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
-import { FILL3, SPRING } from "./tokens";
+import { corner, FILL3, SPRING } from "./tokens";
 
 export interface SplitPaneProps {
   first: ReactNode;
@@ -75,7 +75,7 @@ export function SplitPane({ first, second, defaultSize = 0.5, min = 0.2, max = 0
           animate={{ [h ? "height" : "width"]: held ? 48 : 32, scale: held ? 1.15 : 1 }}
           whileHover={{ scale: 1.15 }}
           transition={reduce ? { duration: 0 } : SPRING.pop}
-          style={{ [h ? "width" : "height"]: 4, borderRadius: 999, background: "currentColor", opacity: held ? 0.5 : 0.22 }}
+          style={{ [h ? "width" : "height"]: 4, borderRadius: corner(999), background: "currentColor", opacity: held ? 0.5 : 0.22 }}
         />
       </div>
       <div style={{ minWidth: 0, minHeight: 0, overflow: "auto" }}>{second}</div>

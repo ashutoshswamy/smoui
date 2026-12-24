@@ -1,7 +1,7 @@
 import type { TextareaHTMLAttributes } from "react";
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, FILL3, NEGATIVE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, FILL3, NEGATIVE, SPRING } from "./tokens";
 
 export interface CountedTextareaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "maxLength"> {
   label: string;
@@ -80,7 +80,7 @@ export const CountedTextarea = forwardRef<HTMLTextAreaElement, CountedTextareaPr
   return (
     <div className={className} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 8, minWidth: 0 }}>
       <label htmlFor={fid} style={{ fontSize: 14, fontWeight: 600 }}>{label}</label>
-      <div style={{ position: "relative", borderRadius: 16, background: focus ? FILL3 : FILL2, transition: reduce ? undefined : "background .15s" }}>
+      <div style={{ position: "relative", borderRadius: corner(16), background: focus ? FILL3 : FILL2, boxShadow: EDGE, transition: reduce ? undefined : "background .15s" }}>
         <textarea
           ref={setRef}
           id={fid}
@@ -112,7 +112,7 @@ export const CountedTextarea = forwardRef<HTMLTextAreaElement, CountedTextareaPr
           onFocus={(e) => { setFocus(true); onFocus?.(e); }}
           onBlur={(e) => { setFocus(false); onBlur?.(e); }}
           // field-sizing grows the box with its content in current browsers; elsewhere it stays `rows` tall and scrolls.
-          style={{ display: "block", width: "100%", minWidth: 0, maxWidth: "100%", overflowWrap: "anywhere", boxSizing: "border-box", resize: "none", border: 0, outline: "none", borderRadius: 16, background: "transparent", color: "inherit", font: "inherit", fontSize: 15, lineHeight: 1.5, padding: "14px 52px 14px 16px", minHeight: `calc(${rows} * 1.5em + 28px)`, maxHeight: MAX_H, fieldSizing: "content", ...style } as React.CSSProperties}
+          style={{ display: "block", width: "100%", minWidth: 0, maxWidth: "100%", overflowWrap: "anywhere", boxSizing: "border-box", resize: "none", border: 0, outline: "none", borderRadius: corner(16), background: "transparent", color: "inherit", font: "inherit", fontSize: 15, lineHeight: 1.5, padding: "14px 52px 14px 16px", minHeight: `calc(${rows} * 1.5em + 28px)`, maxHeight: MAX_H, fieldSizing: "content", ...style } as React.CSSProperties}
           {...rest}
         />
         <AnimatePresence>

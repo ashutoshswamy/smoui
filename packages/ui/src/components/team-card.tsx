@@ -1,9 +1,10 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL2, FILL3, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, FILL3, SPRING, SURFACE } from "./tokens";
 import { Avatar } from "./avatar";
 import { Icon } from "./icon";
 import { RollingNumber } from "./rolling-number";
+import { useCorner } from "./style-provider";
 
 export interface TeamMember {
   id: string;
@@ -25,13 +26,14 @@ export interface TeamCardProps {
 
 /** A team in a card. The avatar stack fans open when you point at it, and the member list unfolds in place. */
 export function TeamCard({ name, description, members, max = 4, onInvite, className }: TeamCardProps) {
+  const cornerOf = useCorner();
   const [open, setOpen] = useState(false);
   const [hov, setHov] = useState(false);
   const reduce = useReducedMotion();
   const id = useId();
   const shown = members.slice(0, max), extra = members.length - shown.length;
   return (
-    <motion.div layout className={className} transition={SPRING.soft} onPointerEnter={() => setHov(true)} onPointerLeave={() => setHov(false)} style={{ width: "100%", maxWidth: 340, borderRadius: 28, background: FILL2, overflow: "hidden" }}>
+    <motion.div layout className={className} transition={SPRING.soft} onPointerEnter={() => setHov(true)} onPointerLeave={() => setHov(false)} style={{ width: "100%", maxWidth: 340, borderRadius: cornerOf(28), background: FILL2, boxShadow: EDGE, overflow: "hidden" }}>
       <div style={{ padding: 20 }}>
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
           <div style={{ minWidth: 0 }}>
@@ -39,13 +41,13 @@ export function TeamCard({ name, description, members, max = 4, onInvite, classN
             {description && <p style={{ margin: "3px 0 0", fontSize: 13, opacity: 0.65, lineHeight: 1.4 }}>{description}</p>}
           </div>
           {onInvite && (
-            <motion.button type="button" aria-label="Invite someone" onClick={onInvite} whileTap={{ scale: 0.9 }} transition={SPRING.pop} style={{ border: 0, flex: "none", width: 38, height: 38, borderRadius: 999, background: FILL3, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0 }}><Icon name="userPlus" size={18} strokeWidth={1.9} /></motion.button>
+            <motion.button type="button" aria-label="Invite someone" onClick={onInvite} whileTap={{ scale: 0.9 }} transition={SPRING.pop} style={{ border: 0, flex: "none", width: 38, height: 38, borderRadius: corner(999), background: FILL3, color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0 }}><Icon name="userPlus" size={18} strokeWidth={1.9} /></motion.button>
           )}
         </div>
         <div style={{ display: "flex", alignItems: "center", marginTop: 18 }}>
           <div style={{ display: "flex", alignItems: "center" }}>
             {shown.map((m, i) => (
-              <motion.span key={m.id} initial={false} animate={{ marginLeft: i === 0 ? 0 : hov || open ? 4 : -12, y: hov && !reduce ? [0, -3, 0] : 0 }} transition={{ marginLeft: SPRING.settle, y: { duration: 0.35, delay: i * 0.04 } }} style={{ display: "block", borderRadius: 999, background: SURFACE, padding: 3, lineHeight: 0 }}>
+              <motion.span key={m.id} initial={false} animate={{ marginLeft: i === 0 ? 0 : hov || open ? 4 : -12, y: hov && !reduce ? [0, -3, 0] : 0 }} transition={{ marginLeft: SPRING.settle, y: { duration: 0.35, delay: i * 0.04 } }} style={{ display: "block", borderRadius: corner(999), background: SURFACE, boxShadow: EDGE, padding: 3, lineHeight: 0 }}>
                 <Avatar name={m.name} src={m.avatar} size={38} />
               </motion.span>
             ))}

@@ -73,7 +73,7 @@ export function Playground({ slug, name, code }: { slug: string; name: string; c
     catch (e) { return { C: null, err: e instanceof Error ? e.message : String(e) }; }
   }, [live, tools]);
 
-  const pill = "inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-sm text-ink transition-colors hover:bg-line/60 disabled:opacity-40 disabled:hover:bg-surface";
+  const pill = "inline-flex items-center gap-1.5 rounded-lg bg-surface px-3 py-2 text-sm text-ink transition-colors hover:bg-line/60 disabled:opacity-40 disabled:hover:bg-surface";
 
   return (
     <div className="flex h-dvh flex-col gap-3 p-3 md:p-4">
@@ -81,7 +81,7 @@ export function Playground({ slug, name, code }: { slug: string; name: string; c
         <div className="flex min-w-0 items-center gap-4">
           <Link href="/" aria-label="smoui home" className="shrink-0 text-lg"><Logo size={24} wordmark={false} /></Link>
           <Link href={`/components/${slug}`} className="inline-flex shrink-0 items-center gap-1.5 text-sm text-mute hover:text-ink"><ArrowLeftIcon width={16} height={16} />Docs</Link>
-          <h1 className="truncate font-display text-lg font-semibold">{name} <span className="font-normal text-mute">playground</span></h1>
+          <h1 className="truncate text-base font-semibold">{name} <span className="font-normal text-mute">playground</span></h1>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <button type="button" onClick={() => setSrc(code)} disabled={src === code} className={pill}><ArrowUturnLeftIcon width={14} height={14} />Reset</button>
@@ -91,7 +91,7 @@ export function Playground({ slug, name, code }: { slug: string; name: string; c
       </header>
 
       <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-3 lg:grid-cols-2 lg:grid-rows-1">
-        <section aria-label="Code editor" className="flex min-h-0 flex-col overflow-hidden rounded-[28px] bg-surface">
+        <section aria-label="Code editor" className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface">
           <div className="flex items-center justify-between gap-3 px-5 pb-1 pt-4 text-sm">
             <span className="inline-flex items-center gap-2 rounded-lg bg-bg px-3 py-1.5 font-medium">{name}.tsx</span>
             <span className="text-mute max-sm:hidden">Edit the code. The preview updates as you type.</span>
@@ -102,7 +102,7 @@ export function Playground({ slug, name, code }: { slug: string; name: string; c
             <span className="tabular-nums">Ln {pos.line}, Col {pos.col}<span className="max-sm:hidden"> &middot; {pos.lines} lines</span></span>
           </div>
         </section>
-        <section aria-label="Live preview" className="order-first min-h-0 overflow-hidden rounded-[28px] lg:order-none">
+        <section aria-label="Live preview" className="order-first min-h-0 overflow-hidden rounded-xl lg:order-none">
           <DemoStage className="flex h-full items-center justify-center overflow-auto p-6 md:p-10">
             {built?.err ? <Err text={built.err} /> : built?.C ? <Boundary key={live}><built.C /></Boundary> : <span className="text-sm text-mute">Loading playground</span>}
           </DemoStage>

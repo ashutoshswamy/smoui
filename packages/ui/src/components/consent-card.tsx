@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
 import { Spinner } from "./spinner";
-import { ACCENT, FILL1, FILL2, FILL3, INVERSE, ON_ACCENT, ON_INVERSE, RING, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL2, FILL3, INVERSE, ON_ACCENT, ON_INVERSE, RING, SPRING } from "./tokens";
 
 export interface ConsentScope {
   id: string;
@@ -41,18 +41,18 @@ export function ConsentCard({ appName, appMark, account, scopes, onAllow, onDeny
     onFocus: (e: React.FocusEvent<HTMLElement>) => { if (e.currentTarget.matches(":focus-visible")) setKey(k); },
     onBlur: () => setKey(null),
   });
-  const btn = { flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", height: 48, border: 0, borderRadius: 16, font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" } as const;
+  const btn = { flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", height: 48, border: 0, borderRadius: corner(16), font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" } as const;
 
   return (
-    <div className={className} style={{ display: "grid", gap: 18, width: "100%", maxWidth: 400, padding: 22, borderRadius: 28, background: FILL1 }}>
+    <div className={className} style={{ display: "grid", gap: 18, width: "100%", maxWidth: 400, padding: 22, borderRadius: corner(28), background: FILL1, boxShadow: EDGE }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <span aria-hidden style={{ display: "grid", placeItems: "center", width: 52, height: 52, borderRadius: 16, background: INVERSE, color: ON_INVERSE, fontSize: 22, fontWeight: 700, overflow: "hidden" }}>{appMark ?? appName.slice(0, 1)}</span>
+        <span aria-hidden style={{ display: "grid", placeItems: "center", width: 52, height: 52, borderRadius: corner(16), background: INVERSE, color: ON_INVERSE, fontSize: 22, fontWeight: 700, overflow: "hidden" }}>{appMark ?? appName.slice(0, 1)}</span>
         <span style={{ display: "grid", gap: 2 }}>
           <strong style={{ fontSize: 18, letterSpacing: "-0.01em" }}>{appName} wants access</strong>
           {account && <span style={{ fontSize: 14, opacity: 0.65 }}>to {account}</span>}
         </span>
       </div>
-      <ul role="group" aria-label="Permissions" style={{ display: "grid", gap: 2, margin: 0, padding: 6, listStyle: "none", borderRadius: 20, background: FILL2 }}>
+      <ul role="group" aria-label="Permissions" style={{ display: "grid", gap: 2, margin: 0, padding: 6, listStyle: "none", borderRadius: corner(20), background: FILL2, boxShadow: EDGE }}>
         {scopes.map((s) => {
           const checked = on.has(s.id);
           return (
@@ -64,9 +64,9 @@ export function ConsentCard({ appName, appMark, account, scopes, onAllow, onDeny
                 aria-disabled={s.required || undefined}
                 onClick={() => flip(s)}
                 {...kb(s.id)}
-                style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 56, padding: "8px 12px", border: 0, borderRadius: 14, background: "none", color: "inherit", font: "inherit", textAlign: "left", cursor: s.required ? "default" : "pointer", boxShadow: RING(key === s.id) }}
+                style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 56, padding: "8px 12px", border: 0, borderRadius: corner(14), background: "none", color: "inherit", font: "inherit", textAlign: "left", cursor: s.required ? "default" : "pointer", boxShadow: RING(key === s.id) }}
               >
-                <span aria-hidden style={{ display: "grid", placeItems: "center", width: 24, height: 24, flexShrink: 0, borderRadius: 8, background: checked ? ACCENT : FILL3, color: ON_ACCENT, opacity: s.required ? 0.6 : 1, transition: "background .2s" }}>
+                <span aria-hidden style={{ display: "grid", placeItems: "center", width: 24, height: 24, flexShrink: 0, borderRadius: corner(8), background: checked ? ACCENT : FILL3, color: ON_ACCENT, opacity: s.required ? 0.6 : 1, transition: "background .2s" }}>
                   <motion.span initial={false} animate={{ scale: checked ? 1 : 0, opacity: checked ? 1 : 0 }} transition={reduce ? { duration: 0 } : SPRING.pop} style={{ display: "grid" }}><Icon name="check" size={16} strokeWidth={3} /></motion.span>
                 </span>
                 <span style={{ display: "grid", gap: 1, minWidth: 0 }}>

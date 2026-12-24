@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
-import { ACCENT, FILL2, NEGATIVE, SPRING, SURFACE, tone } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, LIFT, NEGATIVE, SPRING, SURFACE, tone } from "./tokens";
 
 export interface UsagePart {
   label: string;
@@ -37,13 +37,13 @@ export function UsageMeter({ label, used, limit, unit = "", breakdown, upgrade =
   const note = over ? `${(used - limit).toLocaleString("en-US")}${unit} over your limit` : warn ? `Only ${left.toLocaleString("en-US")}${unit} left` : `${left.toLocaleString("en-US")}${unit} left`;
 
   return (
-    <div ref={ref} className={className} style={{ width: "100%", borderRadius: 24, background: SURFACE, padding: 18 }}>
+    <div ref={ref} className={className} style={{ width: "100%", borderRadius: corner(24), background: SURFACE, boxShadow: EDGE, padding: 18 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
         <span style={{ fontSize: 14, fontWeight: 600 }}>{label}</span>
         <span style={{ fontSize: 13, fontVariantNumeric: "tabular-nums", opacity: 0.7 }}><b style={{ opacity: 1, color: over ? NEGATIVE : undefined }}>{used.toLocaleString("en-US")}</b> / {limit.toLocaleString("en-US")}{unit}</span>
       </div>
-      <div onPointerLeave={() => setHover(null)} role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={limit} aria-valuenow={used} style={{ position: "relative", height: 14, borderRadius: 7, background: FILL2 }}>
-        <div style={{ display: "flex", gap: 2, height: "100%", width: `${(Math.min(used, scale) / scale) * 100}%`, borderRadius: 7, overflow: "hidden" }}>
+      <div onPointerLeave={() => setHover(null)} role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={limit} aria-valuenow={used} style={{ position: "relative", height: 14, borderRadius: corner(7), background: FILL2 }}>
+        <div style={{ display: "flex", gap: 2, height: "100%", width: `${(Math.min(used, scale) / scale) * 100}%`, borderRadius: corner(7), overflow: "hidden" }}>
           {parts.map((p, i) => (
             <motion.span
               key={p.label} tabIndex={breakdown ? 0 : -1} onPointerEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}
@@ -68,7 +68,7 @@ export function UsageMeter({ label, used, limit, unit = "", breakdown, upgrade =
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, color: over ? NEGATIVE : undefined, opacity: over ? 1 : 0.7 }}>
           {(over || warn) && <Icon name="exclamation" size={16} />}{note}
         </span>
-        {(over || warn) && <motion.a href={href} initial={reduce ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} whileTap={{ scale: 0.95 }} transition={SPRING.pop} style={{ padding: "8px 14px", borderRadius: 999, background: over ? NEGATIVE : ACCENT, color: "var(--smoui-on-accent, Canvas)", fontSize: 13, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>{upgrade}</motion.a>}
+        {(over || warn) && <motion.a href={href} initial={reduce ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} whileTap={{ scale: 0.95 }} transition={SPRING.pop} style={{ padding: "8px 14px", borderRadius: 999, background: over ? NEGATIVE : ACCENT, boxShadow: LIFT, color: "var(--smoui-on-accent, Canvas)", fontSize: 13, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>{upgrade}</motion.a>}
       </div>
     </div>
   );

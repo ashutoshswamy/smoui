@@ -23,6 +23,9 @@ npm run build   # package, then site
 | ---------------------- | ----------------------------------------------------------------- |
 | `lib/registry.tsx`     | One entry per component: slug, category, description, demo, code, props. Docs pages are built from it. |
 | `components/*-demos.tsx` | The live demos the registry points at.                          |
+| `lib/shadcn.ts`, `app/r/` | The shadcn registry. Reads component source from `packages/ui/src` at build time and serves `/r/<slug>.json`. |
+| `components/docs-shell.tsx` | Header, sidebar and section list around every docs and component page. |
+| `app/docs/`            | Introduction, installation and theming.                           |
 | `app/components/`      | The gallery and the per-component page (`[slug]`).                |
 | `components/copy-button.tsx` | The one copy button used across the site.                   |
 | `PRODUCT.md`           | Who the site is for and the design rules it follows.              |

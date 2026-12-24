@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Icon } from "./icon";
 import { RollingNumber } from "./rolling-number";
-import { ACCENT, FADE_BLUR, FILL1, FILL2, POSITIVE, SPRING, SURFACE } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL1, FILL2, POSITIVE, SPRING, SURFACE } from "./tokens";
 
 export interface SeatTier {
   /** Seats needed. */
@@ -35,16 +35,16 @@ export function SeatsCalculator({ perSeat, min = 1, max = 500, defaultSeats = 5,
   const next = tiers.find((t) => seats < t.from);
   const gross = seats * perSeat, off = tier ? Math.round(gross * tier.off) / 100 : 0, total = gross - off;
   const set = (n: number) => { const v = clamp(n, min, max); setSeats(v); onChange?.(v, v * perSeat - (([...tiers].reverse().find((t) => v >= t.from)?.off ?? 0) * v * perSeat) / 100); };
-  const btn = { width: 40, height: 40, border: 0, borderRadius: 14, background: FILL2, color: "inherit", display: "grid", placeItems: "center", cursor: "pointer" } as const;
+  const btn = { width: 40, height: 40, border: 0, borderRadius: corner(14), background: FILL2, boxShadow: EDGE, color: "inherit", display: "grid", placeItems: "center", cursor: "pointer" } as const;
 
   return (
-    <div className={className} style={{ width: "100%", borderRadius: 26, background: SURFACE, padding: 20 }}>
+    <div className={className} style={{ width: "100%", borderRadius: corner(26), background: SURFACE, boxShadow: EDGE, padding: 20 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div>
           <div style={{ fontSize: 14, fontWeight: 600 }}>Seats</div>
           <div style={{ fontSize: 13, opacity: 0.6, marginTop: 2 }}>{currency}{perSeat} per seat{period}</div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, padding: 4, borderRadius: 18, background: FILL1 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 6, padding: 4, borderRadius: corner(18), background: FILL1, boxShadow: EDGE }}>
           <motion.button type="button" aria-label="Remove a seat" disabled={seats <= min} onClick={() => set(seats - 1)} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ ...btn, opacity: seats <= min ? 0.35 : 1 }}><Icon name="minus" size={18} strokeWidth={2.4} /></motion.button>
           <input aria-label="Seats" inputMode="numeric" value={seats} onChange={(e) => { const n = parseInt(e.target.value.replace(/\D/g, ""), 10); set(Number.isNaN(n) ? min : n); }} style={{ width: 52, border: 0, outline: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: 18, fontWeight: 600, textAlign: "center", fontVariantNumeric: "tabular-nums" }} />
           <motion.button type="button" aria-label="Add a seat" disabled={seats >= max} onClick={() => set(seats + 1)} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ ...btn, opacity: seats >= max ? 0.35 : 1 }}><Icon name="plus" size={18} strokeWidth={2.4} /></motion.button>

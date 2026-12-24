@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, FILL3, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, FILL3, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
 import { StatefulButton } from "./stateful-button";
 import { Paths } from "./icon";
 
@@ -43,13 +43,13 @@ function Field({ label, trailing, ...rest }: { label: string; trailing?: ReactNo
   return (
     <div style={{ display: "grid", gap: 6, minWidth: 0 }}>
       <label htmlFor={id} style={{ fontSize: 13, fontWeight: 600 }}>{label}</label>
-      <div style={{ position: "relative", borderRadius: 14, background: focus ? FILL3 : FILL2, transition: "background .15s" }}>
+      <div style={{ position: "relative", borderRadius: corner(14), background: focus ? FILL3 : FILL2, boxShadow: EDGE, transition: "background .15s" }}>
         <input
           id={id}
           {...rest}
           onFocus={(e) => { setFocus(true); rest.onFocus?.(e); }}
           onBlur={(e) => { setFocus(false); rest.onBlur?.(e); }}
-          style={{ display: "block", width: "100%", minWidth: 0, boxSizing: "border-box", height: 48, padding: trailing ? "0 44px 0 14px" : "0 14px", border: 0, outline: "none", borderRadius: 14, background: "transparent", color: "inherit", font: "inherit", fontSize: 16, fontVariantNumeric: "tabular-nums" }}
+          style={{ display: "block", width: "100%", minWidth: 0, boxSizing: "border-box", height: 48, padding: trailing ? "0 44px 0 14px" : "0 14px", border: 0, outline: "none", borderRadius: corner(14), background: "transparent", color: "inherit", font: "inherit", fontSize: 16, fontVariantNumeric: "tabular-nums" }}
         />
         {trailing && <span style={{ position: "absolute", right: 14, top: 0, bottom: 0, display: "grid", placeItems: "center" }}>{trailing}</span>}
       </div>
@@ -75,7 +75,7 @@ export function CardForm({ onSubmit, cta = "Pay now", className }: CardFormProps
   let at = 0;
   const chunks = groups.map((g) => { const c = shown.slice(at, at + g); at += g; return c; });
 
-  const face = { position: "absolute", inset: 0, borderRadius: 24, padding: 22, boxSizing: "border-box", background: INVERSE, color: ON_INVERSE, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", overflow: "hidden" } as const;
+  const face = { position: "absolute", inset: 0, borderRadius: corner(24), padding: 22, boxSizing: "border-box", background: INVERSE, color: ON_INVERSE, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", overflow: "hidden" } as const;
 
   return (
     <form className={className} onSubmit={(e) => e.preventDefault()} style={{ display: "grid", gap: 22, width: "100%", maxWidth: 380 }}>
@@ -90,7 +90,7 @@ export function CardForm({ onSubmit, cta = "Pay now", className }: CardFormProps
             <span aria-hidden style={{ position: "absolute", right: 30, bottom: -110, width: 200, height: 200, borderRadius: 999, background: ON_INVERSE, opacity: 0.05 }} />
             <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontWeight: 600, fontSize: 15, minHeight: 22 }}>
-                <span style={{ width: 38, height: 28, borderRadius: 7, background: ON_INVERSE, opacity: 0.28 }} />
+                <span style={{ width: 38, height: 28, borderRadius: corner(7), background: ON_INVERSE, opacity: 0.28 }} />
                 <motion.span key={brandOf(num)} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={SPRING.fade}>{brandOf(num)}</motion.span>
               </div>
               <div style={{ display: "flex", gap: "0.9em", fontSize: 21, fontWeight: 500, letterSpacing: "0.08em", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
@@ -111,7 +111,7 @@ export function CardForm({ onSubmit, cta = "Pay now", className }: CardFormProps
           <div style={{ ...face, transform: "rotateY(180deg)", padding: "28px 0 0" }} aria-hidden>
             <div style={{ height: 44, background: ON_INVERSE, opacity: 0.22 }} />
             <div style={{ margin: "22px 22px 0", display: "flex", justifyContent: "flex-end" }}>
-              <span style={{ minWidth: 76, height: 36, display: "grid", placeItems: "center", padding: "0 12px", borderRadius: 8, background: ON_INVERSE, color: INVERSE, fontWeight: 600, letterSpacing: "0.12em", fontVariantNumeric: "tabular-nums" }}>{cvc || "•".repeat(cvcLen)}</span>
+              <span style={{ minWidth: 76, height: 36, display: "grid", placeItems: "center", padding: "0 12px", borderRadius: corner(8), background: ON_INVERSE, color: INVERSE, fontWeight: 600, letterSpacing: "0.12em", fontVariantNumeric: "tabular-nums" }}>{cvc || "•".repeat(cvcLen)}</span>
             </div>
           </div>
         </motion.div>

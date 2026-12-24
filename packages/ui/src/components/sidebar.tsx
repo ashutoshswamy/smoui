@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
 import type { IconName } from "./icons";
-import { ACCENT, FILL1, FILL3, INVERSE, ON_ACCENT, ON_INVERSE, SPRING, SURFACE, tone } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL3, INVERSE, ON_ACCENT, ON_INVERSE, SPRING, SURFACE, tone } from "./tokens";
 import { useStretchTrack } from "./stretch";
 
 export interface SidebarItem {
@@ -59,16 +59,16 @@ export function Sidebar({ items, title = "smoui", value, defaultValue, onChange,
   return (
     <div ref={rail} style={{ position: "relative", width: "fit-content", flexShrink: 0 }} className={className}>
       <motion.nav aria-label="Sidebar" animate={{ width: W }} initial={false} transition={reduce ? { duration: 0 } : SPRING.soft}
-        style={{ height, borderRadius: 30, background: SURFACE, padding: 12, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        style={{ height, borderRadius: corner(30), background: SURFACE, boxShadow: EDGE, padding: 12, display: "flex", flexDirection: "column", overflow: "hidden" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, height: 48, padding: "0 6px" }}>
-          <span aria-hidden style={{ width: 36, height: 36, borderRadius: 13, background: ACCENT, color: ON_ACCENT, display: "grid", placeItems: "center", flexShrink: 0 }}><Icon name="sparkles" size={18} /></span>
+          <span aria-hidden style={{ width: 36, height: 36, borderRadius: corner(13), background: ACCENT, color: ON_ACCENT, display: "grid", placeItems: "center", flexShrink: 0 }}><Icon name="sparkles" size={18} /></span>
           <AnimatePresence initial={false}>
             {!collapsed && <motion.span key="t" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: { duration: 0.08 } }} transition={SPRING.fade} style={{ flex: 1, fontWeight: 700, fontSize: 16, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>{title}</motion.span>}
           </AnimatePresence>
         </div>
 
         <div ref={track.container} role="list" style={{ position: "relative", marginTop: 14, display: "grid", gap: 2, overflowY: "auto", overflowX: "hidden", minHeight: 0 }}>
-          <motion.span aria-hidden style={{ ...track.style, borderRadius: 16, background: tone(14) }} />
+          <motion.span aria-hidden style={{ ...track.style, borderRadius: corner(16), background: tone(14) }} />
           {items.map((it, i) => {
             const on = it.id === active;
             return (
@@ -81,7 +81,7 @@ export function Sidebar({ items, title = "smoui", value, defaultValue, onChange,
                   type="button" aria-current={on ? "page" : undefined} aria-label={collapsed ? it.label : undefined}
                   onClick={() => pick(it.id)} onKeyDown={(e) => key(e, i)}
                   onPointerEnter={() => collapsed && setTip(it.id)} onPointerLeave={() => setTip(null)} onFocus={() => collapsed && setTip(it.id)} onBlur={() => setTip(null)}
-                  style={{ position: "relative", display: "flex", alignItems: "center", gap: 14, width: "100%", height: 48, padding: "0 14px", border: 0, borderRadius: 16, background: "transparent", color: on ? ACCENT : "inherit", font: "inherit", fontSize: 14.5, fontWeight: on ? 650 : 500, cursor: "pointer", textAlign: "left", transition: "color .2s" }}
+                  style={{ position: "relative", display: "flex", alignItems: "center", gap: 14, width: "100%", height: 48, padding: "0 14px", border: 0, borderRadius: corner(16), background: "transparent", color: on ? ACCENT : "inherit", font: "inherit", fontSize: 14.5, fontWeight: on ? 650 : 500, cursor: "pointer", textAlign: "left", transition: "color .2s" }}
                 >
                   <Icon name={it.icon} size={21} style={{ flexShrink: 0, opacity: on ? 1 : 0.6 }} />
                   <AnimatePresence initial={false}>
@@ -90,7 +90,7 @@ export function Sidebar({ items, title = "smoui", value, defaultValue, onChange,
                   {it.badge ? (
                     collapsed
                       ? <span aria-hidden style={{ position: "absolute", top: 10, left: 30, width: 10, height: 10, borderRadius: 99, background: ACCENT, boxShadow: `0 0 0 2px ${SURFACE}` }} />
-                      : <span style={{ minWidth: 24, padding: "2px 8px", borderRadius: 999, background: on ? ACCENT : FILL3, color: on ? ON_ACCENT : "inherit", fontSize: 12, fontWeight: 700, textAlign: "center", fontVariantNumeric: "tabular-nums", transition: "background-color .2s, color .2s" }}>{it.badge}</span>
+                      : <span style={{ minWidth: 24, padding: "2px 8px", borderRadius: corner(999), background: on ? ACCENT : FILL3, color: on ? ON_ACCENT : "inherit", fontSize: 12, fontWeight: 700, textAlign: "center", fontVariantNumeric: "tabular-nums", transition: "background-color .2s, color .2s" }}>{it.badge}</span>
                   ) : null}
                 </button>
               </div>
@@ -99,9 +99,9 @@ export function Sidebar({ items, title = "smoui", value, defaultValue, onChange,
         </div>
 
         <div style={{ flex: 1, minHeight: 8 }} />
-        {foot && <div style={{ marginBottom: 8, borderRadius: 18, background: FILL1, padding: collapsed ? 6 : "10px 12px", display: "grid", placeItems: collapsed ? "center" : undefined, fontSize: 13 }}>{foot}</div>}
+        {foot && <div style={{ marginBottom: 8, borderRadius: corner(18), background: FILL1, boxShadow: EDGE, padding: collapsed ? 6 : "10px 12px", display: "grid", placeItems: collapsed ? "center" : undefined, fontSize: 13 }}>{foot}</div>}
         <button type="button" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} onClick={() => { setCollapsed(!collapsed); setTip(null); }}
-          style={{ display: "flex", alignItems: "center", justifyContent: collapsed ? "center" : "flex-start", gap: 14, height: 44, padding: "0 14px", border: 0, borderRadius: 16, background: FILL1, color: "inherit", font: "inherit", fontSize: 13.5, cursor: "pointer", opacity: 0.85 }}>
+          style={{ display: "flex", alignItems: "center", justifyContent: collapsed ? "center" : "flex-start", gap: 14, height: 44, padding: "0 14px", border: 0, borderRadius: corner(16), background: FILL1, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 13.5, cursor: "pointer", opacity: 0.85 }}>
           <motion.span animate={{ rotate: collapsed ? 0 : 180 }} transition={SPRING.settle} style={{ display: "grid" }}><Icon name="chevronRight" size={18} /></motion.span>
           {!collapsed && <span>Collapse</span>}
         </button>
@@ -109,7 +109,7 @@ export function Sidebar({ items, title = "smoui", value, defaultValue, onChange,
       <AnimatePresence>
         {collapsed && tip && (
           <motion.span key="tip" initial={{ opacity: 0, x: -6, scale: 0.92 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.08 } }} transition={{ default: SPRING.pop, opacity: { duration: 0.12 } }}
-            style={{ position: "absolute", left: "calc(100% + 10px)", top: tipTop, padding: "6px 11px", borderRadius: 10, background: INVERSE, color: ON_INVERSE, fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", pointerEvents: "none", zIndex: 5 }}>
+            style={{ position: "absolute", left: "calc(100% + 10px)", top: tipTop, padding: "6px 11px", borderRadius: corner(10), background: INVERSE, color: ON_INVERSE, fontSize: 12.5, fontWeight: 600, whiteSpace: "nowrap", pointerEvents: "none", zIndex: 5 }}>
             {items.find((i) => i.id === tip)?.label}
           </motion.span>
         )}

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { FILL1, FILL3, NEGATIVE, SPRING, WARNING, ACCENT } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL3, NEGATIVE, SPRING, WARNING } from "./tokens";
 
 export interface CostMeterProps {
   /** Spent so far, in `currency`. */
@@ -20,7 +20,7 @@ export function CostMeter({ spent, budget, tokens, currency = "USD", warnAt = 0.
   const share = budget ? spent / budget : 0;
   const color = share > 1 ? NEGATIVE : share >= warnAt ? WARNING : ACCENT;
   return (
-    <div className={className} style={{ minWidth: 260, display: "grid", gap: 10, padding: 14, borderRadius: 18, background: FILL1 }}>
+    <div className={className} style={{ minWidth: 260, display: "grid", gap: 10, padding: 14, borderRadius: corner(18), background: FILL1, boxShadow: EDGE }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
         <span style={{ fontSize: 22, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{money(spent)}</span>
         {budget !== undefined && <span style={{ fontSize: 13, opacity: 0.65, fontVariantNumeric: "tabular-nums" }}>of {money(budget)}</span>}

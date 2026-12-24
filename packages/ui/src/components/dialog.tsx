@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL2, INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
 import { Portal, useOverlay } from "./overlay";
 import { Icon } from "./icon";
+import { useCorner } from "./style-provider";
 
 export interface DialogProps {
   /** Content of the button that opens the dialog. The dialog grows out of this button. */
@@ -38,6 +39,7 @@ export function Dialog({
   trigger, title, description, children, footer, onConfirm, confirmLabel = "Confirm", cancelLabel = "Cancel", tone = "default", alert = false, size = "md",
   open: controlled, onOpenChange, triggerClassName, className,
 }: DialogProps) {
+  const cornerOf = useCorner();
   const id = useId();
   const [inner, setInner] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -68,7 +70,7 @@ export function Dialog({
     if (!reduce) nudge.start({ x: [0, -7, 6, -3, 0], transition: { duration: 0.32 } });
   };
 
-  const btn = { height: 40, padding: "0 18px", border: 0, borderRadius: 999, font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", color: "inherit" } as const;
+  const btn = { height: 40, padding: "0 18px", border: 0, borderRadius: corner(999), font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", color: "inherit" } as const;
   const hasActions = footer === undefined && (onConfirm || alert);
 
   return (
@@ -98,7 +100,7 @@ export function Dialog({
                   transition={reduce ? { duration: 0 } : OPEN}
                   className={className}
                   onClick={(e) => { if ((e.target as HTMLElement).closest("[data-close]")) set(false); }}
-                  style={{ display: "flex", flexDirection: "column", width: "100%", maxHeight: "min(86dvh, 720px)", borderRadius: 28, background: SURFACE, pointerEvents: "auto", outline: "none", overflow: "hidden" }}
+                  style={{ display: "flex", flexDirection: "column", width: "100%", maxHeight: "min(86dvh, 720px)", borderRadius: cornerOf(28), background: SURFACE, pointerEvents: "auto", outline: "none", overflow: "hidden" }}
                 >
                   <motion.div initial={reduce ? false : { opacity: 0, y: 8, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ ...FADE_BLUR, default: { ...SPRING.soft, delay: 0.1 }, opacity: { duration: 0.25, delay: 0.1 }, filter: { duration: 0.25, delay: 0.1 } }} style={{ display: "flex", flexDirection: "column", minHeight: 0 }}>
                     <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, padding: "24px 24px 0" }}>
@@ -107,7 +109,7 @@ export function Dialog({
                         {description && <p id={`${id}-d`} style={{ margin: "6px 0 0", fontSize: 14, lineHeight: 1.5, opacity: 0.7 }}>{description}</p>}
                       </div>
                       {!alert && (
-                        <motion.button type="button" aria-label="Close" onClick={() => set(false)} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ display: "grid", placeItems: "center", width: 34, height: 34, flexShrink: 0, border: 0, borderRadius: 999, background: FILL2, color: "inherit", cursor: "pointer" }}>
+                        <motion.button type="button" aria-label="Close" onClick={() => set(false)} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ display: "grid", placeItems: "center", width: 34, height: 34, flexShrink: 0, border: 0, borderRadius: corner(999), background: FILL2, boxShadow: EDGE, color: "inherit", cursor: "pointer" }}>
                           <Icon name="xMark" size={16} strokeWidth={2.2} />
                         </motion.button>
                       )}

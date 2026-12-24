@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { NEGATIVE, POSITIVE, SPRING, FILL3 } from "./tokens";
 import { SegmentedControl } from "./segmented-control";
@@ -48,10 +48,13 @@ export function BalanceChart({ periods, currency = "USD", title = "Balance", hei
     const r = e.currentTarget.getBoundingClientRect();
     setIdx(Math.min(N - 1, Math.max(0, Math.round(((e.clientX - r.left) / r.width) * (N - 1)))));
   };
-  const spring = reduce ? { duration: 0 } : SPRING.soft;
+  // A new width redraws at once; only a new period morphs.
+  const drawn = useRef(w);
+  const spring = reduce || drawn.current !== w ? { duration: 0 } : SPRING.soft;
+  useEffect(() => { drawn.current = w; }, [w]);
 
   return (
-    <div className={className} style={{ display: "grid", gap: 16, width: "100%" }}>
+    <div className={className} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16, width: "100%" }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: 14 }}>
         <div style={{ display: "grid", gap: 4 }}>
           <span style={{ fontSize: 14, opacity: 0.6 }}>{title}</span>

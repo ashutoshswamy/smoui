@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { Reorder, useDragControls, useReducedMotion } from "motion/react";
-import { FILL2, FILL3, SPRING } from "./tokens";
+import { corner, EDGE, FILL2, FILL3, SPRING } from "./tokens";
 
 export interface ReorderItem {
   id: string;
@@ -28,7 +28,7 @@ function Row({ item, index, count, move, said }: { item: ReorderItem; index: num
       onDragEnd={() => setLifted(false)}
       whileDrag={reduce ? undefined : { scale: 1.02 }}
       transition={SPRING.soft}
-      style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 14px 10px 8px", borderRadius: 16, background: lifted ? FILL3 : FILL2, listStyle: "none", position: "relative", zIndex: lifted ? 1 : 0, transition: "background-color .2s" }}
+      style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 14px 10px 8px", borderRadius: corner(16), background: lifted ? FILL3 : FILL2, boxShadow: EDGE, listStyle: "none", position: "relative", zIndex: lifted ? 1 : 0, transition: "background-color .2s" }}
     >
       <button
         type="button"
@@ -44,7 +44,7 @@ function Row({ item, index, count, move, said }: { item: ReorderItem; index: num
           const el = e.currentTarget;
           requestAnimationFrame(() => el.focus());
         }}
-        style={{ display: "grid", gridTemplateColumns: "repeat(2, 4px)", gap: 3, padding: 10, border: 0, background: "none", color: "inherit", cursor: "grab", touchAction: "none", borderRadius: 8 }}
+        style={{ display: "grid", gridTemplateColumns: "repeat(2, 4px)", gap: 3, padding: 10, border: 0, background: "none", color: "inherit", cursor: "grab", touchAction: "none", borderRadius: corner(8) }}
       >
         {Array.from({ length: 6 }, (_, i) => <span key={i} aria-hidden style={{ width: 4, height: 4, borderRadius: 999, background: "currentColor", opacity: 0.4 }} />)}
       </button>

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimationFrame, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL2, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL2, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 import { Glyph, RollTime, clamp, fmt, useDirection } from "./player";
 import { MeshArt } from "./avatar";
 
@@ -91,7 +91,7 @@ export function VinylPlayer({ title, artist, duration, autoPlay = false, onPlayi
   const metal = "color-mix(in srgb, currentColor 42%, transparent)";
 
   return (
-    <section aria-label={`${title}, ${artist}`} className={className} style={{ width: "100%", maxWidth: 380, borderRadius: 28, padding: 20, background: FILL2 }}>
+    <section aria-label={`${title}, ${artist}`} className={className} style={{ width: "100%", maxWidth: 380, borderRadius: corner(28), padding: 20, background: FILL2, boxShadow: EDGE }}>
       <div style={{ display: "flex", alignItems: "center", gap: 40 }}>
         <div style={{ position: "relative", width: 132, height: 132, flexShrink: 0 }}>
           <motion.div

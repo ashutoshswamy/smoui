@@ -8,8 +8,10 @@ import { Squares2X2Icon } from "@heroicons/react/24/outline";
 import { SearchInput } from "@ashutoshswamy/smoui";
 import { CopyButton } from "./copy-button";
 import type { SearchInputHandle } from "@ashutoshswamy/smoui";
-import { DemoStage, SiteThemeSwitch } from "./theme-switch";
-import { Logo } from "./logo";
+import { StylePicker } from "./style-picker";
+import { DemoStage } from "./theme-switch";
+import { addCommand } from "../lib/commands";
+import { SITE_URL } from "../lib/site";
 
 export interface GalleryItem {
   slug: string;
@@ -21,10 +23,10 @@ export interface GalleryItem {
 }
 
 const btn =
-  "rounded-full bg-bg px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-line/60";
+  "rounded-lg bg-bg px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-line/60";
 
 const promptFor = (i: GalleryItem) =>
-  `Add the smoui "${i.name}" component to my project.\n\nInstall: npm i @ashutoshswamy/smoui\n\n${i.code}\n\nMatch my project's existing styling and keep reduced-motion support.`;
+  `Add the smoui "${i.name}" component to my project.\n\nInstall: ${addCommand(SITE_URL, i.slug)}\n(or npm i @ashutoshswamy/smoui; with the CLI, import from "@/components/smoui" instead of the package)\n\n${i.code}\n\nMatch my project's existing styling and keep reduced-motion support.`;
 
 const BASE = 368; // px: a card's starting width; cards whose demo needs more grow to fit it
 
@@ -50,7 +52,7 @@ function LiveStage({ children, category, onNeed }: { children: ReactNode; catego
   return (
     <DemoStage className="flex min-h-[calc(17rem_+_var(--extra,0px))] items-center justify-center px-8 pb-[calc(2rem_+_var(--extra,0px)/2)] pt-[calc(3.5rem_+_var(--extra,0px)/2)]">
       <div ref={inner} className="flex w-full" style={{ justifyContent: "safe center", alignItems: "center", transform: k < 1 ? `scale(${k})` : undefined, transformOrigin: "left center", height: "fit-content" }}>{children}</div>
-      <span className="pointer-events-none absolute left-4 top-4 z-10 rounded-full bg-bg px-3 py-1 text-xs text-mute">{category}</span>
+      <span className="pointer-events-none absolute left-4 top-4 z-10 rounded-md bg-bg px-2 py-1 text-xs text-mute">{category}</span>
     </DemoStage>
   );
 }
@@ -83,7 +85,7 @@ function Stage({ children, category, onNeed }: { children: ReactNode; category: 
     <div ref={box} style={{ minHeight: live ? undefined : height.current || undefined }}>
       {live ? <LiveStage category={category} onNeed={onNeed}>{children}</LiveStage> : (
         <div aria-hidden className="relative min-h-[calc(17rem_+_var(--extra,0px))] bg-surface" style={{ height: height.current || undefined }}>
-          <span className="pointer-events-none absolute left-4 top-4 z-10 rounded-full bg-bg px-3 py-1 text-xs text-mute">{category}</span>
+          <span className="pointer-events-none absolute left-4 top-4 z-10 rounded-md bg-bg px-2 py-1 text-xs text-mute">{category}</span>
         </div>
       )}
     </div>
@@ -94,11 +96,11 @@ function Stage({ children, category, onNeed }: { children: ReactNode; category: 
 const Card = memo(function Card({ i, onNeed }: { i: GalleryItem; onNeed: (slug: string, px: number) => void }) {
   const need = useCallback((px: number) => onNeed(i.slug, px), [onNeed, i.slug]);
   return (
-    <article className="flex w-full min-w-0 flex-col overflow-hidden rounded-[30px] bg-surface">
+    <article className="flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-surface">
       <Stage category={i.category} onNeed={need}>{i.demo}</Stage>
       <div className="flex items-center justify-between gap-3 px-5 pt-4">
         <Link href={`/components/${i.slug}`} className="min-w-0">
-          <span className="block truncate font-display text-xl font-semibold">{i.name}</span>
+          <span className="block truncate font-semibold">{i.name}</span>
         </Link>
       </div>
       <div className="flex flex-wrap gap-2 px-5 pb-5 pt-2">
@@ -112,7 +114,7 @@ const Card = memo(function Card({ i, onNeed }: { i: GalleryItem; onNeed: (slug: 
   );
 });
 
-const GAP = 20;
+const GAP = 16;
 
 /** Reports its natural height (without any stretch), and slides to the place the grid gives it. `extra` is stretch added to the demo area, so a card can be made exactly tall enough to close a gap. Hidden until measured, and the first placement is instant so nothing flies in from the corner. */
 const Slot = memo(function Slot({ item, x, y, w, extra, onHeight, onNeed, render }: { item: GalleryItem; x: number; y: number; w: number; extra: number; onHeight: (slug: string, h: number) => void; onNeed: (slug: string, px: number) => void; render: (i: GalleryItem, onNeed: (slug: string, px: number) => void) => ReactNode }) {
@@ -277,24 +279,9 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* One sticky bar: brand, search in the middle, theme at the end, then the category strip */}
-      <div className="sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 px-4 pt-3 md:px-8">
-          <Link href="/" className="col-start-1 row-start-1 text-xl" aria-label="smoui home"><Logo size={26} /></Link>
-          <div className="order-last col-span-3 sm:order-none sm:col-span-1 sm:mx-auto sm:w-full sm:max-w-xl">
-            <SearchInput
-              ref={search}
-              collapsible={false}
-              width="100%"
-              shortcut="/"
-              label="Search components"
-              placeholder={`Search ${items.length} components`}
-              onChange={setQ}
-            />
-          </div>
-          <div className="col-start-3 row-start-1 justify-self-end"><SiteThemeSwitch /></div>
-        </div>
-        <div className="mx-auto max-w-[1400px] px-4 pb-3 pt-3 md:px-8 lg:hidden">
+      {/* small screens: a category strip under the header; wide screens get the rail */}
+      <div data-shell className="sticky top-14 z-30 border-b border-line bg-bg lg:hidden">
+        <div className="mx-auto max-w-[1400px] px-4 py-3 md:px-8">
           <div ref={strip} className="-mx-1 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ maskImage: "linear-gradient(to right, #000 calc(100% - 48px), transparent)", WebkitMaskImage: "linear-gradient(to right, #000 calc(100% - 48px), transparent)" }} role="tablist" aria-label="Filter by category">
             {cats.map((c) => (
               <button
@@ -303,23 +290,22 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                 role="tab"
                 aria-selected={cat === c}
                 onClick={() => pick(c)}
-                className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-1.5 text-sm transition-colors ${
+                className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors ${
                   cat === c ? "bg-ink font-medium text-bg" : "bg-surface text-mute hover:text-ink"
                 }`}
               >
                 {c}
-                <span className="font-mono text-xs tabular-nums opacity-60">{count(c)}</span>
+                <span className="text-xs tabular-nums">{count(c)}</span>
               </button>
             ))}
           </div>
         </div>
-        <div className="hidden h-3 lg:block" />
       </div>
 
-      <div className="mx-auto grid max-w-[1400px] gap-x-10 px-4 md:px-8 lg:grid-cols-[13.5rem_minmax(0,1fr)]">
+      <div data-shell className="mx-auto grid max-w-[1400px] gap-x-12 px-4 md:px-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
       {/* The menu: a rail that stays beside the grid. One pill glides between categories. */}
       <aside className="hidden lg:block">
-        <nav aria-label="Categories" className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain pb-6 pt-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav aria-label="Categories" className="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain pb-6 pt-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <ul className="grid gap-0.5">
             {cats.map((c) => (
               <li key={c}>
@@ -327,11 +313,11 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                   type="button"
                   aria-current={cat === c ? "true" : undefined}
                   onClick={() => pick(c)}
-                  className={`relative flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-1.5 text-left text-[15px] outline-none transition-colors ${cat === c ? "font-semibold text-accent" : "text-mute hover:text-ink"}`}
+                  className={`relative flex w-full items-center justify-between gap-3 rounded-lg px-3 py-1.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-accent ${cat === c ? "font-medium text-ink" : "text-mute hover:text-ink"}`}
                 >
-                  {cat === c && <motion.span layoutId="cat-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-2xl bg-accent/12" />}
+                  {cat === c && <motion.span layoutId="cat-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-lg bg-surface" />}
                   <span className="relative flex items-center gap-2.5">{c === "All" && <Squares2X2Icon width={17} height={17} aria-hidden />}{c}</span>
-                  <span className="relative font-mono text-xs tabular-nums opacity-70">{count(c)}</span>
+                  <span className="relative text-xs tabular-nums text-mute">{count(c)}</span>
                 </button>
               </li>
             ))}
@@ -340,22 +326,24 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
       </aside>
 
       <main className="min-w-0 pb-24">
-        <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 pb-8 pt-12 md:pt-16">
-          <div className="min-w-0">
-            <h1 className="font-display text-5xl font-semibold leading-none tracking-tighter md:text-7xl">{cat === "All" ? "Components" : cat}</h1>
-            <p className="mt-4 max-w-[52ch] text-lg text-mute">
-              {cat === "All"
-                ? "Animated React components, running live. Copy the code or a ready-made prompt and drop it into your project."
-                : `${count(cat)} live components for ${cat.toLowerCase()}. Copy the code or a ready-made prompt.`}
-            </p>
+        <header className="grid gap-6 pb-6 pt-10">
+          <div>
+            <h1 className="text-4xl font-semibold">{cat === "All" ? "Components" : cat}</h1>
+            <p className="mt-3 max-w-[60ch] text-mute">Every component, running live. Open one for its props, or copy the code from here.</p>
           </div>
-          <p className="text-sm text-mute"><span className="font-mono tabular-nums text-ink">{shown.length}</span> of {items.length}{dq.trim() && <> matching &ldquo;{dq.trim()}&rdquo;</>}</p>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="w-full max-w-md">
+              <SearchInput ref={search} collapsible={false} width="100%" shortcut="/" label="Search components" placeholder="Filter components" onChange={setQ} />
+            </div>
+            <p aria-live="polite" className="text-sm tabular-nums text-mute">{shown.length} of {items.length}</p>
+            <div className="w-full"><StylePicker /></div>
+          </div>
         </header>
 
         <MasonryGrid items={shown} render={render} />
 
         {shown.length === 0 && (
-          <p className="rounded-[28px] bg-surface p-10 text-center text-mute">
+          <p className="rounded-xl bg-surface p-10 text-center text-mute">
             No components match &ldquo;{dq}&rdquo;.
           </p>
         )}

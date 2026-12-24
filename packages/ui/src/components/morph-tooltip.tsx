@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { useStretch } from "./stretch";
-import { FADE_BLUR, FILL1, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL1, FILL3, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 
 export interface MorphTooltipItem {
   label: string;
@@ -77,7 +77,7 @@ export function MorphTooltip({ items, className }: MorphTooltipProps) {
       <motion.div
         role="tooltip"
         style={{
-          position: "absolute", left: 0, bottom: "calc(100% + 12px)", height: 34, borderRadius: 11,
+          position: "absolute", left: 0, bottom: "calc(100% + 12px)", height: 34, borderRadius: corner(11),
           overflow: "hidden", background: INVERSE, color: ON_INVERSE, pointerEvents: "none",
           opacity: o, x: tip.a, width: tipW, scale, y: rise, transformOrigin: "50% 140%",
         }}
@@ -106,7 +106,7 @@ export function MorphTooltip({ items, className }: MorphTooltipProps) {
                 <kbd
                   style={{
                     font: "inherit", fontSize: 11, fontWeight: 600, minWidth: 20, height: 20, padding: "0 5px",
-                    borderRadius: 6, display: "grid", placeItems: "center",
+                    borderRadius: corner(6), display: "grid", placeItems: "center",
                     background: "color-mix(in srgb, var(--smoui-on-inverse, Canvas) 16%, transparent)",
                   }}
                 >
@@ -122,14 +122,14 @@ export function MorphTooltip({ items, className }: MorphTooltipProps) {
         role="toolbar"
         onPointerLeave={leave}
         style={{
-          position: "relative", display: "flex", gap: 4, padding: 6, borderRadius: 18,
-          background: FILL1,
+          position: "relative", display: "flex", gap: 4, padding: 6, borderRadius: corner(18),
+          background: FILL1, boxShadow: EDGE,
         }}
       >
         <motion.i
           aria-hidden
           style={{
-            position: "absolute", left: 0, top: 6, bottom: 6, borderRadius: 12, pointerEvents: "none",
+            position: "absolute", left: 0, top: 6, bottom: 6, borderRadius: corner(12), pointerEvents: "none",
             background: FILL3, opacity: o, x: hl.a, width: hlW,
           }}
         />
@@ -144,7 +144,7 @@ export function MorphTooltip({ items, className }: MorphTooltipProps) {
             onFocus={() => go(i)}
             onBlur={leave}
             style={{
-              position: "relative", width: 52, height: 44, border: 0, borderRadius: 12, background: "none",
+              position: "relative", width: 52, height: 44, border: 0, borderRadius: corner(12), background: "none",
               color: "inherit", cursor: "pointer", display: "grid", placeItems: "center",
             }}
           >

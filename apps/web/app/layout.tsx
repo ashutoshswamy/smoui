@@ -2,32 +2,36 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { STYLE_NAMES, styleVars } from "@ashutoshswamy/smoui/styles";
 import { JsonLd } from "../components/json-ld";
 import { ThemeFavicon } from "../components/theme-favicon";
-import { AUTHOR_URL, GITHUB_URL, NPM_URL, SITE_DESCRIPTION, SOCIALS, SITE_NAME, SITE_URL, TAGLINE } from "../lib/site";
+import { AUTHOR_URL, GITHUB_URL, NPM_URL, OG_IMAGE, SITE_DESCRIPTION, SOCIALS, SITE_NAME, SITE_URL, TAGLINE } from "../lib/site";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
-const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-bricolage", display: "swap" });
+const text = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: TAGLINE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: ["React components", "animated components", "motion", "framer motion", "Tailwind CSS", "UI library", "React animation", "smoui"],
+  keywords: ["React components", "animated components", "motion", "framer motion", "Tailwind CSS", "UI library", "shadcn registry", "React animation", "smoui"],
   authors: [{ name: "Ashutosh Swamy", url: AUTHOR_URL }],
   creator: "Ashutosh Swamy",
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", url: "/", title: TAGLINE, description: SITE_DESCRIPTION, images: [{ url: "/og-image.png", width: 1732, height: 908, alt: TAGLINE }] },
-  twitter: { card: "summary_large_image", title: TAGLINE, description: SITE_DESCRIPTION, images: ["/og-image.png"] },
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", url: "/", title: TAGLINE, description: SITE_DESCRIPTION, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: TAGLINE, description: SITE_DESCRIPTION, images: [OG_IMAGE.url] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f1f2f5" }, { media: "(prefers-color-scheme: dark)", color: "#0c0e13" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#fcfcfd" }, { media: "(prefers-color-scheme: dark)", color: "#0e0f12" }],
 };
+
+/** The chosen component style lives on <html>, so the script below can apply it before first paint. */
+const styleSheet = STYLE_NAMES.map((n) => `html[data-smoui-style="${n}"]{${Object.entries(styleVars(n)).map(([k, v]) => `${k}:${v}`).join(";")}}`).join("");
 
 const siteSchema = {
   "@context": "https://schema.org",
@@ -40,11 +44,12 @@ const siteSchema = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${text.variable}`}>
       <head>
+        <style dangerouslySetInnerHTML={{ __html: styleSheet }} />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("smoui:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("smoui:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;var s=localStorage.getItem("smoui:style");if(s)document.documentElement.dataset.smouiStyle=s}catch(e){}`,
           }}
         />
       </head>

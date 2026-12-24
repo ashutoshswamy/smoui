@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL1, SPRING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL1, SPRING } from "./tokens";
 import { Icon } from "./icon";
 import { ShimmerText } from "./shimmer-text";
 
@@ -38,7 +38,7 @@ export function ThinkingPanel({ steps, status, stepEvery = 1.1, loop = false, cl
   const expanded = !done || open;
 
   return (
-    <div className={className} style={{ width: "100%", maxWidth: 360, borderRadius: 20, background: FILL1, overflow: "hidden" }}>
+    <div className={className} style={{ width: "100%", maxWidth: 360, borderRadius: corner(20), background: FILL1, boxShadow: EDGE, overflow: "hidden" }}>
       <button
         type="button"
         aria-expanded={expanded}

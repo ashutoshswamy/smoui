@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL2, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
+import { corner, FADE_BLUR, FILL2, INVERSE, ON_INVERSE, SPRING, tone } from "./tokens";
 
 export interface HeatmapProps {
   /** Values in column order: rows cells per column. */
@@ -55,7 +55,7 @@ export function Heatmap({ data, rows = 7, cell = 14, gap = 4, describe = (v) => 
             transition={{ x: { type: "spring", stiffness: 500, damping: 36 }, y: { type: "spring", stiffness: 500, damping: 36 }, default: SPRING.fade }}
             style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", zIndex: 2 }}
           >
-            <div style={{ transform: "translateX(-50%)", padding: "5px 9px", borderRadius: 8, background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, whiteSpace: "nowrap" }}>{describe(data[hot], hot)}</div>
+            <div style={{ transform: "translateX(-50%)", padding: "5px 9px", borderRadius: corner(8), background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, whiteSpace: "nowrap" }}>{describe(data[hot], hot)}</div>
           </motion.div>
         )}
       </AnimatePresence>

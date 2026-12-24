@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
 import { RollingNumber } from "./rolling-number";
-import { ACCENT, FADE_BLUR, FILL1, FILL2, NEGATIVE, ON_ACCENT, POSITIVE, SPRING, SURFACE } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL1, FILL2, LIFT, NEGATIVE, ON_ACCENT, POSITIVE, SPRING, SURFACE } from "./tokens";
 
 export interface OrderLine {
   label: string;
@@ -41,7 +41,7 @@ export function OrderSummary({ items, codes = {}, taxRate = 0, currency = "$", c
   };
 
   return (
-    <div className={className} style={{ width: "100%", borderRadius: 26, background: SURFACE, padding: 20 }}>
+    <div className={className} style={{ width: "100%", borderRadius: corner(26), background: SURFACE, boxShadow: EDGE, padding: 20 }}>
       <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 12 }}>Order summary</div>
       <div style={{ display: "grid", gap: 8, fontSize: 14, fontVariantNumeric: "tabular-nums" }}>
         {items.map((it) => <div key={it.label} style={{ display: "flex", justifyContent: "space-between" }}><span style={{ opacity: 0.75 }}>{it.label}</span><span>{money(it.price)}</span></div>)}
@@ -50,7 +50,7 @@ export function OrderSummary({ items, codes = {}, taxRate = 0, currency = "$", c
             <motion.div key="disc" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ height: SPRING.calm, opacity: { duration: 0.2 } }} style={{ overflow: "hidden", color: POSITIVE }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                  <span style={{ padding: "2px 8px", borderRadius: 999, background: FILL2, fontSize: 12, fontWeight: 700, color: "inherit" }}>{applied}</span>{pct}% off
+                  <span style={{ padding: "2px 8px", borderRadius: corner(999), background: FILL2, boxShadow: EDGE, fontSize: 12, fontWeight: 700, color: "inherit" }}>{applied}</span>{pct}% off
                   <button type="button" aria-label="Remove code" onClick={() => setApplied(null)} style={{ border: 0, background: "transparent", color: "inherit", cursor: "pointer", display: "grid", padding: 2, opacity: 0.7 }}><Icon name="xMark" size={14} strokeWidth={2.4} /></button>
                 </span>
                 <span>−{money(disc)}</span>
@@ -63,8 +63,8 @@ export function OrderSummary({ items, codes = {}, taxRate = 0, currency = "$", c
 
       <motion.form animate={shake} onSubmit={(e) => { e.preventDefault(); apply(); }} style={{ display: "flex", gap: 6, marginTop: 16 }}>
         <input value={draft} onChange={(e) => { setDraft(e.target.value); setError(false); }} placeholder="Promo code" aria-label="Promo code" aria-invalid={error}
-          style={{ flex: 1, minWidth: 0, border: 0, outline: "none", borderRadius: 14, padding: "11px 14px", background: FILL1, color: error ? NEGATIVE : "inherit", font: "inherit", fontSize: 14, textTransform: "uppercase" }} />
-        <button type="submit" style={{ border: 0, borderRadius: 14, padding: "0 16px", background: FILL2, color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>Apply</button>
+          style={{ flex: 1, minWidth: 0, border: 0, outline: "none", borderRadius: corner(14), padding: "11px 14px", background: FILL1, boxShadow: EDGE, color: error ? NEGATIVE : "inherit", font: "inherit", fontSize: 14, textTransform: "uppercase" }} />
+        <button type="submit" style={{ border: 0, borderRadius: corner(14), padding: "0 16px", background: FILL2, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>Apply</button>
       </motion.form>
       <div style={{ minHeight: 20, marginTop: 6, fontSize: 12.5, color: NEGATIVE }}>
         <AnimatePresence>{error && <motion.span initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={FADE_BLUR} style={{ display: "block" }}>That code is not valid.</motion.span>}</AnimatePresence>
@@ -79,7 +79,7 @@ export function OrderSummary({ items, codes = {}, taxRate = 0, currency = "$", c
           {cents % 100 ? <span style={{ fontSize: "0.55em", opacity: 0.6, marginLeft: 1 }}>.{String(cents % 100).padStart(2, "0")}</span> : null}
         </span>
       </div>
-      <motion.button type="button" whileTap={{ scale: 0.97 }} transition={SPRING.pop} style={{ width: "100%", marginTop: 16, border: 0, borderRadius: 16, padding: "14px 18px", background: ACCENT, color: ON_ACCENT, font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" }}>{cta}</motion.button>
+      <motion.button type="button" whileTap={{ scale: 0.97 }} transition={SPRING.pop} style={{ width: "100%", marginTop: 16, border: 0, borderRadius: corner(16), padding: "14px 18px", background: ACCENT, boxShadow: LIFT, color: ON_ACCENT, font: "inherit", fontSize: 15, fontWeight: 600, cursor: "pointer" }}>{cta}</motion.button>
     </div>
   );
 }

@@ -1,10 +1,10 @@
 import { CopyButton } from "./copy-button";
-import { highlight } from "../lib/highlight";
+import { highlight, type Lang } from "../lib/highlight";
 
 export interface CodeBlockProps {
   code: string;
-  /** "tsx" (default) or "bash". Shown in the header and picks the highlighting. */
-  lang?: "tsx" | "bash";
+  /** Shown in the header and picks the highlighting. Default "tsx". */
+  lang?: Lang;
   /** Line numbers. Default: on when there are more than 3 lines. */
   lines?: boolean;
   className?: string;
@@ -16,9 +16,9 @@ export async function CodeBlock({ code, lang = "tsx", lines, className = "" }: C
   const numbers = lines ?? text.split("\n").length > 3;
   const html = await highlight(text, lang);
   return (
-    <figure className={`min-w-0 overflow-hidden rounded-2xl bg-surface ${className}`}>
+    <figure className={`min-w-0 overflow-hidden rounded-xl bg-surface ${className}`}>
       <figcaption className="flex items-center justify-between gap-3 py-2 pl-5 pr-2 text-sm text-mute">
-        <span>{lang === "bash" ? "Terminal" : "TSX"}</span>
+        <span>{lang === "bash" ? "Terminal" : lang.toUpperCase()}</span>
         <CopyButton text={code} />
       </figcaption>
       <div className={`code-block ${numbers ? "numbered" : ""}`} dangerouslySetInnerHTML={{ __html: html }} />

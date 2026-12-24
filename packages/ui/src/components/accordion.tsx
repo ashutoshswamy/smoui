@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FILL1, FILL2, SPRING } from "./tokens";
+import { EDGE, FILL1, FILL2, SPRING } from "./tokens";
 import { Icon } from "./icon";
+import { useCorner } from "./style-provider";
 
 export interface AccordionItem {
   id: string;
@@ -20,6 +21,7 @@ export interface AccordionProps {
 
 /** Stacked disclosures. The plus turns to a cross, the answer unfolds on a spring with a soft blur-in, and a single open item hands over to the next. */
 export function Accordion({ items, type = "single", defaultOpen = [], className }: AccordionProps) {
+  const cornerOf = useCorner();
   const [open, setOpen] = useState<string[]>(defaultOpen);
   const reduce = useReducedMotion();
   const uid = useId();
@@ -30,7 +32,7 @@ export function Accordion({ items, type = "single", defaultOpen = [], className 
       {items.map((it) => {
         const on = open.includes(it.id);
         return (
-          <motion.div key={it.id} layout={!reduce} transition={reduce ? { duration: 0 } : SPRING.soft} animate={{ backgroundColor: on ? "rgba(128,128,128,0.12)" : "rgba(128,128,128,0.05)" }} style={{ borderRadius: 20, overflow: "hidden", background: on ? FILL2 : FILL1 }}>
+          <motion.div key={it.id} layout={!reduce} transition={reduce ? { duration: 0 } : SPRING.soft} animate={{ backgroundColor: on ? "rgba(128,128,128,0.12)" : "rgba(128,128,128,0.05)" }} style={{ borderRadius: cornerOf(20), overflow: "hidden", background: on ? FILL2 : FILL1, boxShadow: EDGE }}>
             <h3 style={{ margin: 0 }}>
               <button type="button" aria-expanded={on} aria-controls={`${uid}-${it.id}`} onClick={() => toggle(it.id)} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 18px", border: 0, background: "transparent", color: "inherit", font: "inherit", fontSize: 15, fontWeight: 500, textAlign: "left", cursor: "pointer" }}>
                 {it.title}

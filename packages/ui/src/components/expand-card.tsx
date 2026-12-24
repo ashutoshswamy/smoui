@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { SPRING } from "./tokens";
+import { corner, SPRING } from "./tokens";
 import { Paths } from "./icon";
 import { ICONS } from "./icons";
 
@@ -19,7 +19,7 @@ export function ExpandCard({ title, summary, children, defaultOpen = false, clas
   const id = useId();
   const reduce = useReducedMotion();
   return (
-    <div className={className} style={{ borderRadius: 20, overflow: "hidden" }}>
+    <div className={className} style={{ borderRadius: corner(20), overflow: "hidden" }}>
       <motion.button
         type="button"
         aria-expanded={open}

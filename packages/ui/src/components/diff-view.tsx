@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { FILL1, FILL2, INK, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, FILL2, INK, INVERSE, MONO, NEGATIVE, ON_INVERSE, POSITIVE, SPRING } from "./tokens";
 import { useStretchTrack } from "./stretch";
 
 export interface DiffViewProps {
@@ -52,7 +52,7 @@ function Line({ row, n, i, go }: { row: Row; n?: number; i: number; go: boolean 
     <motion.div
       initial={reduce ? false : { opacity: 0, x: row.t === "same" ? 0 : row.t === "add" ? 10 : -10 }} animate={{ opacity: go ? 1 : 0, x: go ? 0 : 10 }}
       transition={{ ...SPRING.fade, delay: go ? Math.min(i, 18) * 0.03 : 0 }}
-      style={{ display: "flex", background: c ? tint(c, 12) : "transparent", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 12.5, lineHeight: "22px" }}
+      style={{ display: "flex", background: c ? tint(c, 12) : "transparent", fontFamily: MONO, fontSize: 12.5, lineHeight: "22px" }}
     >
       <span aria-hidden style={{ width: 34, textAlign: "right", paddingRight: 8, opacity: 0.4, flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>{n ?? ""}</span>
       <span aria-hidden style={{ width: 16, color: c, fontWeight: 700, flexShrink: 0 }}>{row.t === "add" ? "+" : row.t === "del" ? "−" : ""}</span>
@@ -75,13 +75,13 @@ export function DiffView({ before, after, beforeLabel = "Before", afterLabel = "
   const left = numbered.filter((x) => x.r.t !== "add"), right = numbered.filter((x) => x.r.t !== "del");
 
   return (
-    <div ref={ref} className={className} style={{ width: "100%", borderRadius: 22, background: FILL1, overflow: "hidden" }}>
+    <div ref={ref} className={className} style={{ width: "100%", borderRadius: corner(22), background: FILL1, boxShadow: EDGE, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 12px 10px 16px", background: FILL2 }}>
         <span style={{ fontSize: 13, fontVariantNumeric: "tabular-nums" }}><b style={{ color: POSITIVE }}>+{adds}</b> <b style={{ color: NEGATIVE }}>−{dels}</b></span>
-        <div ref={track.container} role="group" aria-label="View" style={{ position: "relative", display: "flex", padding: 3, borderRadius: 999, background: FILL1 }}>
-          <motion.span aria-hidden style={{ ...track.style, top: 3, bottom: 3, borderRadius: 999, background: INVERSE }} />
+        <div ref={track.container} role="group" aria-label="View" style={{ position: "relative", display: "flex", padding: 3, borderRadius: corner(999), background: FILL1, boxShadow: EDGE }}>
+          <motion.span aria-hidden style={{ ...track.style, top: 3, bottom: 3, borderRadius: corner(999), background: INVERSE }} />
           {(["unified", "split"] as const).map((m, i) => (
-            <button key={m} ref={track.item(i)} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} style={{ position: "relative", border: 0, background: "transparent", color: mode === m ? ON_INVERSE : INK, font: "inherit", fontSize: 12.5, fontWeight: 600, padding: "5px 12px", borderRadius: 999, cursor: "pointer", transition: "color .2s", textTransform: "capitalize" }}>{m}</button>
+            <button key={m} ref={track.item(i)} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} style={{ position: "relative", border: 0, background: "transparent", color: mode === m ? ON_INVERSE : INK, font: "inherit", fontSize: 12.5, fontWeight: 600, padding: "5px 12px", borderRadius: corner(999), cursor: "pointer", transition: "color .2s", textTransform: "capitalize" }}>{m}</button>
           ))}
         </div>
       </div>

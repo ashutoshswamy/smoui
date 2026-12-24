@@ -3,7 +3,8 @@ import type { KeyboardEvent } from "react";
 import { motion, useMotionValue, useReducedMotion } from "motion/react";
 import { Avatar } from "./avatar";
 import { Icon } from "./icon";
-import { ACCENT, FILL1, FILL2, FILL3, NEGATIVE, ON_ACCENT, SPRING, SURFACE } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL2, FILL3, LIFT, NEGATIVE, ON_ACCENT, SPRING, SURFACE } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface KanbanCard {
   id: string;
@@ -57,7 +58,7 @@ function Body({ card }: { card: KanbanCard }) {
       {(tags.length > 0 || card.priority) && (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10 }}>
           <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            {tags.slice(0, 2).map((t) => <span key={t} style={{ padding: "3px 10px", borderRadius: 999, background: FILL2, fontSize: 12, fontWeight: 600 }}>{t}</span>)}
+            {tags.slice(0, 2).map((t) => <span key={t} style={{ padding: "3px 10px", borderRadius: corner(999), background: FILL2, boxShadow: EDGE, fontSize: 12, fontWeight: 600 }}>{t}</span>)}
           </span>
           {card.priority && <Priority level={card.priority} />}
         </div>
@@ -69,8 +70,8 @@ function Body({ card }: { card: KanbanCard }) {
           <span style={{ fontSize: 12, fontWeight: 600, opacity: 0.6 }}>{card.due ?? ""}</span>
           {people.length > 0 && (
             <span role="img" aria-label={`Assigned to ${people.join(", ")}`} style={{ display: "inline-flex", alignItems: "center" }}>
-              {people.slice(0, 3).map((n, i) => <span key={n} style={{ display: "block", lineHeight: 0, marginLeft: i ? -8 : 0, borderRadius: 999, boxShadow: `0 0 0 2px ${SURFACE}` }}><Avatar name={n} size={24} /></span>)}
-              {people.length > 3 && <span style={{ marginLeft: -8, display: "grid", placeItems: "center", minWidth: 24, height: 24, padding: "0 5px", boxSizing: "border-box", borderRadius: 999, background: FILL3, boxShadow: `0 0 0 2px ${SURFACE}`, fontSize: 11, fontWeight: 600 }}>+{people.length - 3}</span>}
+              {people.slice(0, 3).map((n, i) => <span key={n} style={{ display: "block", lineHeight: 0, marginLeft: i ? -8 : 0, borderRadius: corner(999), boxShadow: `0 0 0 2px ${SURFACE}` }}><Avatar name={n} size={24} /></span>)}
+              {people.length > 3 && <span style={{ marginLeft: -8, display: "grid", placeItems: "center", minWidth: 24, height: 24, padding: "0 5px", boxSizing: "border-box", borderRadius: corner(999), background: FILL3, boxShadow: `0 0 0 2px ${SURFACE}`, fontSize: 11, fontWeight: 600 }}>+{people.length - 3}</span>}
             </span>
           )}
         </div>
@@ -88,6 +89,7 @@ function Card({ card, col, dragging, onStart, onMove, onDrop, onKey }: {
   onDrop: (id: string, from: string, x: number, y: number) => void;
   onKey: (e: KeyboardEvent<HTMLElement>, id: string, from: string) => void;
 }) {
+  const cornerOf = useCorner();
   const reduce = useReducedMotion();
   const x = useMotionValue(0), y = useMotionValue(0);
   const ref = useRef<HTMLDivElement>(null);
@@ -110,7 +112,7 @@ function Card({ card, col, dragging, onStart, onMove, onDrop, onKey }: {
       onDragEnd={(_, i) => { onDrop(card.id, col, i.point.x, i.point.y); x.set(0); y.set(0); }}
       transition={reduce ? { duration: 0 } : SPRING.soft}
       initial={false}
-      style={{ x, y, position: "relative", zIndex: dragging ? 5 : 1, padding: 16, borderRadius: 20, background: SURFACE, cursor: "grab", touchAction: "none", userSelect: "none" }}
+      style={{ x, y, position: "relative", zIndex: dragging ? 5 : 1, padding: 16, borderRadius: cornerOf(20), background: SURFACE, cursor: "grab", touchAction: "none", userSelect: "none" }}
     >
       <Body card={card} />
     </motion.div>
@@ -120,17 +122,17 @@ function Card({ card, col, dragging, onStart, onMove, onDrop, onKey }: {
 /** A slot where the dragged card will land: opens on a spring so the cards below make room. */
 function Slot({ h }: { h: number }) {
   const reduce = useReducedMotion();
-  return <motion.div aria-hidden initial={reduce ? false : { height: 0, opacity: 0 }} animate={{ height: h, opacity: 1 }} transition={reduce ? { duration: 0 } : SPRING.settle} style={{ borderRadius: 20, background: FILL2 }} />;
+  return <motion.div aria-hidden initial={reduce ? false : { height: 0, opacity: 0 }} animate={{ height: h, opacity: 1 }} transition={reduce ? { duration: 0 } : SPRING.settle} style={{ borderRadius: corner(20), background: FILL2 }} />;
 }
 
 function Composer({ onAdd, onClose }: { onAdd: (title: string) => void; onClose: () => void }) {
   const [v, setV] = useState("");
   return (
     <form onSubmit={(e) => { e.preventDefault(); if (v.trim()) onAdd(v.trim()); setV(""); }} style={{ display: "grid", gap: 8, marginTop: 4 }}>
-      <input autoFocus value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }} placeholder="What needs doing?" aria-label="New card title" style={{ border: 0, borderRadius: 16, padding: "12px 14px", background: SURFACE, color: "inherit", font: "inherit", fontSize: 14, outline: "none" }} />
+      <input autoFocus value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }} placeholder="What needs doing?" aria-label="New card title" style={{ border: 0, borderRadius: corner(16), padding: "12px 14px", background: SURFACE, boxShadow: EDGE, color: "inherit", font: "inherit", fontSize: 14, outline: "none" }} />
       <div style={{ display: "flex", gap: 8 }}>
-        <button type="submit" style={{ border: 0, borderRadius: 999, padding: "8px 16px", background: ACCENT, color: ON_ACCENT, font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Add card</button>
-        <button type="button" onClick={onClose} style={{ border: 0, borderRadius: 999, padding: "8px 14px", background: "transparent", color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer", opacity: 0.7 }}>Cancel</button>
+        <button type="submit" style={{ border: 0, borderRadius: corner(999), padding: "8px 16px", background: ACCENT, boxShadow: LIFT, color: ON_ACCENT, font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Add card</button>
+        <button type="button" onClick={onClose} style={{ border: 0, borderRadius: corner(999), padding: "8px 14px", background: "transparent", color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer", opacity: 0.7 }}>Cancel</button>
       </div>
     </form>
   );
@@ -256,11 +258,11 @@ export function Kanban({ columns: initial, onChange, addable, className }: Kanba
             key={c.id}
             ref={(el) => { refs.current[c.id] = el; }}
             aria-label={c.title}
-            style={{ position: "relative", borderRadius: 28, padding: 12, background: active ? FILL3 : FILL1, transition: reduce ? undefined : "background-color .25s", minHeight: 200, display: "flex", flexDirection: "column" }}
+            style={{ position: "relative", borderRadius: corner(28), padding: 12, background: active ? FILL3 : FILL1, boxShadow: EDGE, transition: reduce ? undefined : "background-color .25s", minHeight: 200, display: "flex", flexDirection: "column" }}
           >
             <h3 style={{ margin: "4px 6px 14px", fontSize: 15, fontWeight: 600, letterSpacing: "-0.01em", display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.title}</span>
-              <span aria-label={c.limit !== undefined ? `${c.cards.length} of ${c.limit} cards${over ? ", over the limit" : ""}` : `${c.cards.length} cards`} style={{ minWidth: 26, padding: "2px 9px", borderRadius: 999, background: over ? `color-mix(in srgb, ${NEGATIVE} 18%, transparent)` : FILL2, color: over ? `color-mix(in srgb, ${NEGATIVE} 72%, CanvasText)` : "inherit", fontSize: 12, fontWeight: 600, textAlign: "center", fontVariantNumeric: "tabular-nums", transition: "background-color .2s, color .2s" }}>
+              <span aria-label={c.limit !== undefined ? `${c.cards.length} of ${c.limit} cards${over ? ", over the limit" : ""}` : `${c.cards.length} cards`} style={{ minWidth: 26, padding: "2px 9px", borderRadius: corner(999), background: over ? `color-mix(in srgb, ${NEGATIVE} 18%, transparent)` : FILL2, boxShadow: EDGE, color: over ? `color-mix(in srgb, ${NEGATIVE} 72%, CanvasText)` : "inherit", fontSize: 12, fontWeight: 600, textAlign: "center", fontVariantNumeric: "tabular-nums", transition: "background-color .2s, color .2s" }}>
                 {c.limit !== undefined ? `${c.cards.length} / ${c.limit}` : c.cards.length}
               </span>
             </h3>
@@ -278,7 +280,7 @@ export function Kanban({ columns: initial, onChange, addable, className }: Kanba
               )}
               {c.cards.length === 0 && !active && adding !== c.id && <p style={{ margin: "auto", padding: 16, fontSize: 13, opacity: 0.45, textAlign: "center" }}>Drop a card here</p>}
               {addable && (adding === c.id ? <Composer onAdd={(t) => add(c.id, t)} onClose={() => setAdding(null)} /> : (
-                <button type="button" onClick={() => setAdding(c.id)} style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 2, border: 0, borderRadius: 16, padding: "10px 12px", background: "transparent", color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", opacity: 0.6, textAlign: "left" }}>
+                <button type="button" onClick={() => setAdding(c.id)} style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 2, border: 0, borderRadius: corner(16), padding: "10px 12px", background: "transparent", color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", opacity: 0.6, textAlign: "left" }}>
                   <Icon name="plus" size={16} strokeWidth={2.2} /> Add card
                 </button>
               ))}

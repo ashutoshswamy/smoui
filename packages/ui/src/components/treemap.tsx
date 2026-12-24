@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { INK, INVERSE, ON_ACCENT, ON_INVERSE, SPRING, tone } from "./tokens";
+import { corner, INK, INVERSE, ON_ACCENT, ON_INVERSE, SPRING, tone } from "./tokens";
 import type { ChartPoint } from "./area-chart";
 import { fmtWith } from "./size";
 
@@ -87,7 +87,7 @@ export function Treemap({ data, height = 260, format: fmt, prefix, suffix, label
             key="tip"
             initial={{ opacity: 0, y: 6, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }}
             transition={{ default: SPRING.pop, opacity: { duration: 0.15 } }}
-            style={{ position: "absolute", zIndex: 5, pointerEvents: "none", left: Math.min(Math.max(hr.x + hr.w / 2, 70), W - 70), top: hr.y + 8, x: "-50%", padding: "6px 10px", borderRadius: 10, background: INVERSE, color: ON_INVERSE, fontSize: 12, whiteSpace: "nowrap", display: "grid", gap: 1, textAlign: "center" }}
+            style={{ position: "absolute", zIndex: 5, pointerEvents: "none", left: Math.min(Math.max(hr.x + hr.w / 2, 70), W - 70), top: hr.y + 8, x: "-50%", padding: "6px 10px", borderRadius: corner(10), background: INVERSE, color: ON_INVERSE, fontSize: 12, whiteSpace: "nowrap", display: "grid", gap: 1, textAlign: "center" }}
           >
             <b>{data[hover].label}</b>
             <span style={{ opacity: 0.8, fontVariantNumeric: "tabular-nums" }}>{format(data[hover].value)} · {Math.round((data[hover].value / total) * 100)}%</span>

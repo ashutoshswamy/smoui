@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
-import { FILL2, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { corner, EDGE, FILL2, INVERSE, LIFT, ON_INVERSE, SPRING } from "./tokens";
 import { Icon } from "./icon";
 import { useStretchTrack } from "./stretch";
 import { useWidth } from "./size";
@@ -64,12 +64,12 @@ export function Carousel({ items, slideWidth = 240, gap = 14, onChange, classNam
         </motion.div>
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, marginTop: 14 }}>
-        <motion.button type="button" aria-label="Previous slide" disabled={idx === 0} onClick={() => go(idx - 1)} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ display: "grid", placeItems: "center", width: 36, height: 36, border: 0, borderRadius: 999, background: FILL2, color: "inherit", cursor: "pointer", opacity: idx === 0 ? 0.35 : 1 }}><Icon name="chevronLeft" size={18} strokeWidth={2} /></motion.button>
+        <motion.button type="button" aria-label="Previous slide" disabled={idx === 0} onClick={() => go(idx - 1)} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ display: "grid", placeItems: "center", width: 36, height: 36, border: 0, borderRadius: corner(999), background: FILL2, boxShadow: EDGE, color: "inherit", cursor: "pointer", opacity: idx === 0 ? 0.35 : 1 }}><Icon name="chevronLeft" size={18} strokeWidth={2} /></motion.button>
         <div ref={dots.container} style={{ position: "relative", display: "flex", gap: 8, padding: "0 2px" }}>
           <motion.span aria-hidden style={{ ...dots.style, borderRadius: 999, background: INVERSE }} />
           {items.map((_, i) => <button key={i} ref={dots.item(i)} type="button" aria-label={`Go to slide ${i + 1}`} aria-current={i === idx} onClick={() => go(i)} style={{ position: "relative", width: 8, height: 8, padding: 0, border: 0, borderRadius: 999, background: FILL2, cursor: "pointer" }} />)}
         </div>
-        <motion.button type="button" aria-label="Next slide" disabled={idx === n - 1} onClick={() => go(idx + 1)} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ display: "grid", placeItems: "center", width: 36, height: 36, border: 0, borderRadius: 999, background: INVERSE, color: ON_INVERSE, cursor: "pointer", opacity: idx === n - 1 ? 0.35 : 1 }}><Icon name="chevronRight" size={18} strokeWidth={2} /></motion.button>
+        <motion.button type="button" aria-label="Next slide" disabled={idx === n - 1} onClick={() => go(idx + 1)} whileTap={{ scale: 0.88 }} transition={SPRING.pop} style={{ display: "grid", placeItems: "center", width: 36, height: 36, border: 0, borderRadius: corner(999), background: INVERSE, boxShadow: LIFT, color: ON_INVERSE, cursor: "pointer", opacity: idx === n - 1 ? 0.35 : 1 }}><Icon name="chevronRight" size={18} strokeWidth={2} /></motion.button>
       </div>
     </div>
   );

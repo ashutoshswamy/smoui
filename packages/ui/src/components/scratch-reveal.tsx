@@ -44,7 +44,7 @@ export function ScratchReveal({ children, label = "Scratch to reveal", colors = 
       ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
       // fine speckle so the foil reads as a surface, not a flat fill
       for (let i = 0; i < r.width * r.height / 40; i++) { ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.12})`; ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 1.5, 1.5); }
-      ctx.fillStyle = "rgba(20,24,40,0.55)"; ctx.font = "600 15px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(20,24,40,0.55)"; ctx.font = `600 15px ${getComputedStyle(c).fontFamily}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(label, r.width / 2, r.height / 2);
     };
     paint();

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, INVERSE, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, FADE_BLUR, INVERSE, ON_INVERSE, SPRING } from "./tokens";
 import type { ChartPoint } from "./area-chart";
 import { fmtWith } from "./size";
 
@@ -51,14 +51,14 @@ export function BarChart({ data, height = 180, format: fmt, prefix, suffix, high
               initial={reduce ? false : { scaleY: 0 }}
               animate={{ scaleY: inView ? 1 : 0, opacity: on === i ? 1 : 0.28 }}
               transition={{ scaleY: { ...SPRING.settle, delay: i * 0.05 }, opacity: { duration: 0.2 } }}
-              style={{ width: "100%", height: `${(d.value / max) * height}px`, borderRadius: "10px 10px 6px 6px", background: ACCENT, transformOrigin: "50% 100%" }}
+              style={{ width: "100%", height: `${(d.value / max) * height}px`, borderRadius: `${corner(10)} ${corner(10)} ${corner(6)} ${corner(6)}`, background: ACCENT, transformOrigin: "50% 100%" }}
             />
             <AnimatePresence>
               {on === i && (
                 <motion.span
                   initial={{ opacity: 0, y: 6, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, scale: 0.85, transition: { duration: 0.1 } }}
                   transition={{ default: SPRING.pop, opacity: { duration: 0.15 } }}
-                  style={{ position: "absolute", left: "50%", bottom: (d.value / max) * height + 8, x: "-50%", padding: "4px 8px", borderRadius: 8, background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", pointerEvents: "none" }}
+                  style={{ position: "absolute", left: "50%", bottom: (d.value / max) * height + 8, x: "-50%", padding: "4px 8px", borderRadius: corner(8), background: INVERSE, color: ON_INVERSE, fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", pointerEvents: "none" }}
                 >
                   {format(d.value)}
                 </motion.span>

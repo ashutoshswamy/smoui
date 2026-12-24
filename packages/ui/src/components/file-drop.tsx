@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { Paths } from "./icon";
 import { ICONS } from "./icons";
-import { FADE_BLUR, FILL1, FILL2, FILL3, INVERSE, POSITIVE, SPRING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL1, FILL2, FILL3, INVERSE, POSITIVE, SPRING } from "./tokens";
 
 export interface FileDropProps {
   /** Called with the chosen file. Return a promise to drive the ring from `onProgress`; without it, progress is simulated. */
@@ -102,7 +102,7 @@ export function FileDrop({ onFile, accept, maxSize, hint = "Drop a file here or 
       onDragOver={(e) => e.preventDefault()}
       onDragLeave={() => { if (--depth.current <= 0) { depth.current = 0; setOver(false); } }}
       onDrop={(e) => { e.preventDefault(); depth.current = 0; setOver(false); take(e.dataTransfer.files[0]); }}
-      style={{ position: "relative", width: "100%", maxWidth: 296, height: 216, borderRadius: 28, background: FILL1, overflow: "hidden", cursor: "pointer", outlineOffset: 3 }}
+      style={{ position: "relative", width: "100%", maxWidth: 296, height: 216, borderRadius: corner(28), background: FILL1, boxShadow: EDGE, overflow: "hidden", cursor: "pointer", outlineOffset: 3 }}
     >
       <motion.span aria-hidden initial={false} animate={{ opacity: awake ? 1 : 0 }} transition={{ duration: 0.2 }} style={{ position: "absolute", inset: 0, background: FILL2, pointerEvents: "none" }} />
       <motion.div
@@ -110,7 +110,7 @@ export function FileDrop({ onFile, accept, maxSize, hint = "Drop a file here or 
         transition={SPRING.pop}
         style={{ position: "absolute", left: "50%", top: 38, width: 72, height: 72, marginLeft: -36, borderRadius: 999, background: FILL2 }}
       >
-        <motion.span aria-hidden initial={false} animate={{ scale: ok ? 1 : 0 }} transition={SPRING.settle} style={{ position: "absolute", inset: 0, borderRadius: 999, background: POSITIVE }} />
+        <motion.span aria-hidden initial={false} animate={{ scale: ok ? 1 : 0 }} transition={SPRING.settle} style={{ position: "absolute", inset: 0, borderRadius: corner(999), background: POSITIVE }} />
         <motion.svg viewBox="0 0 72 72" fill="none" strokeWidth="3" strokeLinecap="round" aria-hidden initial={false} animate={{ opacity: ring ? 1 : 0 }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", rotate: -90 }}>
           <circle cx="36" cy="36" r="33" stroke={FILL3} />
           <motion.circle cx="36" cy="36" r="33" stroke={INVERSE} strokeDasharray={C} style={{ strokeDashoffset: dash }} />

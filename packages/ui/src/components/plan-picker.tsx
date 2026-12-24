@@ -1,7 +1,8 @@
 import { useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
-import { ACCENT, FILL1, ON_ACCENT, SPRING, SURFACE, tone } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, ON_ACCENT, SPRING, SURFACE, tone } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface Plan {
   id: string;
@@ -27,6 +28,7 @@ export interface PlanPickerProps {
 
 /** Plans as a radio list. One tinted block glides to the chosen plan on a spring, the radio fills with a pop, and arrow keys move the choice. */
 export function PlanPicker({ plans, value, defaultValue, onChange, currency = "$", period = "/mo", label = "Choose a plan", className }: PlanPickerProps) {
+  const cornerOf = useCorner();
   const [inner, setInner] = useState(defaultValue ?? plans[0]?.id);
   const sel = value ?? inner;
   const id = useId();
@@ -42,16 +44,16 @@ export function PlanPicker({ plans, value, defaultValue, onChange, currency = "$
           <button
             key={p.id} id={`${id}-${p.id}`} type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1}
             onClick={() => pick(p.id)} onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); move(i, 1); } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); move(i, -1); } }}
-            style={{ position: "relative", display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", border: 0, borderRadius: 20, background: FILL1, color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer" }}
+            style={{ position: "relative", display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", border: 0, borderRadius: corner(20), background: FILL1, boxShadow: EDGE, color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer" }}
           >
-            {on && <motion.span layoutId={`${id}-hl`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: 20, background: tone(14) }} />}
+            {on && <motion.span layoutId={`${id}-hl`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(20), background: tone(14) }} />}
             <span aria-hidden style={{ position: "relative", width: 24, height: 24, borderRadius: 99, background: on ? ACCENT : SURFACE, display: "grid", placeItems: "center", color: ON_ACCENT, flexShrink: 0, transition: "background .2s" }}>
               <motion.span animate={{ scale: on ? 1 : 0, opacity: on ? 1 : 0 }} transition={SPRING.pop} style={{ display: "grid" }}><Icon name="check" size={14} strokeWidth={3} /></motion.span>
             </span>
             <span style={{ position: "relative", flex: 1, minWidth: 0 }}>
               <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 600 }}>
                 {p.name}
-                {p.badge && <span style={{ padding: "2px 9px", borderRadius: 999, background: SURFACE, fontSize: 11.5, fontWeight: 600 }}>{p.badge}</span>}
+                {p.badge && <span style={{ padding: "2px 9px", borderRadius: corner(999), background: SURFACE, boxShadow: EDGE, fontSize: 11.5, fontWeight: 600 }}>{p.badge}</span>}
               </span>
               {p.description && <span style={{ display: "block", fontSize: 13, opacity: 0.6, marginTop: 2 }}>{p.description}</span>}
             </span>

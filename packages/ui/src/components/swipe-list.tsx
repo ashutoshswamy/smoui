@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { Avatar } from "./avatar";
 import { Icon } from "./icon";
-import { ACCENT, FILL1, FILL2, INVERSE, NEGATIVE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, FILL2, INVERSE, LIFT, NEGATIVE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
+import { useCorner } from "./style-provider";
 
 export interface SwipeItem {
   id: string;
@@ -21,6 +22,7 @@ export interface SwipeListProps {
 const REVEAL = 140;
 
 function Row({ item, onAct }: { item: SwipeItem; onAct: (a: "archive" | "delete") => void }) {
+  const cornerOf = useCorner();
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const archive = useTransform(x, [0, 90], [0, 1]);
@@ -30,7 +32,7 @@ function Row({ item, onAct }: { item: SwipeItem; onAct: (a: "archive" | "delete"
   const fire = (a: "archive" | "delete") => { animate(x, a === "archive" ? 520 : -520, { duration: reduce ? 0 : 0.22 }).then(() => onAct(a)); };
 
   return (
-    <motion.li layout={!reduce} exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0, marginBottom: 0, transition: { duration: 0.25 } }} style={{ position: "relative", listStyle: "none", marginBottom: 6, borderRadius: 18, overflow: "hidden" }}>
+    <motion.li layout={!reduce} exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0, marginBottom: 0, transition: { duration: 0.25 } }} style={{ position: "relative", listStyle: "none", marginBottom: 6, borderRadius: cornerOf(18), overflow: "hidden" }}>
       <motion.div aria-hidden style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 20px", background: FILL2 }}>
         <motion.span style={{ opacity: archive, display: "inline-flex", alignItems: "center", gap: 6, color: ACCENT, fontSize: 13, fontWeight: 600 }}><Icon name="check" size={18} strokeWidth={2.4} />Archive</motion.span>
         <motion.span style={{ opacity: del, display: "inline-flex", alignItems: "center", gap: 6, color: NEGATIVE, fontSize: 13, fontWeight: 600 }}>Delete<Icon name="xMark" size={18} strokeWidth={2.4} /></motion.span>
@@ -44,7 +46,7 @@ function Row({ item, onAct }: { item: SwipeItem; onAct: (a: "archive" | "delete"
         tabIndex={0}
         onKeyDown={(e) => { if (e.key === "Delete" || e.key === "Backspace") fire("delete"); else if (e.key === "e" || e.key === "E") fire("archive"); }}
         aria-label={`${item.title}. Press E to archive, Delete to remove.`}
-        style={{ x, position: "relative", display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: "var(--smoui-surface, color-mix(in srgb, Canvas 90%, CanvasText))", borderRadius: 18, cursor: "grab", touchAction: "pan-y", userSelect: "none" }}
+        style={{ x, position: "relative", display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", background: "var(--smoui-surface, color-mix(in srgb, Canvas 90%, CanvasText))", borderRadius: corner(18), cursor: "grab", touchAction: "pan-y", userSelect: "none" }}
       >
         <Avatar name={item.title} size={38} />
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -80,14 +82,14 @@ export function SwipeList({ items: initial, onAction, className }: SwipeListProp
           {items.map((it) => <Row key={it.id} item={it} onAct={(a) => act(it.id, a)} />)}
         </AnimatePresence>
       </ul>
-      {items.length === 0 && <div style={{ padding: 24, textAlign: "center", fontSize: 14, opacity: 0.55, background: FILL1, borderRadius: 18 }}>All clear.</div>}
+      {items.length === 0 && <div style={{ padding: 24, textAlign: "center", fontSize: 14, opacity: 0.55, background: FILL1, boxShadow: EDGE, borderRadius: corner(18) }}>All clear.</div>}
       <div style={{ minHeight: 48, marginTop: 8, display: "flex", justifyContent: "center" }}>
         <AnimatePresence>
           {undo && (
             <motion.div key="undo" initial={reduce ? false : { opacity: 0, y: 12, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.95 }} transition={SPRING.settle}
-              style={{ display: "inline-flex", alignItems: "center", gap: 12, padding: "8px 8px 8px 16px", borderRadius: 999, background: INVERSE, color: ON_INVERSE, fontSize: 13.5 }}>
+              style={{ display: "inline-flex", alignItems: "center", gap: 12, padding: "8px 8px 8px 16px", borderRadius: corner(999), background: INVERSE, color: ON_INVERSE, fontSize: 13.5 }}>
               <span>{undo.action === "archive" ? "Archived" : "Deleted"} “{undo.item.title}”</span>
-              <button type="button" onClick={restore} style={{ border: 0, borderRadius: 999, padding: "6px 12px", background: ACCENT, color: ON_ACCENT, font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Undo</button>
+              <button type="button" onClick={restore} style={{ border: 0, borderRadius: corner(999), padding: "6px 12px", background: ACCENT, boxShadow: LIFT, color: ON_ACCENT, font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Undo</button>
             </motion.div>
           )}
         </AnimatePresence>

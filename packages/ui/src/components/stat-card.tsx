@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Counter } from "./counter";
 import { Sparkline } from "./sparkline";
-import { ACCENT, FILL1, NEGATIVE, POSITIVE, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL1, NEGATIVE, POSITIVE, SPRING } from "./tokens";
 import { Paths } from "./icon";
 
 export interface StatCardProps {
@@ -36,7 +36,7 @@ export function StatCard({ label, value, prefix, suffix, decimals, delta, data, 
       className={className}
       whileHover={reduce ? undefined : { scale: 1.02 }}
       transition={SPRING.settle}
-      style={{ display: "flex", flexDirection: "column", gap: 10, padding: 20, borderRadius: 24, background: FILL1, minWidth: 180, position: "relative", overflow: "hidden" }}
+      style={{ display: "flex", flexDirection: "column", gap: 10, padding: 20, borderRadius: corner(24), background: FILL1, boxShadow: EDGE, minWidth: 180, position: "relative", overflow: "hidden" }}
     >
       <AnimatePresence>{!reduce && flash > 0 && <motion.span key={flash} aria-hidden initial={{ opacity: 0 }} animate={{ opacity: [0, 0.18, 0] }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} style={{ position: "absolute", inset: 0, background: ACCENT, pointerEvents: "none", borderRadius: "inherit" }} />}</AnimatePresence>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
@@ -44,7 +44,7 @@ export function StatCard({ label, value, prefix, suffix, decimals, delta, data, 
         {delta !== undefined && (
           <span
             aria-label={`${up ? "Up" : "Down"} ${Math.abs(delta)} percent`}
-            style={{ display: "inline-flex", alignItems: "center", gap: 3, height: 22, padding: "0 8px 0 6px", borderRadius: 999, fontSize: 12, fontWeight: 600, color: c, background: `color-mix(in srgb, ${c} 14%, transparent)` }}
+            style={{ display: "inline-flex", alignItems: "center", gap: 3, height: 22, padding: "0 8px 0 6px", borderRadius: corner(999), fontSize: 12, fontWeight: 600, color: c, background: `color-mix(in srgb, ${c} 14%, transparent)` }}
           >
             <motion.svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" animate={{ rotate: up ? 0 : 180 }} transition={SPRING.pop}>
               <Paths name="arrowUp" />

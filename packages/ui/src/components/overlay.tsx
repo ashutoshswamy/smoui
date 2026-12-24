@@ -1,10 +1,13 @@
-import type { ReactNode, RefObject } from "react";
-import { useEffect, useLayoutEffect, useState } from "react";
+import type { CSSProperties, ReactNode, RefObject } from "react";
+import { useContext, useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { StyleContext } from "./style-provider";
+import { styleVars } from "./styles";
 import { INK } from "./tokens";
 
-/** Renders into document.body and carries over the nearest data-theme of its anchor, so previews keep their theme override. Internal. */
+/** Renders into document.body and carries over the nearest data-theme of its anchor, so previews keep their theme override, along with the StyleProvider's variables. Internal. */
 export function Portal({ anchor, children, z = 1000 }: { anchor?: RefObject<HTMLElement | null>; children: ReactNode; z?: number }) {
+  const look = useContext(StyleContext);
   const [theme, setTheme] = useState<string | undefined>(undefined);
   const [ready, setReady] = useState(false);
   useLayoutEffect(() => {
@@ -12,7 +15,7 @@ export function Portal({ anchor, children, z = 1000 }: { anchor?: RefObject<HTML
     setReady(true);
   }, [anchor]);
   if (!ready) return null;
-  return createPortal(<div data-theme={theme} style={{ position: "fixed", inset: 0, zIndex: z, color: INK, colorScheme: theme === "dark" ? "dark" : theme === "light" ? "light" : undefined, pointerEvents: "none" }}>{children}</div>, document.body);
+  return createPortal(<div data-theme={theme} style={{ ...(look && styleVars(look)), position: "fixed", inset: 0, zIndex: z, color: INK, colorScheme: theme === "dark" ? "dark" : theme === "light" ? "light" : undefined, pointerEvents: "none" } as CSSProperties}>{children}</div>, document.body);
 }
 
 const FOCUSABLE = 'a[href],button:not([disabled]),textarea,input,select,[tabindex]:not([tabindex="-1"])';

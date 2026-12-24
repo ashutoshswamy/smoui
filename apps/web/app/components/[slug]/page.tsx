@@ -2,13 +2,16 @@ import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon, CodeBracketIcon } from "@heroicons/react/24/outline";
 import { notFound } from "next/navigation";
 import { CodeBlock } from "../../../components/code-block";
-import { DemoStage, SiteThemeSwitch } from "../../../components/theme-switch";
+import { DemoStage } from "../../../components/theme-switch";
+import { DocsShell } from "../../../components/docs-shell";
 import { FitStage } from "../../../components/fit-stage";
-import { Logo } from "../../../components/logo";
-import { SiteFooter } from "../../../components/site-footer";
+import { InstallTabs } from "../../../components/install-tabs";
+import { StylePicker } from "../../../components/style-picker";
+import { Tabbed } from "../../../components/tabbed";
+import { componentFile } from "../../../lib/shadcn";
 import { JsonLd } from "../../../components/json-ld";
 import { registry, sortedRegistry } from "../../../lib/registry";
-import { GITHUB_URL, NPM_URL, SITE_URL, clip } from "../../../lib/site";
+import { GITHUB_URL, NPM_URL, SITE_NAME, SITE_URL, clip } from "../../../lib/site";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => registry.map((c) => ({ slug: c.slug }));
@@ -20,11 +23,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${c.name}: animated React component`;
   const description = clip(`${c.description} Live demo, install, usage and props.`);
   const url = `/components/${c.slug}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { type: "article", url, title, description }, twitter: { title, description } };
+  return { title, description, alternates: { canonical: url }, openGraph: { type: "article", siteName: SITE_NAME, locale: "en_US", url, title, description }, twitter: { card: "summary_large_image", title, description } };
 }
 
-const sections = ["About", "Install", "Usage", "Props"] as const;
-const h2 = "scroll-mt-8 text-2xl font-semibold tracking-tight";
+const TOC = [{ id: "preview", name: "Preview" }, { id: "install", name: "Installation" }, { id: "props", name: "Props" }] as const;
+const h2 = "scroll-mt-20 text-xl font-semibold";
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -44,114 +47,70 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ],
   };
 
-  return (
-    <>
-    <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-10">
-      <JsonLd data={schema} />
-      <div className="flex items-center justify-between">
-        <div className="flex min-w-0 items-center gap-5">
-          <Link href="/" aria-label="smoui home" className="text-lg"><Logo size={26} /></Link>
-          <Link href="/components" className="inline-flex items-center gap-1.5 text-sm text-mute hover:text-ink"><ArrowLeftIcon width={16} height={16} />All components</Link>
-        </div>
-        <SiteThemeSwitch />
-      </div>
+  const file = componentFile(c);
 
-      <header className="mt-10 grid gap-x-12 gap-y-4 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-end">
-        <h1 className="min-w-0 break-words text-5xl font-semibold tracking-tighter md:text-7xl">{c.name}</h1>
-        <div className="space-y-5">
-          <p className="text-lg leading-snug text-mute">{c.description} <span className="text-ink">{c.category}.</span></p>
-          <Link href={`/components/${c.slug}/playground`} className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"><CodeBracketIcon width={16} height={16} />Open playground</Link>
+  return (
+    <DocsShell current="components" toc={TOC}>
+      <JsonLd data={schema} />
+      <header>
+        <p className="text-sm text-mute"><Link href={`/components?c=${encodeURIComponent(c.category)}`} className="hover:text-ink">{c.category}</Link></p>
+        <h1 className="mt-1 break-words text-4xl font-semibold">{c.name}</h1>
+        <p className="mt-3 max-w-[65ch] text-mute">{c.description}</p>
+        <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium">
+          <Link href={`/components/${c.slug}/playground`} className="inline-flex items-center gap-2 rounded-lg bg-ink px-3.5 py-2 text-bg transition-opacity hover:opacity-85"><CodeBracketIcon width={16} height={16} />Playground</Link>
+          <a href={`${GITHUB_URL}/blob/main/packages/ui/src/components/${file}.tsx`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-surface px-3.5 py-2 transition-colors hover:bg-line">Source</a>
         </div>
       </header>
 
-      {/* ponytail: the stage is the page; it takes the full container before any text below */}
-      <section aria-label="Live preview" className="mt-8 overflow-hidden rounded-[28px] md:mt-10">
-        <DemoStage className="flex min-h-80 items-center justify-center p-6 md:min-h-[30rem] md:p-12"><FitStage>{c.demo}</FitStage></DemoStage>
+      <section id="preview" aria-label="Preview" className="mt-8 scroll-mt-20">
+        <div className="mb-4"><StylePicker /></div>
+        <Tabbed
+          label="Preview or code"
+          tabs={[
+            { id: "preview", name: "Preview", content: <DemoStage className="flex min-h-80 items-center justify-center overflow-hidden rounded-xl p-6 md:min-h-[26rem] md:p-10"><FitStage>{c.demo}</FitStage></DemoStage> },
+            { id: "code", name: "Code", content: <CodeBlock code={c.code} /> },
+          ]}
+        />
       </section>
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-16">
-        <nav aria-label="On this page" className="hidden lg:block">
-          <ul className="sticky top-8 space-y-1 text-sm">
-            {sections.map((s) => (
-              <li key={s}><a href={`#${s.toLowerCase()}`} className="block rounded-lg px-3 py-1.5 text-mute transition-colors hover:bg-surface hover:text-ink">{s}</a></li>
-            ))}
-          </ul>
-        </nav>
+      <section className="mt-14 space-y-4">
+        <h2 id="install" className={h2}>Installation</h2>
+        <InstallTabs slug={c.slug} file={file} name={c.name} />
+      </section>
 
-        <div className="min-w-0 max-w-3xl space-y-16">
-          <section id="about" className="space-y-4">
-            <h2 className={h2}>About</h2>
-            <p className="text-lg leading-relaxed text-mute">
-              <span className="text-ink">{c.name}</span> is a React component in the {c.category} category of smoui. It is typed, ships no stylesheet, follows your theme through CSS variables, and honors <code className="font-mono text-ink">prefers-reduced-motion</code>. Import it with <code className="font-mono text-ink">{`import { ${c.name} } from "@ashutoshswamy/smoui"`}</code>{c.props.length > 0 ? ` and set ${c.props.slice(0, 3).map((p) => p.name.split(" ")[0]).join(", ")}${c.props.length > 3 ? ` among its ${c.props.length} props` : ""}.` : "; it takes no props."}
-            </p>
-          </section>
-
-          <section id="install" className="space-y-4">
-            <h2 className={h2}>Install</h2>
-            <CodeBlock lang="bash" code="npm i @ashutoshswamy/smoui" />
-          </section>
-
-          <section id="usage" className="space-y-4">
-            <h2 className={h2}>Usage</h2>
-            <CodeBlock code={c.code} />
-          </section>
-
-          <section id="props" className="space-y-4">
-            <h2 className={h2}>Props <span className="ml-1 text-base font-normal text-mute">{c.props.length}</span></h2>
-            {c.props.length === 0 ? (
-              <p className="text-mute">No props. Drop it in.</p>
-            ) : (
-              <dl className="rounded-2xl bg-surface p-2">
-                {c.props.map((p) => {
-                  // ponytail: split plain unions only; generics/objects stay one chip
-                  const types = /[<>(){}\[\]]/.test(p.type) ? [p.type] : p.type.split("|").map((t) => t.trim());
-                  return (
-                    <div key={p.name} className="grid gap-x-8 gap-y-3 rounded-xl p-4 transition-colors hover:bg-bg md:grid-cols-[11rem_minmax(0,1fr)]">
-                      <dt className="min-w-0 font-mono text-sm font-semibold text-accent">{p.name}</dt>
-                      <dd className="min-w-0 space-y-2">
-                        <p className="text-[15px] leading-relaxed">{p.description}</p>
-                        <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-                          {types.map((t) => <code key={t} className="break-all rounded-md bg-bg px-2 py-1 text-mute">{t}</code>)}
-                          {p.default != null && <span className="ml-1 font-sans text-mute">default <code className="rounded-md bg-accent/10 px-2 py-1 font-mono text-ink">{p.default}</code></span>}
-                        </div>
-                      </dd>
-                    </div>
-                  );
-                })}
-              </dl>
-            )}
-          </section>
-        </div>
-      </div>
+      <section className="mt-14 space-y-4">
+        <h2 id="props" className={h2}>Props</h2>
+        {c.props.length === 0 ? <p className="text-mute">No props. Drop it in.</p> : (
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${c.name} props`}>
+            <table className="w-full min-w-[36rem] text-left text-sm">
+              <thead><tr className="border-b border-line text-mute"><th scope="col" className="py-2 pr-6 font-medium">Name</th><th scope="col" className="py-2 pr-6 font-medium">Type</th><th scope="col" className="py-2 font-medium">Description</th></tr></thead>
+              <tbody>
+                {c.props.map((p) => (
+                  <tr key={p.name} className="align-top">
+                    <th scope="row" className="py-2.5 pr-6 font-mono text-[13px] font-medium">{p.name}</th>
+                    <td className="max-w-[18rem] break-words py-2.5 pr-6 font-mono text-[13px] text-mute">{p.type}{p.default != null && <span className="block">= {p.default}</span>}</td>
+                    <td className="py-2.5 leading-relaxed">{p.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
 
       {related.length > 0 && (
-        <section aria-labelledby="related" className="mt-24 space-y-4">
-          <h2 id="related" className={h2}>More {c.category.toLowerCase()} components</h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((r) => (
-              <li key={r.slug}>
-                <Link href={`/components/${r.slug}`} className="block h-full rounded-2xl bg-surface p-5 transition-colors hover:bg-line/60">
-                  <span className="block font-display text-lg font-semibold">{r.name}</span>
-                  <span className="mt-1 line-clamp-2 block text-sm text-mute">{r.description}</span>
-                </Link>
-              </li>
-            ))}
+        <section aria-labelledby="related" className="mt-14">
+          <h2 id="related" className={h2}>More {c.category === "AI" ? "AI" : c.category.toLowerCase()} components</h2>
+          <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+            {related.map((r) => <li key={r.slug}><Link href={`/components/${r.slug}`} className="block rounded-lg bg-surface px-3 py-2 transition-colors hover:bg-line">{r.name}</Link></li>)}
           </ul>
         </section>
       )}
 
-      <nav aria-label="More components" className="mt-12 grid gap-3 sm:grid-cols-2">
-        <Link href={`/components/${prev.slug}`} className="group flex items-center gap-3 rounded-2xl bg-surface p-5 transition-colors hover:bg-line/60">
-          <ArrowLeftIcon width={18} height={18} className="shrink-0 text-mute transition-transform group-hover:-translate-x-1" />
-          <span className="min-w-0"><span className="block text-sm text-mute">Previous</span><span className="block truncate font-display text-lg font-semibold">{prev.name}</span></span>
-        </Link>
-        <Link href={`/components/${next.slug}`} className="group flex items-center justify-end gap-3 rounded-2xl bg-surface p-5 text-right transition-colors hover:bg-line/60">
-          <span className="min-w-0"><span className="block text-sm text-mute">Next</span><span className="block truncate font-display text-lg font-semibold">{next.name}</span></span>
-          <ArrowRightIcon width={18} height={18} className="shrink-0 text-mute transition-transform group-hover:translate-x-1" />
-        </Link>
+      <nav aria-label="Previous and next component" className="mt-14 flex justify-between gap-4 border-t border-line pt-5 text-sm font-medium">
+        <Link href={`/components/${prev.slug}`} className="inline-flex min-w-0 items-center gap-2 rounded-lg text-mute transition-colors hover:text-ink"><ArrowLeftIcon width={16} height={16} className="shrink-0" /><span className="truncate">{prev.name}</span></Link>
+        <Link href={`/components/${next.slug}`} className="inline-flex min-w-0 items-center gap-2 rounded-lg text-mute transition-colors hover:text-ink"><span className="truncate">{next.name}</span><ArrowRightIcon width={16} height={16} className="shrink-0" /></Link>
       </nav>
-    </main>
-    <SiteFooter />
-    </>
+    </DocsShell>
   );
 }

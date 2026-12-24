@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FADE_BLUR, FILL2, FILL3, SPRING } from "./tokens";
+import { corner, EDGE, FADE_BLUR, FILL2, FILL3, MONO, SPRING } from "./tokens";
 import { Paths } from "./icon";
 import { ICONS } from "./icons";
 
@@ -50,7 +50,7 @@ export const SearchInput = forwardRef<SearchInputHandle, SearchInputProps>(funct
       transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 26 }}
       onSubmit={(e) => { e.preventDefault(); onSubmit?.(v); }}
       onKeyDown={(e) => { if (e.key === "Escape") { set(""); if (collapsible) setOpen(false); } }}
-      style={{ position: "relative", height: 44, maxWidth: "100%", borderRadius: 999, background: open ? FILL3 : FILL2, overflow: "hidden", transition: "background .2s" }}
+      style={{ position: "relative", height: 44, maxWidth: "100%", borderRadius: corner(999), background: open ? FILL3 : FILL2, boxShadow: EDGE, overflow: "hidden", transition: "background .2s" }}
     >
       <motion.button
         type="button"
@@ -62,7 +62,7 @@ export const SearchInput = forwardRef<SearchInputHandle, SearchInputProps>(funct
         whileTap={{ scale: 0.88 }}
         transition={SPRING.pop}
         onClick={() => { setOpen(true); requestAnimationFrame(() => input.current?.focus()); }}
-        style={{ position: "absolute", left: 0, top: 0, width: 44, height: 44, display: "grid", placeItems: "center", border: 0, background: "none", color: "inherit", cursor: open ? "default" : "pointer", borderRadius: 999 }}
+        style={{ position: "absolute", left: 0, top: 0, width: 44, height: 44, display: "grid", placeItems: "center", border: 0, background: "none", color: "inherit", cursor: open ? "default" : "pointer", borderRadius: corner(999) }}
       >
         <motion.svg
           aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"
@@ -99,14 +99,14 @@ export const SearchInput = forwardRef<SearchInputHandle, SearchInputProps>(funct
             exit={reduce ? undefined : { scale: 0.4, opacity: 0 }}
             transition={{ default: SPRING.pop, opacity: { duration: 0.15 } }}
             onClick={() => { set(""); input.current?.focus(); }}
-            style={{ position: "absolute", right: 6, top: 6, width: 32, height: 32, display: "grid", placeItems: "center", border: 0, borderRadius: 999, background: FILL2, color: "inherit", cursor: "pointer" }}
+            style={{ position: "absolute", right: 6, top: 6, width: 32, height: 32, display: "grid", placeItems: "center", border: 0, borderRadius: corner(999), background: FILL2, boxShadow: EDGE, color: "inherit", cursor: "pointer" }}
           >
             <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><Paths name="xMark" /></svg>
           </motion.button>
         )}
       </AnimatePresence>
       {open && !v && shortcut && fine && (
-        <kbd aria-hidden style={{ position: "absolute", right: 14, top: 12, height: 20, minWidth: 20, padding: "0 6px", display: "grid", placeItems: "center", borderRadius: 6, background: FILL2, font: "inherit", fontFamily: "ui-monospace, monospace", fontSize: 12, opacity: 0.7, pointerEvents: "none" }}>{shortcut}</kbd>
+        <kbd aria-hidden style={{ position: "absolute", right: 14, top: 12, height: 20, minWidth: 20, padding: "0 6px", display: "grid", placeItems: "center", borderRadius: corner(6), background: FILL2, font: "inherit", fontFamily: MONO, fontSize: 12, opacity: 0.7, pointerEvents: "none" }}>{shortcut}</kbd>
       )}
     </motion.form>
   );

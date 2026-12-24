@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { WheelPicker } from "./wheel-picker";
 import { Swap } from "./swap";
-import { FILL1, FILL3, SPRING } from "./tokens";
+import { corner, EDGE, FILL1, FILL3, SPRING } from "./tokens";
 
 export interface TimePickerProps {
   label: string;
@@ -34,9 +34,9 @@ export function TimePicker({ label, defaultValue = "09:00", onChange, hour12 = f
           <span style={{ fontSize: 13, fontWeight: 600 }}>{label}</span>
           <span aria-live="polite" style={{ fontSize: 30, fontWeight: 700, letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}><Swap k={text}>{text}</Swap></span>
         </div>
-        <motion.button type="button" onClick={now} whileTap={{ scale: 0.94 }} transition={SPRING.pop} style={{ border: 0, height: 34, padding: "0 14px", borderRadius: 999, background: FILL3, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Now</motion.button>
+        <motion.button type="button" onClick={now} whileTap={{ scale: 0.94 }} transition={SPRING.pop} style={{ border: 0, height: 34, padding: "0 14px", borderRadius: corner(999), background: FILL3, color: "inherit", font: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Now</motion.button>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)", alignItems: "center", gap: 4, padding: 6, borderRadius: 24, background: FILL1 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)", alignItems: "center", gap: 4, padding: 6, borderRadius: corner(24), background: FILL1, boxShadow: EDGE }}>
         <WheelPicker key={`h${reset}`} items={hours} defaultIndex={hours.indexOf(from.slice(0, 2))} label="Hour" onChange={(_, v) => { setHour(v); onChange?.(`${v}:${minute}`); }} />
         <span aria-hidden style={{ fontSize: 22, fontWeight: 700, opacity: 0.4 }}>:</span>
         <WheelPicker key={`m${reset}`} items={minutes} defaultIndex={minutes.indexOf(from.slice(3))} label="Minute" onChange={(_, v) => { setMinute(v); onChange?.(`${hour}:${v}`); }} />

@@ -1,8 +1,9 @@
 import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL2, INK, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING, SURFACE } from "./tokens";
+import { ACCENT, corner, EDGE, FADE_BLUR, FILL2, INK, INVERSE, NEGATIVE, ON_INVERSE, POSITIVE, SPRING, SURFACE } from "./tokens";
 import { Counter } from "./counter";
 import { smooth, useWidth } from "./size";
+import { useCorner } from "./style-provider";
 
 export interface Metric {
   id: string;
@@ -34,6 +35,7 @@ const PX = 16;
  * to read any point. Arrow keys move between tabs. A metric where lower is better shows its drops in green.
  */
 export function MetricTabs({ metrics, height = 132, className }: MetricTabsProps) {
+  const cornerOf = useCorner();
   const [id, setId] = useState(metrics[0]?.id);
   const [at, setAt] = useState<number | null>(null);
   const reduce = useReducedMotion();
@@ -54,7 +56,7 @@ export function MetricTabs({ metrics, height = 132, className }: MetricTabsProps
   const pick = (i: number) => { const j = (i + metrics.length) % metrics.length; setId(metrics[j].id); setAt(null); tabs.current[j]?.focus(); tabs.current[j]?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }); };
   const scrub = (e: React.PointerEvent<SVGSVGElement>) => { const r = e.currentTarget.getBoundingClientRect(); setAt(Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left - PX) / cw) * (n - 1))))); };
   return (
-    <div ref={ref} className={className} style={{ width: "100%", maxWidth: 520, borderRadius: 28, background: FILL2, padding: 6, overflow: "hidden" }}>
+    <div ref={ref} className={className} style={{ width: "100%", maxWidth: 520, borderRadius: corner(28), background: FILL2, boxShadow: EDGE, padding: 6, overflow: "hidden" }}>
       <div role="tablist" aria-label="Metric" style={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "minmax(112px, 1fr)", gap: 4, overflowX: "auto", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
         {metrics.map((x, i) => {
           const on = x.id === m.id, good = ((x.delta ?? 0) >= 0) !== !!x.lowerIsBetter, c = good ? POSITIVE : NEGATIVE;
@@ -63,9 +65,9 @@ export function MetricTabs({ metrics, height = 132, className }: MetricTabsProps
               key={x.id} ref={(e) => { tabs.current[i] = e; }} type="button" role="tab" id={`${uid}t${i}`} aria-selected={on} aria-controls={`${uid}p`} tabIndex={on ? 0 : -1}
               onClick={() => { setId(x.id); setAt(null); }}
               onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); pick(i + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); pick(i - 1); } else if (e.key === "Home") { e.preventDefault(); pick(0); } else if (e.key === "End") { e.preventDefault(); pick(metrics.length - 1); } }}
-              style={{ position: "relative", border: 0, background: "transparent", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer", padding: "14px 14px 12px", borderRadius: 22 }}
+              style={{ position: "relative", border: 0, background: "transparent", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer", padding: "14px 14px 12px", borderRadius: corner(22) }}
             >
-              {on && <motion.span layoutId={uid} transition={reduce ? { duration: 0 } : SPRING.lead} style={{ position: "absolute", inset: 0, borderRadius: 22, background: SURFACE }} />}
+              {on && <motion.span layoutId={uid} transition={reduce ? { duration: 0 } : SPRING.lead} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(22), background: SURFACE }} />}
               <span style={{ position: "relative", display: "grid", gap: 2 }}>
                 <span style={{ fontSize: 12, opacity: on ? 0.75 : 0.55, transition: "opacity .2s" }}>{x.label}</span>
                 <span style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em" }}><Counter to={x.value} prefix={x.prefix} suffix={x.suffix} decimals={x.decimals} tabular={false} /></span>
@@ -95,7 +97,7 @@ export function MetricTabs({ metrics, height = 132, className }: MetricTabsProps
         <AnimatePresence>
           {at !== null && (
             <div key="tip" style={{ position: "absolute", left: Math.min(Math.max(pt[0], 44), W - 12 - 44), top: Math.max(0, pt[1] - 14), transform: "translate(-50%, -100%)", pointerEvents: "none", zIndex: 4 }}>
-              <motion.div initial={{ opacity: 0, y: 4, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.pop} style={{ background: INVERSE, color: ON_INVERSE, borderRadius: 10, padding: "5px 10px", fontSize: 12, whiteSpace: "nowrap", display: "grid", textAlign: "center", fontVariantNumeric: "tabular-nums" }}>
+              <motion.div initial={{ opacity: 0, y: 4, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.pop} style={{ background: INVERSE, color: ON_INVERSE, borderRadius: corner(10), padding: "5px 10px", fontSize: 12, whiteSpace: "nowrap", display: "grid", textAlign: "center", fontVariantNumeric: "tabular-nums" }}>
                 <b>{fmt(m.data[at])}</b>
                 {m.labels?.[at] && <span style={{ opacity: 0.7 }}>{m.labels[at]}</span>}
               </motion.div>

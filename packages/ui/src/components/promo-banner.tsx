@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "./icon";
-import { ACCENT, INVERSE, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
+import { ACCENT, corner, INVERSE, LIFT, ON_ACCENT, ON_INVERSE, SPRING } from "./tokens";
 import { useWidth } from "./size";
 
 export interface PromoBannerProps {
@@ -26,7 +26,7 @@ function Unit({ value, label }: { value: number; label: string }) {
   const t = String(value).padStart(2, "0");
   return (
     <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-      <span style={{ position: "relative", display: "inline-grid", placeItems: "center", width: 54, height: 58, borderRadius: 16, background: soft(18), overflow: "hidden", fontVariantNumeric: "tabular-nums", fontWeight: 700, fontSize: 28, letterSpacing: "-0.02em" }}>
+      <span style={{ position: "relative", display: "inline-grid", placeItems: "center", width: 54, height: 58, borderRadius: corner(16), background: soft(18), overflow: "hidden", fontVariantNumeric: "tabular-nums", fontWeight: 700, fontSize: 28, letterSpacing: "-0.02em" }}>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={t} initial={{ y: "70%", opacity: 0, filter: "blur(4px)" }} animate={{ y: 0, opacity: 1, filter: "blur(0px)" }} exit={{ y: "-70%", opacity: 0, filter: "blur(4px)" }} transition={{ ...SPRING.fade, filter: { duration: 0.15 } }} style={{ gridArea: "1 / 1" }}>{t}</motion.span>
         </AnimatePresence>
@@ -68,17 +68,17 @@ export function PromoBanner({ title, description, code, endsAt, durationMs = 6 *
           transition={reduce ? { duration: 0 } : { height: SPRING.calm, opacity: { duration: 0.2 } }}
           style={{ overflow: "hidden", width: "100%" }}
         >
-          <div style={{ position: "relative", display: "flex", flexDirection: wide ? "row" : "column", alignItems: "stretch", borderRadius: 32, background: ACCENT, color: ON_ACCENT, overflow: "hidden" }}>
+          <div style={{ position: "relative", display: "flex", flexDirection: wide ? "row" : "column", alignItems: "stretch", borderRadius: corner(32), background: ACCENT, color: ON_ACCENT, overflow: "hidden" }}>
             {!reduce && <motion.span aria-hidden initial={{ x: "-130%" }} animate={{ x: "260%" }} transition={{ duration: 1.6, ease: "easeInOut", repeat: Infinity, repeatDelay: 4.5 }} style={{ position: "absolute", inset: "-20% auto -20% 0", width: "38%", transform: "skewX(-18deg)", background: soft(14), pointerEvents: "none" }} />}
 
             <div style={{ position: "relative", flex: 1, minWidth: 0, display: "grid", alignContent: "center", gap: 10, padding: wide ? "26px 28px 26px 30px" : "24px 24px 22px" }}>
-              <span style={{ justifySelf: "start", display: "inline-flex", alignItems: "center", gap: 6, height: 26, padding: "0 12px 0 9px", borderRadius: 999, background: soft(18), fontSize: 13, fontWeight: 600 }}>
+              <span style={{ justifySelf: "start", display: "inline-flex", alignItems: "center", gap: 6, height: 26, padding: "0 12px 0 9px", borderRadius: corner(999), background: soft(18), fontSize: 13, fontWeight: 600 }}>
                 <Icon name="bolt" size={14} />{over ? "Offer ended" : "Limited offer"}
               </span>
               <strong style={{ fontSize: wide ? 26 : 22, lineHeight: 1.15, letterSpacing: "-0.02em", paddingRight: dismissible && !wide ? 32 : 0 }}>{title}</strong>
               {description && <span style={{ fontSize: 15, opacity: 0.8, maxWidth: "46ch" }}>{description}</span>}
               {code && (
-                <motion.button type="button" onClick={copy} whileTap={{ scale: 0.96 }} transition={SPRING.pop} aria-label={`Copy code ${code}`} style={{ justifySelf: "start", display: "inline-flex", alignItems: "center", gap: 10, height: 38, padding: "0 14px", border: 0, borderRadius: 12, background: soft(16), color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+                <motion.button type="button" onClick={copy} whileTap={{ scale: 0.96 }} transition={SPRING.pop} aria-label={`Copy code ${code}`} style={{ justifySelf: "start", display: "inline-flex", alignItems: "center", gap: 10, height: 38, padding: "0 14px", border: 0, borderRadius: corner(12), background: soft(16), color: "inherit", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
                   <span style={{ letterSpacing: "0.12em", fontVariantNumeric: "tabular-nums" }}>{code}</span>
                   <span aria-live="polite" style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12.5, opacity: 0.85 }}>
                     <AnimatePresence mode="popLayout" initial={false}>
@@ -108,7 +108,7 @@ export function PromoBanner({ title, description, code, endsAt, durationMs = 6 *
                 whileHover={over ? undefined : "go"}
                 whileTap={over ? undefined : { scale: 0.96 }}
                 transition={SPRING.pop}
-                style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, height: 46, padding: "0 22px", borderRadius: 999, background: INVERSE, color: ON_INVERSE, fontSize: 15, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", width: wide ? "100%" : "auto", opacity: over ? 0.5 : 1, pointerEvents: over ? "none" : "auto" }}
+                style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, height: 46, padding: "0 22px", borderRadius: corner(999), background: INVERSE, boxShadow: LIFT, color: ON_INVERSE, fontSize: 15, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", width: wide ? "100%" : "auto", opacity: over ? 0.5 : 1, pointerEvents: over ? "none" : "auto" }}
               >
                 {cta}
                 <motion.span variants={{ go: { x: 4 } }} transition={SPRING.pop} style={{ display: "grid" }}><Icon name="arrowRight" size={18} /></motion.span>
@@ -116,7 +116,7 @@ export function PromoBanner({ title, description, code, endsAt, durationMs = 6 *
             </div>
 
             {dismissible && (
-              <motion.button type="button" aria-label="Dismiss" onClick={() => setShown(false)} whileTap={{ scale: 0.9 }} transition={SPRING.pop} style={{ position: "absolute", top: 12, right: 12, display: "grid", placeItems: "center", width: 32, height: 32, border: 0, borderRadius: 999, background: soft(14), color: "inherit", cursor: "pointer" }}>
+              <motion.button type="button" aria-label="Dismiss" onClick={() => setShown(false)} whileTap={{ scale: 0.9 }} transition={SPRING.pop} style={{ position: "absolute", top: 12, right: 12, display: "grid", placeItems: "center", width: 32, height: 32, border: 0, borderRadius: corner(999), background: soft(14), color: "inherit", cursor: "pointer" }}>
                 <Icon name="xMark" size={16} />
               </motion.button>
             )}

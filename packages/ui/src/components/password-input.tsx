@@ -1,6 +1,6 @@
 import { forwardRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FADE_BLUR, FILL2, FILL3, NEGATIVE, POSITIVE, SPRING, WARNING } from "./tokens";
+import { ACCENT, corner, FADE_BLUR, FILL2, FILL3, NEGATIVE, POSITIVE, SPRING, WARNING } from "./tokens";
 import { FloatingInput, type FloatingInputProps } from "./floating-input";
 import { Icon, Paths } from "./icon";
 
@@ -80,7 +80,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
             onPointerLeave={() => setHov(false)}
             whileTap={{ scale: 0.88 }}
             transition={SPRING.pop}
-            style={{ border: 0, width: 36, height: 36, borderRadius: 999, background: hov ? FILL3 : "transparent", color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0, transition: "background .15s" }}
+            style={{ border: 0, width: 36, height: 36, borderRadius: corner(999), background: hov ? FILL3 : "transparent", color: "inherit", cursor: "pointer", display: "grid", placeItems: "center", padding: 0, transition: "background .15s" }}
           >
             <svg aria-hidden viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" style={{ overflow: "visible" }}>
               <motion.g initial={false} animate={{ scaleY: show ? 1 : 0.55 }} transition={reduce ? { duration: 0 } : SPRING.pop} style={{ transformOrigin: "12px 12px", opacity: show ? 1 : 0.7 }}>
@@ -94,13 +94,13 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
       {showStrength && (
         <div style={{ display: "grid", gap: 8, padding: "0 4px" }}>
           <div role="progressbar" aria-label="Password strength" aria-valuemin={0} aria-valuemax={4} aria-valuenow={score} aria-valuetext={score ? WORDS[score] : "Empty"} style={{ position: "relative", height: 4, borderRadius: 999, background: FILL2, overflow: "hidden" }}>
-            <motion.span initial={false} animate={{ scaleX: fillTo }} transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: 999, background: TONE[v.length ? Math.max(1, score) : 0], transformOrigin: "left", transition: "background .35s" }} />
+            <motion.span initial={false} animate={{ scaleX: fillTo }} transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: corner(999), background: TONE[v.length ? Math.max(1, score) : 0], transformOrigin: "left", transition: "background .35s" }} />
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12 }}>
             <span style={{ flex: 1, minWidth: 0, opacity: 0.7 }} aria-live="polite"><Roll k={hint} reduce={reduce}>{hint}</Roll></span>
             <AnimatePresence initial={false}>
               {caps && (
-                <motion.span key="caps" role="status" initial={reduce ? false : { opacity: 0, scale: 0.8, x: 6 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={{ opacity: 0, scale: 0.8 }} transition={SPRING.pop} style={{ display: "inline-flex", alignItems: "center", gap: 4, height: 22, padding: "0 8px 0 6px", borderRadius: 999, background: FILL3, fontWeight: 500 }}>
+                <motion.span key="caps" role="status" initial={reduce ? false : { opacity: 0, scale: 0.8, x: 6 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={{ opacity: 0, scale: 0.8 }} transition={SPRING.pop} style={{ display: "inline-flex", alignItems: "center", gap: 4, height: 22, padding: "0 8px 0 6px", borderRadius: corner(999), background: FILL3, fontWeight: 500 }}>
                   <Icon name="arrowUp" size={12} strokeWidth={2.4} />Caps Lock
                 </motion.span>
               )}

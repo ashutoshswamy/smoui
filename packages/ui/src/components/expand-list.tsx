@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { FILL2, INVERSE, ON_INVERSE, SPRING, SURFACE } from "./tokens";
+import { corner, EDGE, FILL2, INVERSE, LIFT, ON_INVERSE, SPRING, SURFACE } from "./tokens";
 import { MeshArt } from "./avatar";
 import { useWidth } from "./size";
 
@@ -59,7 +59,7 @@ export function ExpandList({ items, className }: ExpandListProps) {
             initial={false}
             animate={{ y: isOpen ? 0 : hidden ? home + (i < open ? -24 : 24) : home, height: isOpen ? full(i) : ROW, opacity: hidden ? 0 : 1, scale: hidden ? 0.94 : 1 }}
             transition={{ y: reduce ? { duration: 0 } : SPRING.soft, height: T, opacity: { duration: 0.2 }, scale: reduce ? { duration: 0 } : SPRING.soft }}
-            style={{ position: "absolute", left: 0, top: 0, width: "100%", borderRadius: 20, background: SURFACE, overflow: "hidden", cursor: "pointer", pointerEvents: hidden ? "none" : "auto", zIndex: isOpen ? 2 : 1, outlineOffset: 2 }}
+            style={{ position: "absolute", left: 0, top: 0, width: "100%", borderRadius: corner(20), background: SURFACE, boxShadow: EDGE, overflow: "hidden", cursor: "pointer", pointerEvents: hidden ? "none" : "auto", zIndex: isOpen ? 2 : 1, outlineOffset: 2 }}
           >
             <motion.div initial={false} animate={{ width: isOpen ? W - 24 : 48, height: isOpen ? 104 : 48, borderRadius: isOpen ? 16 : 12 }} transition={T} style={{ position: "absolute", left: 12, top: 12, overflow: "hidden" }}>
               {it.image ? (
@@ -85,10 +85,10 @@ export function ExpandList({ items, className }: ExpandListProps) {
             >
               <p style={{ margin: 0, fontSize: 13, lineHeight: "19px", opacity: 0.8 }}>{it.detail}</p>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 12 }}>
-                {it.chips?.map((c) => <span key={c} style={{ fontSize: 12, fontWeight: 500, padding: "5px 10px", borderRadius: 999, background: FILL2, whiteSpace: "nowrap" }}>{c}</span>)}
+                {it.chips?.map((c) => <span key={c} style={{ fontSize: 12, fontWeight: 500, padding: "5px 10px", borderRadius: corner(999), background: FILL2, boxShadow: EDGE, whiteSpace: "nowrap" }}>{c}</span>)}
                 {it.action && (
                   <motion.button type="button" tabIndex={isOpen ? 0 : -1} whileTap={{ scale: 0.94 }} transition={SPRING.pop} onClick={(e) => { e.stopPropagation(); it.onAction?.(); }}
-                    style={{ marginLeft: "auto", border: 0, fontSize: 13, fontWeight: 600, padding: "7px 14px", borderRadius: 999, background: INVERSE, color: ON_INVERSE, cursor: "pointer", whiteSpace: "nowrap" }}>
+                    style={{ marginLeft: "auto", border: 0, fontSize: 13, fontWeight: 600, padding: "7px 14px", borderRadius: corner(999), background: INVERSE, boxShadow: LIFT, color: ON_INVERSE, cursor: "pointer", whiteSpace: "nowrap" }}>
                     {it.action}
                   </motion.button>
                 )}

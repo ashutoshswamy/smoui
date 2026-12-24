@@ -1,7 +1,8 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ACCENT, FILL2, FILL3, ON_ACCENT, SPRING } from "./tokens";
+import { ACCENT, corner, EDGE, FILL2, FILL3, ON_ACCENT, SPRING } from "./tokens";
 import { Icon } from "./icon";
+import { useCorner } from "./style-provider";
 
 export interface CalendarProps {
   value?: Date | null;
@@ -27,6 +28,7 @@ const add = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.ge
 
 /** Month grid date picker. The month slides in the direction you travel, the selection pill glides between days (and across months), and the grid is fully keyboard driven: arrows move by day and week, Home and End jump along the row, Page Up and Page Down change month. */
 export function Calendar({ value, defaultValue = null, range, onChange, min, max, weekStart = 0, locale = "en-US", className }: CalendarProps) {
+  const cornerOf = useCorner();
   const [inner, setInner] = useState<Date | null>(defaultValue);
   const sel = value !== undefined ? value : inner;
   const today = useMemo(() => day(new Date()), []);
@@ -76,11 +78,11 @@ export function Calendar({ value, defaultValue = null, range, onChange, min, max
     setFocus(new Date(m.getFullYear(), m.getMonth(), Math.min(focus.getDate(), new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate())));
   };
 
-  const nav = { display: "grid", placeItems: "center", width: 34, height: 34, border: 0, borderRadius: 999, background: FILL2, color: "inherit", cursor: "pointer" } as const;
+  const nav = { display: "grid", placeItems: "center", width: 34, height: 34, border: 0, borderRadius: corner(999), background: FILL2, boxShadow: EDGE, color: "inherit", cursor: "pointer" } as const;
   const roving = days.some((d) => key(d) === key(focus) && d.getMonth() === month.getMonth()) ? focus : day(month);
 
   return (
-    <div className={className} style={{ width: "100%", maxWidth: 320, padding: 16, borderRadius: 24, background: FILL2 }}>
+    <div className={className} style={{ width: "100%", maxWidth: 320, padding: 16, borderRadius: corner(24), background: FILL2, boxShadow: EDGE }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
         <div style={{ position: "relative", height: 22, flex: 1, overflow: "hidden" }}>
           <AnimatePresence initial={false} custom={dir} mode="popLayout">
@@ -144,9 +146,9 @@ export function Calendar({ value, defaultValue = null, range, onChange, min, max
                     };
                     if (move[e.key]) { e.preventDefault(); go(move[e.key]); }
                   }}
-                  style={{ position: "relative", display: "grid", placeItems: "center", height: 38, border: 0, borderRadius: 12, background: between || now && !on ? FILL3 : "transparent", color: on ? ON_ACCENT : "inherit", font: "inherit", fontSize: 14, fontWeight: on || now ? 600 : 400, fontVariantNumeric: "tabular-nums", opacity: dis ? 0.25 : here ? 1 : 0.35, cursor: dis ? "default" : "pointer", transition: "opacity .2s", padding: 0 }}
+                  style={{ position: "relative", display: "grid", placeItems: "center", height: 38, border: 0, borderRadius: corner(12), background: between || now && !on ? FILL3 : "transparent", color: on ? ON_ACCENT : "inherit", font: "inherit", fontSize: 14, fontWeight: on || now ? 600 : 400, fontVariantNumeric: "tabular-nums", opacity: dis ? 0.25 : here ? 1 : 0.35, cursor: dis ? "default" : "pointer", transition: "opacity .2s", padding: 0 }}
                 >
-                  {on && <motion.span layoutId={range ? undefined : `cal-${id}`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: 12, background: ACCENT }} />}
+                  {on && <motion.span layoutId={range ? undefined : `cal-${id}`} aria-hidden transition={reduce ? { duration: 0 } : SPRING.soft} style={{ position: "absolute", inset: 0, borderRadius: cornerOf(12), background: ACCENT }} />}
                   <span style={{ position: "relative" }}>{d.getDate()}</span>
                 </button>
               );
